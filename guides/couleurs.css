@@ -1,0 +1,20 @@
+@import url(pictos.css);
+/* Les couleurs de l'appli (Theme.kt, Couleurs), pour les pages embarquées. Le sombre suit l'appli. */
+:root {
+  --fond: #F5F3EE; --surface: #FFFFFF; --doux: #EDEAE2; --vignette: #F1F0EC; --papier: transparent;
+  --texte: #222420; --texte2: #5E6058; --trait: #E3E1DA; --champ: #C9C7BE;
+  --accent: #FFC93C; --sur-accent: #222420; --surligne: #FFE08A;
+  --valide: #35654F; --valide-texte: #35654F; --alerte: #A33A22; --alerte-fond: #F8E6DE;
+  --voile: rgba(18, 19, 31, .55); --barre: #FFFFFF;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #12131F; --surface: #1B1D2C; --doux: #24273A; --vignette: #E9E8E3; --papier: #E9E8E3;
+    --texte: #F5F2E9; --texte2: #A4A7B3; --trait: #2B2E42; --champ: #464A63;
+    --surligne: rgba(255, 201, 60, .45);
+    --valide: #3A7359; --valide-texte: #7CC4A0; --alerte: #FF9C7A; --alerte-fond: #33201F;
+    --voile: rgba(0, 0, 0, .65); --barre: #16182B;
+    color-scheme: dark;
+  }
+}

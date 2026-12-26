@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon plan</title>
+<link rel="stylesheet" href="polices.css">
+<link rel="stylesheet" href="couleurs.css">
+<style>
+  /* « Carnet de chantier » : papier, traits fins, une seule police ; le jaune seulement pour l'action principale et la sélection. */
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0 auto; max-width: 720px; padding: 0 14px 110px; background: var(--fond); color: var(--texte); font: 500 15px/1.45 Manrope, system-ui, sans-serif; }
+  h1, h2, h3 { font-weight: 700; }
+  .barre { position: sticky; top: 0; z-index: 6; background: var(--fond); display: flex; align-items: center; gap: 6px; padding: 10px 0 8px; }
+  .barre h1 { flex: 1; font-size: 19px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button, select, input { font: inherit; color: inherit; }
+  button { border: 1px solid var(--champ); background: var(--surface); color: var(--texte); border-radius: 8px; padding: 6px 12px; min-width: 48px; min-height: 48px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  button.plein { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: 700; }
+  button.noir { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: 700; }
+  button.leger { border-color: var(--trait); }
+  button.danger { border-color: var(--alerte); color: var(--alerte); }
+  button.icone { min-width: 48px; padding: 6px 8px; }
+  button:disabled { opacity: .35; }
+  a.bouton { display: inline-flex; align-items: center; border: 1px solid var(--trait); background: var(--surface); color: var(--texte); border-radius: 8px; padding: 6px 12px; min-height: 48px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .niveaux { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; align-items: center; }
+  .niveaux button { flex: none; border-color: var(--trait); }
+  .niveaux button.actif { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); font-weight: 700; }
+  .modes { display: flex; gap: 0; margin: 0 0 8px; border: 1px solid var(--trait); border-radius: 8px; overflow: hidden; }
+  .modes button { flex: 1; border: 0; border-radius: 0; background: var(--surface); }
+  .modes button + button { border-left: 1px solid var(--trait); }
+  .modes button.actif { background: var(--accent); color: var(--sur-accent); font-weight: 700; }
+  #plan { position: relative; height: 58vh; min-height: 300px; max-height: 620px; background: #FFFFFF; border: 1px solid var(--trait); border-radius: 8px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; color: #222420; }
+  #plan svg { display: block; position: absolute; inset: 0; }
+  .surplan { position: absolute; z-index: 2; display: flex; gap: 6px; }
+  .surplan button { min-height: 48px; padding: 4px 10px; font-size: 13px; background: rgba(255,255,255,.94); color: #222420; border-color: #D9D6CC; }
+  .surplan.haut { top: 8px; left: 8px; right: 8px; justify-content: space-between; pointer-events: none; }
+  .surplan.haut > * { pointer-events: auto; }
+  .surplan.bas { bottom: 8px; right: 8px; }
+  .echelle { font-size: 12px; color: #5E6058; background: rgba(255,255,255,.9); border-radius: 6px; padding: 3px 7px; align-self: flex-start; }
+  .outils { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
+  .outils button { flex: none; display: flex; align-items: center; gap: 6px; border-color: var(--trait); padding: 6px 10px; }
+  .outils button.actif { background: var(--surligne); border-color: #E3B230; color: var(--texte); }
+  .outils i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; }
+  .panneau { background: var(--surface); border-radius: 10px; padding: 12px 14px; margin-top: 10px; border: 1px solid var(--trait); }
+  .panneau h2 { font-size: 17px; margin: 0 0 6px; }
+  .panneau h3 { font-size: 14.5px; margin: 14px 0 6px; }
+  .ligne { display: flex; align-items: center; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+  .ligne label { flex: 1 1 130px; font-size: 14px; color: var(--texte2); }
+  .ligne input[type=number], .ligne input[type=text], .ligne select { flex: 1 1 140px; min-width: 0; min-height: 48px; border: 1px solid var(--champ); border-radius: 8px; padding: 7px 9px; background: var(--surface); color: var(--texte); }
+  .ligne input[type=number] { flex: 0 1 110px; text-align: right; }
+  .ligne input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--texte); }
+  .unite { font-size: 13px; color: var(--texte2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 8px; padding: 8px 0; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+  .chiffres div { font-size: 12px; color: var(--texte2); }
+  .chiffres b { display: block; font-size: 15px; color: var(--texte); }
+  .note { font-size: 14px; color: var(--texte2); margin: 6px 0; }
+  .note.alerte { color: var(--alerte); background: var(--alerte-fond); border-radius: 8px; padding: 8px 10px; font-weight: 600; }
+  .marque { font-size: 11.5px; font-weight: 700; color: var(--texte2); border: 1px solid var(--trait); border-radius: 6px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+  .conseil { display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid var(--trait); padding: 9px 0 4px; }
+  .conseil img { width: 34px; height: 34px; border-radius: 50%; flex: none; object-fit: cover; object-position: top; background: var(--doux); }
+  .conseil div { flex: 1; font-size: 14px; }
+  .conseil b { font-size: 13px; }
+  .conseil.attention div > span { color: var(--alerte); }
+  .conseil .actions { margin-top: 6px; }
+  .conseil .actions button { min-height: 48px; padding: 4px 10px; font-size: 13px; }
+  .liste-cotes .ligne { border-top: 1px solid var(--trait); padding-top: 6px; }
+  .pastille { display: inline-flex; min-width: 22px; height: 22px; border-radius: 11px; border: 1.5px solid var(--texte2); font-size: 12px; font-weight: 700; align-items: center; justify-content: center; padding: 0 4px; }
+  .question { border-top: 1px solid var(--trait); padding: 10px 0 4px; }
+  .question p { margin: 0 0 6px; }
+  .grille { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .grille button { text-align: left; border-radius: 8px; font-weight: 600; display: flex; gap: 6px; align-items: center; }
+  .grille i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .choix { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .choix button { text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 12px; }
+  .choix button small { font-weight: 500; color: var(--texte2); font-size: 12.5px; }
+  .choix button.actif { border-color: #E3B230; background: var(--surligne); }
+  .pied { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--barre, var(--fond)); border-top: 1px solid var(--trait); padding: 10px 14px; display: flex; justify-content: center; gap: 8px; }
+  .pied:empty { display: none; }
+  .pied button { min-height: 48px; padding: 10px 20px; font-size: 15px; }
+  .fenetre { position: fixed; inset: 0; z-index: 1000; background: var(--voile); padding: 14px 10px; display: flex; }
+  .cadre { flex: 1; display: flex; flex-direction: column; background: var(--fond); border-radius: 10px; overflow: hidden; }
+  .tete { display: flex; align-items: center; padding: 8px 10px 8px 16px; gap: 8px; border-bottom: 1px solid var(--trait); background: var(--surface); }
+  .tete b { flex: 1; }
+  .cadre iframe { flex: 1; width: 100%; border: 0; background: #F5F3EE; }
+  .dialogue { position: fixed; inset: 0; z-index: 1100; background: var(--voile); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .dialogue > div { background: var(--surface); border-radius: 12px; padding: 16px; width: 100%; max-width: 380px; }
+  .dialogue p { margin: 0 0 10px; }
+  .dialogue input { width: 100%; min-height: 48px; border: 1px solid var(--champ); border-radius: 8px; padding: 8px 10px; font-size: 17px; background: var(--surface); color: var(--texte); }
+  .journal { font-size: 13px; color: var(--texte2); margin: 0; padding-left: 18px; }
+  .enregistre { font-size: 12.5px; color: var(--valide-texte); min-width: 0; }
+</style>
+</head>
+<body>
+<div class="barre">
+  <button type="button" class="leger" id="retour" aria-label="Retour"><i class=pic-retour></i></button>
+  <h1 id="titre">Mon plan</h1>
+  <button type="button" class="leger icone" id="annuler" aria-label="Annuler" disabled><i class=pic-annuler></i></button>
+  <button type="button" class="leger icone" id="refaire" aria-label="Refaire" disabled><i class=pic-refaire></i></button>
+</div>
+<div class="niveaux" id="projet"></div>
+<div class="niveaux" id="niveaux"></div>
+<div class="modes" id="modes"></div>
+<div id="plan">
+  <div class="surplan haut"><span class="echelle" id="echelle"></span><span style="display:flex;gap:6px"><button type="button" id="calque">Calque</button><button type="button" id="cadrer">Recadrer</button></span></div>
+  <div class="surplan bas"><button type="button" id="moins" aria-label="Dézoomer">−</button><button type="button" id="plus" aria-label="Zoomer">+</button></div>
+</div>
+<div id="outils"></div>
+<div id="panneau"></div>
+<div class="pied" id="pied"></div>
+<script src="logement.js"></script>
+<script src="maison.js"></script>
+<script src="reseaux.js"></script>
+<script src="croquis.js"></script>
+<script src="teinte.js"></script>
+<script src="releve.js"></script>
+<script src="catalogue-meubles.js"></script>
+<script src="photos.js"></script>
+<script src="scan.js"></script>
+<script src="batir.js"></script>
+<script src="marche.js"></script><script src="contour.js"></script>
+<script>
+"use strict";
+(function () {
+  var L = Logement, M = Maison, C = Croquis;
+  var params = new URLSearchParams(location.search);
+  var l = null, B = null, nCur = null;
+  var mode = "plan";            // plan : voir, choisir, modifier ; dessin : croquis à main levée
+  var retourGuide = params.get("retour");   // le guide d'où l'on vient : on y retourne, mis à jour
+  var sel = null;               // { piece } | { piece, reseaux: true, … } (voir reseaux.js) | { mur } | { noeud, mur } | { ouv } | { elt } | { niveau } | { ajoutNiveau } | { historique } | { reglages }
+  var outil = "exterieur";
+  var ancrage = null;           // en attente d'un toucher sur un mur pour y poser un point d'ancrage
+  var calque = "auto";          // le niveau voisin en transparence : auto, dessous, dessus, aucun
+  var vue = null;               // { x0, y0, k } : x écran = (x - x0) * k ; k en pixels par cm
+  var annul = [], refaire = [];
+  var gen = null;               // génération en cours (questions à régler)
+  var CLE_BROUILLON = Logement.cleProjet("aplomb-maison-brouillon");
+  var brouillon = {};
+  try { brouillon = JSON.parse(localStorage.getItem(CLE_BROUILLON) || "{}") || {}; } catch (e) { brouillon = {}; }
+  function esc(s) { return L.echapper(s); }
+  function nombre(v, def) { var n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : def; }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function fmtM(cm, dec) { return L.fmt(cm / 100, dec == null ? 2 : dec) + " m"; }
+  var ENC = { exterieur: "#222420", porteur: "#34362F", cloison: "#5E6058", muret: "#8F918A", limite: "#8A8C84" };
+  var OUTILS = [
+    ["exterieur", "Mur extérieur", "#222420"], ["porteur", "Mur porteur", "#34362F"], ["cloison", "Cloison", "#7A7C74"], ["limite", "Sans mur", "#B0A27A"],
+    ["porte", "Porte", "#2F6FB5"], ["fenetre", "Fenêtre", "#2F6FB5"], ["baie", "Baie vitrée", "#2F6FB5"], ["passage", "Ouverture", "#2F6FB5"],
+    ["escalier", "Escalier", "#8A5A2B"], ["tremie", "Trémie", "#8A5A2B"], ["poteau", "Poteau", "#8A5A2B"], ["gaine", "Gaine", "#8A5A2B"],
+    ["cote", "Cote", "#A33A22"], ["gomme", "Gomme", "#9DA0A8"]
+  ];
+  var CONSIGNES = {
+    exterieur: "Trace le tour de la maison d'un seul trait si tu peux. Pas besoin d'être droit : je redresse. La grille fait 1 m.",
+    porteur: "Trace les murs porteurs intérieurs que tu connais. Je ne devine jamais qu'un mur est porteur : c'est toi qui le dis.",
+    cloison: "Trace les cloisons d'un mur à l'autre. Si elles dépassent un peu ou s'arrêtent court, je raccorde.",
+    limite: "Pour séparer deux espaces sans mur (cuisine ouverte, coin bureau) : trace la limite, elle ne sera pas construite.",
+    porte: "Trace un petit trait sur le mur, là où est la porte, un peu du côté où elle s'ouvre.",
+    fenetre: "Trace un trait sur le mur, de la largeur de la fenêtre.",
+    baie: "Trace un trait sur le mur, de la largeur de la baie.",
+    passage: "Une ouverture sans porte : trace un trait sur le mur, de sa largeur.",
+    escalier: "Trace l'escalier dans le sens où il monte, du bas vers le haut.",
+    tremie: "Trace le vide dans le plancher (au-dessus d'un escalier, une double hauteur).",
+    poteau: "Touche ou entoure l'emplacement du poteau.",
+    gaine: "Entoure la gaine technique (colonne d'eau, conduit).",
+    cote: "Trace une cote le long d'un mur, puis tape sa vraie longueur. La première met tout le croquis à l'échelle.",
+    gomme: "Frotte un trait du croquis pour l'effacer. Touche un mur, une porte ou un escalier déjà construit pour l'enlever."
+  };
+
+  // ------------------------------------------------------------ données
+  function charger() {
+    l = L.charger();
+    if (l.bati) { if (M.jointes) L.enregistrer(l); B = l.bati; }   // une pièce créée ailleurs vient de recevoir ses murs
+    else if (!l.pieces.length) { l.bati = M.nouveauBati(); M.ajouterNiveau(l.bati, { ordre: 0 }); l.v = 2; B = l.bati; }
+    else B = null;   // ancien plan : on propose de l'assembler
+    if (B) {
+      var ns = M.niveaux(B);
+      if (!nCur || !M.niveau(B, nCur)) nCur = (ns.filter(function (n) { return n.ordre === 0; })[0] || ns[0]).id;
+    }
+  }
+  var minuterie = null;
+  // Un plan généré n'est écrit qu'une fois gardé : si l'appli se ferme pendant les questions, on retrouve le croquis et le plan d'avant.
+  function ecrire() { clearTimeout(minuterie); minuterie = null; return !l || gen ? true : L.enregistrer(l); }
+  function sauver() {
+    clearTimeout(minuterie);
+    minuterie = setTimeout(function () { var ok = ecrire(), e = document.getElementById("enregistre"); if (e) e.textContent = ok ? "Enregistré" : "Pas enregistré"; }, 300);
+  }
+  function sauverBrouillon() { try { localStorage.setItem(CLE_BROUILLON, JSON.stringify(brouillon)); } catch (e) { } }
+  function photo() { return JSON.stringify(l); }
+  function memoriser() { annul.push(photo()); if (annul.length > 40) annul.shift(); refaire = []; boutonsHistorique(); }
+  // Toute modification passe par ici : on garde l'état d'avant (annuler), on refait les pièces, on enregistre.
+  function changer(f, o) {
+    o = o || {};
+    memoriser();
+    var avant = annul[annul.length - 1];
+    try { f(); } catch (e) { console.error(e); annul.pop(); revenir(avant); boutonsHistorique(); alert("Cette modification n'a pas pu se faire : le plan est resté comme avant."); }
+    if (!o.sansDeriver && B) M.deriver(l);
+    if (o.version) M.garderVersion(l, o.version);
+    sauver(); tout();
+  }
+  function revenir(json) { l = JSON.parse(json); l.pieces.forEach(L.completer); B = l.bati || null; if (B && !M.niveau(B, nCur)) nCur = M.niveaux(B)[0].id; }
+  function boutonsHistorique() { document.getElementById("annuler").disabled = !annul.length; document.getElementById("refaire").disabled = !refaire.length; }
+  document.getElementById("annuler").addEventListener("click", function () {
+    if (gen) { abandonnerGen(); return; }   // pendant les questions, annuler rend le croquis
+    if (!annul.length) return;
+    refaire.push(photo()); revenir(annul.pop()); verifierSel(); boutonsHistorique(); L.enregistrer(l); tout();
+  });
+  document.getElementById("refaire").addEventListener("click", function () {
+    if (!refaire.length || gen) return;
+    annul.push(photo()); revenir(refaire.pop()); verifierSel(); boutonsHistorique(); L.enregistrer(l); tout();
+  });
+  function verifierSel() {
+    if (!sel || !B) return;
+    if (sel.piece && !piece(sel.piece)) sel = null;
+    else if (sel.mur && !M.mur(B, sel.mur)) sel = null;
+    else if (sel.ouv && !M.ouverture(B, sel.ouv)) sel = null;
+    else if (sel.elt && !M.element(B, sel.elt)) sel = null;
+  }
+  function piece(id) { return l.pieces.filter(function (p) { return p.id === id; })[0]; }
+  function piecesNiveau(n) { return l.pieces.filter(function (p) { return p.derive && p.n === n; }); }
+  function niveauCourant() { return M.niveau(B, nCur); }
+  // Ce qu'on est en train de taper compte, même sans « Suivant » : la case est quittée, puis tout est écrit.
+  function finirSaisie() { var a = document.activeElement; if (a && a !== document.body && a.blur) a.blur(); if (minuterie) ecrire(); }
+  function fermer() {
+    ecrire();
+    if (retourGuide) {   // le guide relit les cotes et se recalcule
+      var cible = retourGuide.replace(/[^a-z0-9_.#-]/gi, "");
+      if (history.length > 1 && document.referrer && document.referrer.indexOf(cible.split("#")[0]) >= 0) history.back(); else location.replace(cible);
+      return;
+    }
+    if (window.AplombLogement && window.AplombLogement.fermer) { window.AplombLogement.fermer(); return; }
+    history.back();
+  }
+  // Un pas en arrière : de la prise à la liste des réseaux, de la liste à la pièce, de la pièce à la maison.
+  function reculer() {
+    if (!sel.reseaux) sel = null;
+    else if (sel.trace) { Reseaux.finir(H, piece(sel.piece), sel.trace); return; }
+    else if (sel.equipement || sel.conduite || sel.ajout) sel = { piece: sel.piece, reseaux: true };
+    else { sel = { piece: sel.piece }; cadrer(); }
+    tout();
+  }
+  document.getElementById("retour").addEventListener("click", function () {
+    if (sel || gen) { if (!gen) reculer(); return; }
+    if (mode === "dessin") { mode = "plan"; tout(); return; }
+    fermer();
+  });
+  // le bouton retour du téléphone (appelé par l'appli avant de fermer la page)
+  window.aplombRetour = function () {
+    var ouvert = document.querySelector(".dialogue"); finirSaisie();
+    var bs = document.querySelectorAll(".dialogue button"); if (bs.length && !ouvert) return true;   // la cote tapée pose une question : on la laisse à l'écran
+    if (bs.length) { bs[bs.length - 1].click(); return true; }   // le dernier choix ne change rien
+    if (fenetre) { fermerFenetre(); return true; }
+    if (sel && !gen) { reculer(); return true; }
+    if (mode === "dessin" && !gen) { mode = "plan"; tout(); return true; }
+    ecrire();
+    return false;
+  };
+
+  // ------------------------------------------------------------ dialogue (saisie d'une valeur)
+  function demander(texte, valeur, unite, ok) {
+    var d = document.createElement("div"); d.className = "dialogue";
+    d.innerHTML = '<div role="dialog" aria-modal="true"><p></p><div class="ligne"><input type="number" inputmode="decimal"><span class="unite"></span></div><div class="actions"><button type="button" class="plein">Valider</button><button type="button" class="leger">Annuler</button></div></div>';
+    d.querySelector("p").textContent = texte; d.querySelector(".unite").textContent = unite || "";
+    var inp = d.querySelector("input"); inp.value = valeur == null ? "" : valeur;
+    var bs = d.querySelectorAll("button");
+    function fin(v) { d.remove(); ok(v); }
+    bs[0].addEventListener("click", function () { var v = nombre(inp.value, NaN); if (isFinite(v)) fin(v); else inp.focus(); });
+    bs[1].addEventListener("click", function () { fin(null); });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") bs[0].click(); });
+    document.body.appendChild(d); setTimeout(function () { inp.focus(); inp.select(); }, 50);
+  }
+
+  // Une question à plusieurs réponses : [[texte du bouton, action], …] ; la première est la plus probable.
+  function choisir(titre, texte, choix) {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // le clavier du téléphone cacherait le dernier choix
+    var d = document.createElement("div"); d.className = "dialogue";
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="' + esc(titre) + '"><p><b>' + esc(titre) + "</b></p><p>" + esc(texte) + "</p>" + choix.map(function (c, k) { return '<button type="button" class="' + (k ? "leger" : "plein") + '" style="width:100%;margin-top:8px">' + esc(c[0]) + "</button>"; }).join("") + "</div>";
+    d.querySelectorAll("button").forEach(function (b, k) { b.addEventListener("click", function () { d.remove(); choix[k][1](); }); });
+    document.body.appendChild(d);
+  }
+
+  // ------------------------------------------------------------ la vue (zoom, déplacement)
+  var zone = document.getElementById("plan");
+  function taille() { return { W: zone.clientWidth || 340, H: zone.clientHeight || 360 }; }
+  function bornesNiveau(ids) {
+    var b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 }, vu = false;
+    if (B) B.noeuds.forEach(function (q) { if (!ids || ids.indexOf(q.n) >= 0) { vu = true; b.x0 = Math.min(b.x0, q.x); b.y0 = Math.min(b.y0, q.y); b.x1 = Math.max(b.x1, q.x); b.y1 = Math.max(b.y1, q.y); } });
+    if (!gen) (brouillon[nCur] || []).forEach(function (t) { t.pts.forEach(function (p) { vu = true; b.x0 = Math.min(b.x0, p[0]); b.y0 = Math.min(b.y0, p[1]); b.x1 = Math.max(b.x1, p[0]); b.y1 = Math.max(b.y1, p[1]); }); });
+    return vu ? b : null;
+  }
+  function cadrer() {
+    var t = taille(), b = bornesNiveau([nCur]) || bornesNiveau(null);
+    if (!b) b = { x0: 0, y0: 0, x1: 1200, y1: 900 };
+    var marge = 40, W = Math.max(200, b.x1 - b.x0), H = Math.max(200, b.y1 - b.y0);
+    var k = Math.min((t.W - 2 * marge) / W, (t.H - 2 * marge - 30) / H);
+    k = Math.max(0.05, Math.min(2.5, k));
+    vue = { k: k, x0: (b.x0 + b.x1) / 2 - t.W / 2 / k, y0: (b.y0 + b.y1) / 2 - (t.H + 20) / 2 / k };
+  }
+  function cadrerPiece(p) {
+    var t = taille(), b = L.bornes(p), W = Math.max(150, b.x1 - b.x0), H2 = Math.max(150, b.y1 - b.y0), k = Math.min(2.5, (t.W - 90) / W, (t.H - 110) / H2);
+    vue = { k: k, x0: (b.x0 + b.x1) / 2 - t.W / 2 / k, y0: (b.y0 + b.y1) / 2 - (t.H + 20) / 2 / k };
+  }
+  function versPlan(ev) {
+    var r = zone.getBoundingClientRect();
+    return { x: (ev.clientX - r.left) / vue.k + vue.x0, y: (ev.clientY - r.top) / vue.k + vue.y0, sx: ev.clientX - r.left, sy: ev.clientY - r.top };
+  }
+  function zoomer(f, sx, sy) {
+    var t = taille(); if (sx == null) { sx = t.W / 2; sy = t.H / 2; }
+    var x = sx / vue.k + vue.x0, y = sy / vue.k + vue.y0, k = Math.max(0.04, Math.min(4, vue.k * f));
+    vue = { k: k, x0: x - sx / k, y0: y - sy / k }; dessiner();
+  }
+  document.getElementById("plus").addEventListener("click", function () { zoomer(1.4); });
+  document.getElementById("moins").addEventListener("click", function () { zoomer(1 / 1.4); });
+  document.getElementById("cadrer").addEventListener("click", function () { cadrer(); dessiner(); });
+  document.getElementById("calque").addEventListener("click", function () {
+    var ordre = ["auto", "dessous", "dessus", "aucun"]; calque = ordre[(ordre.indexOf(calque) + 1) % ordre.length]; dessiner();
+  });
+
+  // ------------------------------------------------------------ dessin du plan
+  function nv(px) { return px / vue.k; }   // pixels écran → cm
+  function voisin() {
+    if (!B) return null;
+    var dessous = M.niveauDessous(B, nCur), dessus = M.niveauAuDessus(B, nCur);
+    if (calque === "aucun") return null;
+    if (calque === "dessous") return dessous;
+    if (calque === "dessus") return dessus;
+    return dessous && M.mursDe(B, dessous.id).length ? dessous : dessus && M.mursDe(B, dessus.id).length ? dessus : null;
+  }
+  function libCalque() { var v = voisin(); return v ? "Calque : " + v.nom.toLowerCase() : "Calque : aucun"; }
+  function pt(x, y) { return r1(x) + "," + r1(y); }
+  function dessiner() {
+    if (!vue) cadrer();
+    var t = taille(), k = vue.k, s = [];
+    var x0 = vue.x0, y0 = vue.y0, x1 = x0 + t.W / k, y1 = y0 + t.H / k;
+    s.push('<svg role="img" aria-label="' + esc("Plan du niveau : " + (l.pieces.filter(function (p) { return p.n === nCur; }).map(function (p) { return p.nom; }).join(", ") || "aucune pièce")) + '" width="' + t.W + '" height="' + t.H + '" xmlns="http://www.w3.org/2000/svg" font-family="Manrope, system-ui, sans-serif"><g transform="scale(' + k + ") translate(" + (-x0) + "," + (-y0) + ')">');
+    // grille d'un mètre (5 m quand on voit de loin)
+    var pas = 100 * k < 14 ? 500 : 100;
+    for (var gx = Math.floor(x0 / pas) * pas; gx <= x1; gx += pas) s.push('<line x1="' + gx + '" y1="' + y0 + '" x2="' + gx + '" y2="' + y1 + '" stroke="' + (gx % 500 === 0 ? "#E6E3DA" : "#F1EFE9") + '" stroke-width="1" vector-effect="non-scaling-stroke"/>');
+    for (var gy = Math.floor(y0 / pas) * pas; gy <= y1; gy += pas) s.push('<line x1="' + x0 + '" y1="' + gy + '" x2="' + x1 + '" y2="' + gy + '" stroke="' + (gy % 500 === 0 ? "#E6E3DA" : "#F1EFE9") + '" stroke-width="1" vector-effect="non-scaling-stroke"/>');
+    if (!B) { dessinerAncien(s); s.push("</g></svg>"); poser(s); return; }
+    // le niveau voisin, en transparence
+    var vo = voisin();
+    if (vo) {
+      piecesNiveau(vo.id).forEach(function (p) { s.push('<polygon points="' + p.coins.map(function (c) { return pt(c.x, c.y); }).join(" ") + '" fill="#8FA3C4" fill-opacity=".07"/>'); });
+      M.mursDe(B, vo.id).forEach(function (m) {
+        var g = M.geo(B, m); if (!g) return;
+        s.push('<line x1="' + g.a.x + '" y1="' + g.a.y + '" x2="' + g.b.x + '" y2="' + g.b.y + '" stroke="#6F86AE" stroke-opacity=".55" stroke-width="' + (m.sorte === "limite" ? 1 : 2) + '" stroke-dasharray="' + (vo.ordre < niveauCourant().ordre ? "7 4" : "2 4") + '" vector-effect="non-scaling-stroke"/>');
+      });
+      B.elements.forEach(function (e) { if (e.n === vo.id && (e.type === "escalier" || e.type === "tremie")) s.push(element(e, true)); });
+    }
+    // pièces
+    var ps = piecesNiveau(nCur);
+    ps.forEach(function (p) {
+      var choisie = sel && sel.piece === p.id;
+      var d = "M" + p.coins.map(function (c) { return pt(c.x, c.y); }).join(" L") + " Z";
+      (p.trous || []).forEach(function (tr) { d += " M" + tr.map(function (c) { return pt(c.x, c.y); }).join(" L") + " Z"; });
+      s.push('<path d="' + d + '" fill="' + (choisie ? "#FFF1C7" : p.usage === "exterieur" ? "#EAF3DF" : "#FAF8F3") + '" fill-rule="evenodd"/>');
+    });
+    // meubles et équipements, discrets
+    ps.forEach(function (p) {
+      (p.meubles || []).forEach(function (m) {
+        if (!m.w || !m.d) return;
+        s.push('<rect x="' + r1(-m.w / 2) + '" y="' + r1(-m.d / 2) + '" width="' + m.w + '" height="' + m.d + '" rx="3" fill="#F1EEE6" stroke="#B9B6AC" stroke-width="1" vector-effect="non-scaling-stroke" transform="translate(' + pt(m.x, m.y) + ") rotate(" + (m.a || 0) + ')"/>');
+      });
+      if (!(sel && sel.reseaux)) (p.equipements || []).forEach(function (e) { var tq = L.EQUIPEMENTS[e.type]; if (tq) s.push('<circle cx="' + e.x + '" cy="' + e.y + '" r="' + nv(3.5) + '" fill="' + tq.c + '"/>'); });
+    });
+    // éléments
+    B.elements.forEach(function (e) { if (e.n === nCur) s.push(element(e, false)); });
+    // murs
+    var ms = M.mursDe(B, nCur), ligneChoisie = sel && sel.mur && !sel.noeud ? M.ligneDe(B, sel.mur).map(function (m) { return m.id; }) : [];
+    ms.forEach(function (m) {
+      var g = M.geo(B, m); if (!g) return;
+      var choisi = sel && (sel.mur === m.id || ligneChoisie.indexOf(m.id) >= 0 || (sel.choix && sel.choix.indexOf(m.id) >= 0));
+      if (m.sorte === "limite") {
+        if (choisi) s.push('<line x1="' + g.a.x + '" y1="' + g.a.y + '" x2="' + g.b.x + '" y2="' + g.b.y + '" stroke="#F2A900" stroke-opacity=".6" stroke-width="' + nv(10) + '" stroke-linecap="round"/>');
+        s.push('<line x1="' + g.a.x + '" y1="' + g.a.y + '" x2="' + g.b.x + '" y2="' + g.b.y + '" stroke="' + ENC.limite + '" stroke-width="1.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>');
+        return;
+      }
+      var ep = Math.max(M.epDe(m), nv(2));
+      if (choisi) s.push('<line x1="' + g.a.x + '" y1="' + g.a.y + '" x2="' + g.b.x + '" y2="' + g.b.y + '" stroke="#F2A900" stroke-width="' + (ep + nv(9)) + '" stroke-linecap="square"/>');
+      s.push('<line x1="' + g.a.x + '" y1="' + g.a.y + '" x2="' + g.b.x + '" y2="' + g.b.y + '" stroke="' + (ENC[m.sorte] || ENC.cloison) + '" stroke-width="' + ep + '" stroke-linecap="square"/>');
+      if (m.porteur === "declare" || m.porteur === "confirme" || m.sorte === "porteur") s.push('<line x1="' + g.a.x + '" y1="' + g.a.y + '" x2="' + g.b.x + '" y2="' + g.b.y + '" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="' + (m.porteur === "confirme" ? "8 3" : "3 3") + '" vector-effect="non-scaling-stroke"/>');
+      if (m.epInconnue && ep > nv(3)) s.push('<line x1="' + g.a.x + '" y1="' + g.a.y + '" x2="' + g.b.x + '" y2="' + g.b.y + '" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="' + (ep * 0.4) + '"/>');
+    });
+    // ouvertures
+    B.ouvertures.forEach(function (o) {
+      var m = M.mur(B, o.mur); if (!m || m.n !== nCur) return;
+      s.push(ouverture(o, m, sel && sel.ouv === o.id));
+    });
+    // étiquettes des pièces
+    var approx = M.echelleDe(B, nCur).approx;
+    ps.forEach(function (p) {
+      var g = p.graine || M.pointInterieur(p.coins), S = L.surfaceSol(p);
+      var fs = nv(12.5), aff = Math.sqrt(Math.abs(M.aireP(p.coins))) * k > 46;
+      if (!aff) return;
+      s.push('<text x="' + r1(g.x) + '" y="' + r1(g.y - fs * 0.2) + '" font-size="' + r1(fs) + '" font-weight="700" text-anchor="middle" fill="' + (p.aNommer ? "#8A8C84" : "#222420") + '">' + esc(p.nom) + "</text>");
+      s.push('<text x="' + r1(g.x) + '" y="' + r1(g.y + fs * 1.05) + '" font-size="' + r1(fs * 0.86) + '" text-anchor="middle" fill="#5E6058">' + (approx ? "≈ " : "") + L.fmt(S, 1) + " m²</text>");
+    });
+    // l'eau, l'électricité et le chauffage : la pièce ouverte en entier, ses voisines en plus pâle
+    if (sel && sel.reseaux) ps.forEach(function (p) { var ici = p.id === sel.piece; s.push('<g opacity="' + (ici ? 1 : 0.45) + '">' + Reseaux.dessin(p, ici ? sel : null, nv) + "</g>"); });
+    // cotes de la pièce choisie (longueurs intérieures)
+    if (sel && sel.piece) { var pc = piece(sel.piece); if (pc && pc.n === nCur) s.push(cotesPiece(pc)); }
+    if (sel && sel.mur) { var mm = M.mur(B, sel.mur); if (mm) s.push(coteMur(mm)); }
+    // poignées
+    if (mode === "plan" && sel && (sel.mur || sel.noeud)) {
+      var m2 = M.mur(B, sel.mur), g2 = m2 && M.geo(B, m2);
+      if (g2) [g2.a, g2.b].forEach(function (q) {
+        var on = sel.noeud === q.id, seul = on && sel.seul;
+        // jaune : choisi, tout ce qui s'y rattache suit ; orange : ne tient plus qu'à ce mur ; un point d'ancrage a un cœur
+        s.push('<circle cx="' + q.x + '" cy="' + q.y + '" r="' + nv(on ? 9 : 7.5) + '" fill="' + (seul ? "#E8743B" : on ? "#FFC93C" : "#FFFFFF") + '" stroke="#222420" stroke-width="2" vector-effect="non-scaling-stroke"/>');
+        if (q.garde) s.push('<circle cx="' + q.x + '" cy="' + q.y + '" r="' + nv(2.5) + '" fill="#222420"/>');
+      });
+    }
+    // brouillon du croquis
+    if (!gen) (brouillon[nCur] || []).forEach(function (tr) { s.push(trait(tr)); });
+    s.push('<polyline id="encours" fill="none" stroke="#222420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" points=""/>');
+    s.push("</g></svg>");
+    poser(s);
+  }
+  function poser(s) {
+    var ancien = zone.querySelector("svg"); if (ancien) ancien.remove();
+    zone.insertAdjacentHTML("afterbegin", s.join(""));
+    var e = document.getElementById("echelle");
+    var etat = B && M.echelleDe(B, nCur).approx ? "≈ à l'échelle du croquis" : "";
+    e.textContent = (etat ? etat + " · " : "") + "grille " + (100 * vue.k < 14 ? "5 m" : "1 m");
+    document.getElementById("calque").textContent = libCalque();
+    document.getElementById("calque").style.display = B && B.niveaux.length > 1 ? "" : "none";
+  }
+  function dessinerAncien(s) {
+    // ancien plan (pièces posées une à une) : affiché tel quel en attendant l'assemblage
+    l.pieces.forEach(function (p) {
+      if (p.type === "exterieur") return;
+      s.push('<polygon points="' + p.coins.map(function (c) { return pt(p.x + c.x, p.y + c.y); }).join(" ") + '" fill="#FAF8F3" stroke="#222420" stroke-width="2" vector-effect="non-scaling-stroke"/>');
+      var b = L.bornes(p);
+      s.push('<text x="' + r1(p.x + (b.x0 + b.x1) / 2) + '" y="' + r1(p.y + (b.y0 + b.y1) / 2) + '" font-size="' + r1(nv(12)) + '" text-anchor="middle" font-weight="700">' + esc(p.nom) + "</text>");
+    });
+  }
+  function ouverture(o, m, choisie) {
+    var g = M.geo(B, m), ep = Math.max(M.epDe(m), nv(3)), s = [];
+    var t0 = Math.max(0, o.pos), t1 = Math.min(g.L, o.pos + o.larg);
+    var A = { x: g.a.x + g.ux * t0, y: g.a.y + g.uy * t0 }, Bp = { x: g.a.x + g.ux * t1, y: g.a.y + g.uy * t1 };
+    var cote = o.cote || 1, nx = g.nx * cote, ny = g.ny * cote;
+    if (choisie) s.push('<line x1="' + r1(A.x) + '" y1="' + r1(A.y) + '" x2="' + r1(Bp.x) + '" y2="' + r1(Bp.y) + '" stroke="#F2A900" stroke-width="' + (ep + nv(12)) + '"/>');
+    s.push('<line x1="' + r1(A.x) + '" y1="' + r1(A.y) + '" x2="' + r1(Bp.x) + '" y2="' + r1(Bp.y) + '" stroke="#FFFFFF" stroke-width="' + (ep + nv(1.5)) + '"/>');
+    var trait1 = function (a, b, c, w, tir) { return '<line x1="' + r1(a.x) + '" y1="' + r1(a.y) + '" x2="' + r1(b.x) + '" y2="' + r1(b.y) + '" stroke="' + c + '" stroke-width="' + (w || 1.3) + '"' + (tir ? ' stroke-dasharray="' + tir + '"' : "") + ' vector-effect="non-scaling-stroke"/>'; };
+    var dec = function (P, d) { return { x: P.x + g.nx * d, y: P.y + g.ny * d }; };
+    // tableaux (bords du percement)
+    s.push(trait1(dec(A, -ep / 2), dec(A, ep / 2), "#222420", 1.2), trait1(dec(Bp, -ep / 2), dec(Bp, ep / 2), "#222420", 1.2));
+    if (o.type === "fenetre" || o.type === "baie" || o.type === "porte-fenetre") {
+      s.push(trait1(dec(A, -ep * 0.15), dec(Bp, -ep * 0.15), "#2F6FB5", 1.4), trait1(dec(A, ep * 0.15), dec(Bp, ep * 0.15), "#2F6FB5", 1.4));
+      if (o.type === "baie") { var mid = { x: (A.x + Bp.x) / 2, y: (A.y + Bp.y) / 2 }; s.push(trait1(dec(A, 0), dec(mid, 0), "#2F6FB5", 2.4)); }
+    }
+    if (o.type === "porte" || o.type === "porte-fenetre") {
+      // battant : charnière côté a (0) ou b (1), ouvre du côté « cote »
+      var vant = o.type === "porte-fenetre" ? [[A, Bp, (t1 - t0) / 2], [Bp, A, (t1 - t0) / 2]] : [[o.charniere ? Bp : A, o.charniere ? A : Bp, t1 - t0]];
+      vant.forEach(function (v) {
+        var H = { x: v[0].x + nx * ep / 2, y: v[0].y + ny * ep / 2 }, r = v[2];
+        var F = { x: H.x + nx * r, y: H.y + ny * r }, dir = { x: v[1].x - v[0].x, y: v[1].y - v[0].y }, Ld = Math.hypot(dir.x, dir.y) || 1;
+        var E = { x: H.x + dir.x / Ld * r, y: H.y + dir.y / Ld * r };
+        var sw = ((F.x - H.x) * (E.y - H.y) - (F.y - H.y) * (E.x - H.x)) > 0 ? 1 : 0;
+        s.push(trait1(H, F, "#474A5C", 1.4));
+        s.push('<path d="M' + pt(F.x, F.y) + " A" + r1(r) + "," + r1(r) + " 0 0 " + sw + " " + pt(E.x, E.y) + '" fill="none" stroke="#474A5C" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>');
+      });
+    }
+    if (o.conf === "estime") s.push('<circle cx="' + r1((A.x + Bp.x) / 2) + '" cy="' + r1((A.y + Bp.y) / 2) + '" r="' + nv(2.5) + '" fill="#A33A22"/>');
+    return s.join("");
+  }
+  function element(e, fantome) {
+    var T = M.TYPES_ELEMENT[e.type] || { w: 40, d: 40 }, w = e.w || T.w, d = e.d || T.d, s = [], choisi = !fantome && sel && sel.elt === e.id;
+    var op = fantome ? ' opacity=".35"' : "";
+    s.push('<g transform="translate(' + pt(e.x, e.y) + ") rotate(" + (e.a || 0) + ')"' + op + ">");
+    if (choisi) s.push('<rect x="' + r1(-w / 2 - nv(5)) + '" y="' + r1(-d / 2 - nv(5)) + '" width="' + r1(w + nv(10)) + '" height="' + r1(d + nv(10)) + '" fill="none" stroke="#F2A900" stroke-width="' + nv(5) + '"/>');
+    if (e.type === "escalier") {
+      s.push('<rect x="' + (-w / 2) + '" y="' + (-d / 2) + '" width="' + w + '" height="' + d + '" fill="#FFFFFF" stroke="#8A5A2B" stroke-width="1.5" vector-effect="non-scaling-stroke"/>');
+      for (var y = -d / 2 + 25; y < d / 2 - 5; y += 25) s.push('<line x1="' + (-w / 2) + '" y1="' + r1(y) + '" x2="' + (w / 2) + '" y2="' + r1(y) + '" stroke="#8A5A2B" stroke-width="1" vector-effect="non-scaling-stroke"/>');
+      s.push('<line x1="0" y1="' + r1(-d / 2 + 12) + '" x2="0" y2="' + r1(d / 2 - 14) + '" stroke="#8A5A2B" stroke-width="1.6" vector-effect="non-scaling-stroke"/>');
+      s.push('<path d="M' + r1(-w * 0.18) + "," + r1(d / 2 - 30) + " L0," + r1(d / 2 - 12) + " L" + r1(w * 0.18) + "," + r1(d / 2 - 30) + '" fill="none" stroke="#8A5A2B" stroke-width="1.6" vector-effect="non-scaling-stroke"/>');
+    } else if (e.type === "tremie") {
+      s.push('<rect x="' + (-w / 2) + '" y="' + (-d / 2) + '" width="' + w + '" height="' + d + '" fill="#F6F2EA" stroke="#8A5A2B" stroke-width="1.4" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>');
+      s.push('<path d="M' + (-w / 2) + "," + (-d / 2) + " L" + (w / 2) + "," + (d / 2) + " M" + (w / 2) + "," + (-d / 2) + " L" + (-w / 2) + "," + (d / 2) + '" stroke="#8A5A2B" stroke-width="1" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>');
+    } else if (e.type === "poteau") {
+      s.push('<rect x="' + (-w / 2) + '" y="' + (-d / 2) + '" width="' + w + '" height="' + d + '" fill="#34362F"/>');
+    } else {
+      s.push('<rect x="' + (-w / 2) + '" y="' + (-d / 2) + '" width="' + w + '" height="' + d + '" fill="#E9E6DE" stroke="#5E6058" stroke-width="1.2" vector-effect="non-scaling-stroke"/>');
+      s.push('<path d="M' + (-w / 2) + "," + (d / 2) + " L" + (w / 2) + "," + (-d / 2) + '" stroke="#5E6058" stroke-width="1" vector-effect="non-scaling-stroke"/>');
+    }
+    s.push("</g>");
+    return s.join("");
+  }
+  function texteCote(a, b, decal, txt, couleur) {
+    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, Ld = Math.hypot(dx, dy) || 1;
+    var nx = -dy / Ld, ny = dx / Ld, tx = mx + nx * decal, ty = my + ny * decal;
+    var ang = Math.atan2(dy, dx) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang <= -90) ang += 180;
+    var fs = nv(11.5);
+    return '<text x="' + r1(tx) + '" y="' + r1(ty) + '" dy="' + r1(fs * 0.35) + '" font-size="' + r1(fs) + '" font-weight="700" text-anchor="middle" fill="' + (couleur || "#222420") + '" stroke="#FFFFFF" stroke-width="' + r1(nv(3)) + '" paint-order="stroke" transform="rotate(' + r1(ang) + " " + r1(tx) + " " + r1(ty) + ')">' + txt + "</text>";
+  }
+  function cotesPiece(p) {
+    var s = [];
+    L.murs(p).forEach(function (mu, i) {
+      if (mu.long * vue.k < 36) return;
+      // vers l'intérieur de la pièce (mu.nx, mu.ny pointe dedans)
+      var Ld = Math.hypot(mu.b.x - mu.a.x, mu.b.y - mu.a.y) || 1, gauche = (-(mu.b.y - mu.a.y) * mu.nx + (mu.b.x - mu.a.x) * mu.ny) / Ld;
+      s.push(texteCote(mu.a, mu.b, nv(13) * (gauche > 0 ? 1 : -1), (/^≈/.test((M.origineCote(l, p, i) || {}).nom) ? "≈" : "") + Math.round(mu.long), "#222420"));
+    });
+    return s.join("");
+  }
+  function coteMur(m) {
+    var g = M.geo(B, m); if (!g) return "";
+    var d = (M.epDe(m) / 2) + nv(14);
+    return texteCote(g.a, g.b, -d, (m.mesure && Math.abs(m.mesure.v - g.L) < 1 ? "" : M.echelleDe(B, m.n).approx ? "≈" : "") + Math.round(g.L) + " cm", "#7A5A00");
+  }
+  function couleurOutil(o) { for (var i = 0; i < OUTILS.length; i++) if (OUTILS[i][0] === o) return OUTILS[i][2]; return "#222420"; }
+  function trait(t) {
+    var c = couleurOutil(t.outil), w = /exterieur|porteur/.test(t.outil) ? 3.5 : t.outil === "cloison" ? 2.5 : 3;
+    var s = '<polyline points="' + t.pts.map(function (p) { return pt(p[0], p[1]); }).join(" ") + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (t.outil === "limite" ? ' stroke-dasharray="6 5"' : "") + ' vector-effect="non-scaling-stroke" opacity=".85"/>';
+    if (t.outil === "cote" && t.pts.length > 1) {
+      var a = { x: t.pts[0][0], y: t.pts[0][1] }, b = { x: t.pts[t.pts.length - 1][0], y: t.pts[t.pts.length - 1][1] };
+      s += texteCote(a, b, -nv(12), t.valeur ? Math.round(t.valeur) + " cm" : "?", "#A33A22");
+    }
+    return s;
+  }
+
+  // ------------------------------------------------------------ toucher le plan
+  var doigts = {}, geste = null;
+  function nbDoigts() { return Object.keys(doigts).length; }
+  zone.addEventListener("pointerdown", function (ev) {
+    if (ev.target.closest && ev.target.closest(".surplan button")) return;
+    zone.setPointerCapture(ev.pointerId);
+    doigts[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    if (nbDoigts() === 2) {   // deux doigts : zoom et déplacement, quel que soit le mode
+      annulerGeste();
+      var ids = Object.keys(doigts), a = doigts[ids[0]], b = doigts[ids[1]];
+      geste = { type: "pince", d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, m0: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, vue0: { x0: vue.x0, y0: vue.y0, k: vue.k } };
+      return;
+    }
+    if (nbDoigts() > 2) return;
+    var q = versPlan(ev);
+    geste = { type: "tape", q0: q, sx: ev.clientX, sy: ev.clientY, t: Date.now(), vue0: { x0: vue.x0, y0: vue.y0, k: vue.k } };
+    if (mode === "dessin" && !gen) {
+      if (outil === "gomme") { geste.type = "gomme"; geste.efface = false; gommer(q, false); return; }
+      geste.type = "trait"; geste.pts = [[r1(q.x), r1(q.y)]];
+      return;
+    }
+    if (!B) return;
+    // reprendre ce qui est déjà choisi : poignée, mur, ouverture, élément
+    var prise = attraper(q);
+    if (prise) { geste.type = "glisse"; geste.prise = prise; geste.avant = photo(); geste.bouge = false; }
+  });
+  zone.addEventListener("pointermove", function (ev) {
+    if (!doigts[ev.pointerId]) return;
+    doigts[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    if (!geste) return;
+    if (geste.type === "pince") {
+      var ids = Object.keys(doigts); if (ids.length < 2) return;
+      var a = doigts[ids[0]], b = doigts[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y) || 1, m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      var r = zone.getBoundingClientRect(), v0 = geste.vue0, k = Math.max(0.04, Math.min(4, v0.k * d / geste.d0));
+      var px = (geste.m0.x - r.left) / v0.k + v0.x0, py = (geste.m0.y - r.top) / v0.k + v0.y0;
+      vue = { k: k, x0: px - (m.x - r.left) / k, y0: py - (m.y - r.top) / k };
+      dessinerVite(); return;
+    }
+    var q = versPlan(ev), dpx = Math.hypot(ev.clientX - geste.sx, ev.clientY - geste.sy);
+    if (geste.type === "trait") {
+      var der = geste.pts[geste.pts.length - 1];
+      if (Math.hypot(q.x - der[0], q.y - der[1]) * vue.k >= 2.5) {
+        geste.pts.push([r1(q.x), r1(q.y)]);
+        var el = document.getElementById("encours");
+        if (el) { el.setAttribute("points", geste.pts.map(function (p) { return p[0] + "," + p[1]; }).join(" ")); el.setAttribute("stroke", couleurOutil(outil)); }
+      }
+      return;
+    }
+    if (geste.type === "gomme") { gommer(q, true); return; }
+    if (geste.type === "glisse") { if (dpx > 4 || geste.bouge) glisser(q); return; }
+    if (geste.type === "tape" && dpx > 8) geste.type = "pan";
+    if (geste.type === "pan") {
+      var v0b = geste.vue0;
+      vue = { k: v0b.k, x0: v0b.x0 - (ev.clientX - geste.sx) / v0b.k, y0: v0b.y0 - (ev.clientY - geste.sy) / v0b.k };
+      dessinerVite();
+    }
+  });
+  function lacher(ev) {
+    if (!doigts[ev.pointerId]) return;
+    delete doigts[ev.pointerId];
+    if (!geste) return;
+    if (geste.type === "pince") { if (!nbDoigts()) geste = null; return; }
+    var g = geste; geste = null;
+    if (g.type === "trait") finirTrait(g.pts);
+    else if (g.type === "gomme") { if (!g.efface) gommer(g.q0, false, true); }
+    else if (g.type === "glisse") {
+      if (g.bouge) {
+        annul.push(g.avant); if (annul.length > 40) annul.shift(); refaire = []; boutonsHistorique(); M.normaliser(B, nCur); M.deriver(l);
+        if (sel && sel.noeud && !M.noeud(B, sel.noeud)) delete sel.noeud;   // rejoint un autre point
+        if (sel && sel.mur && !M.mur(B, sel.mur)) sel = null;
+        if (sel && sel.equipement) l.pieces.forEach(function (p) { if (p.equipements.some(function (e) { return e.id === sel.equipement; })) sel.piece = p.id; });   // glissé dans la pièce d'à côté
+        sauver(); tout();
+      }
+      // un appui sur un point : il est choisi (tout ce qui s'y rattache le suit) ; un second appui : il ne tient plus
+      // qu'au mur choisi (orange) ; un troisième : il retient de nouveau tout
+      else if (g.prise.type === "noeud") { sel.seul = g.prise.avant.noeud === g.prise.id ? !g.prise.avant.seul : false; tout(); }
+      else toucher(g.q0);
+    } else if (g.type === "tape") toucher(g.q0);
+  }
+  zone.addEventListener("pointerup", lacher);
+  zone.addEventListener("pointercancel", function (ev) { delete doigts[ev.pointerId]; if (geste && (geste.type !== "pince" || !nbDoigts())) annulerGeste(); dessiner(); });
+  zone.addEventListener("wheel", function (ev) { ev.preventDefault(); var r = zone.getBoundingClientRect(); zoomer(ev.deltaY < 0 ? 1.15 : 1 / 1.15, ev.clientX - r.left, ev.clientY - r.top); }, { passive: false });
+  // Un geste coupé (deuxième doigt, appel, tiroir du téléphone) : ce qui glissait revient à sa place, sinon le plan affiché
+  // ne serait plus celui qui est enregistré, et « Annuler » n'en saurait rien.
+  function annulerGeste() {
+    var g = geste; geste = null; if (!g) return;
+    if (g.type === "trait") { var el = document.getElementById("encours"); if (el) el.setAttribute("points", ""); }
+    if (g.type === "glisse" && g.prise.type === "noeud" && sel) { if (g.prise.avant.noeud) sel.noeud = g.prise.avant.noeud; else delete sel.noeud; sel.seul = g.prise.avant.seul; }
+    if (g.type === "glisse" && g.bouge) { revenir(g.avant); verifierSel(); tout(); }
+  }
+  var rafVite = 0;
+  function dessinerVite() { if (rafVite) return; rafVite = requestAnimationFrame(function () { rafVite = 0; dessiner(); }); }
+
+  // Ce qu'il y a sous le doigt (cm), par ordre de priorité.
+  function sousLeDoigt(q) {
+    var tolPx = 14, r = null;
+    // ouvertures
+    B.ouvertures.forEach(function (o) {
+      if (r) return; var m = M.mur(B, o.mur); if (!m || m.n !== nCur) return; var g = M.geo(B, m);
+      var t = (q.x - g.a.x) * g.ux + (q.y - g.a.y) * g.uy, d = Math.abs((q.x - g.a.x) * g.nx + (q.y - g.a.y) * g.ny);
+      if (t > o.pos - nv(4) && t < o.pos + o.larg + nv(4) && d < M.epDe(m) / 2 + nv(tolPx)) r = { ouv: o.id };
+    });
+    if (r) return r;
+    // éléments
+    B.elements.forEach(function (e) {
+      if (r || e.n !== nCur) return;
+      var a = -(e.a || 0) * Math.PI / 180, dx = q.x - e.x, dy = q.y - e.y, lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+      var T = M.TYPES_ELEMENT[e.type] || { w: 40, d: 40 };
+      if (Math.abs(lx) < (e.w || T.w) / 2 + nv(6) && Math.abs(ly) < (e.d || T.d) / 2 + nv(6)) r = { elt: e.id };
+    });
+    if (r) return r;
+    // murs
+    var best = null;
+    M.mursDe(B, nCur).forEach(function (m) {
+      var g = M.geo(B, m); if (!g) return;
+      var d = M.distSeg(q.x, q.y, g.a, g.b), lim = M.epDe(m) / 2 + nv(tolPx);
+      if (d < lim && (!best || d < best.d)) best = { d: d, m: m };
+    });
+    if (best) return { mur: best.m.id };
+    var p = piecesNiveau(nCur).filter(function (x) { return L.dedans(x, q.x, q.y); })[0];
+    return p ? { piece: p.id } : null;
+  }
+  function toucher(q) {
+    if (mode === "dessin" || !B) return;
+    if (sel && sel.reseaux) { toucherReseaux(q); return; }
+    var h = sousLeDoigt(q);
+    if (ancrage) {   // poser un point d'ancrage là où le doigt touche le mur
+      ancrage = null;
+      var mA = h && h.mur ? M.mur(B, h.mur) : null;
+      if (mA) {
+        var qA = null;
+        changer(function () { qA = M.ancrer(B, mA, q.x, q.y); if (qA) M.journal(B, "Point d'ancrage posé"); sel = qA ? { mur: mA.id, noeud: qA.id } : { mur: mA.id }; });
+        if (!qA) alert("Trop près d'un bout du mur : le bout sert déjà de point. Touche un peu plus loin.");
+        return;
+      }
+    }
+    if (sel && sel.choix) {   // choisir les cloisons à reprendre au nouveau niveau
+      if (h && h.mur) { var i = sel.choix.indexOf(h.mur); if (i >= 0) sel.choix.splice(i, 1); else sel.choix.push(h.mur); }
+      tout(); return;
+    }
+    sel = h; tout();
+  }
+  // Les réseaux : un point de conduite, une arrivée ou une conduite à choisir, la pièce d'à côté.
+  function toucherReseaux(q) {
+    var p = piece(sel.piece), x = null;
+    if (sel.trace) { changer(function () { Reseaux.poserPoint(p, sel.trace, q); }); return; }
+    [p].concat(piecesNiveau(nCur)).forEach(function (o) { if (!x && (x = Reseaux.sousLeDoigt(o, q, nv))) p = o; });
+    if (!x) p = piecesNiveau(nCur).filter(function (o) { return L.dedans(o, q.x, q.y); })[0] || p;
+    sel = Object.assign({ piece: p.id, reseaux: true }, x); tout();
+  }
+  // Glisser ce qui est déjà choisi.
+  function attraper(q) {
+    if (!sel || mode !== "plan") return null;
+    if (sel.reseaux) {
+      var pr = piece(sel.piece), x = sel.equipement && Reseaux.sousLeDoigt(pr, q, nv), i = sel.conduite ? Reseaux.pointSousLeDoigt(pr, sel.conduite, q, nv) : -1;
+      return x && x.equipement === sel.equipement ? { type: "equipement" } : i >= 0 ? { type: "point", i: i } : null;
+    }
+    if (sel.mur || sel.noeud) {
+      var m = M.mur(B, sel.mur), g = m && M.geo(B, m); if (!g) return null;
+      // un bout : seulement tout près (et jamais plus du quart du mur), sinon c'est le mur entier qu'on glisse
+      var rayon = Math.min(nv(20), g.L * 0.25);
+      var n = [g.a, g.b].filter(function (x) { return Math.hypot(x.x - q.x, x.y - q.y) < rayon; }).sort(function (a, b) { return Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y); })[0];
+      if (n) { var avant = { noeud: sel.noeud, seul: !!sel.seul }; if (sel.noeud !== n.id) sel.seul = false; sel.noeud = n.id; return { type: "noeud", id: n.id, ox: n.x - q.x, oy: n.y - q.y, avant: avant }; }
+      if (M.distSeg(q.x, q.y, g.a, g.b) < M.epDe(m) / 2 + nv(16)) return { type: "mur", id: m.id, d: 0, q0: q };
+    }
+    if (sel.ouv) {
+      var o = M.ouverture(B, sel.ouv), mo = o && M.mur(B, o.mur), go = mo && M.geo(B, mo); if (!go) return null;
+      var t = (q.x - go.a.x) * go.ux + (q.y - go.a.y) * go.uy;
+      if (t > o.pos - nv(20) && t < o.pos + o.larg + nv(20) && Math.abs((q.x - go.a.x) * go.nx + (q.y - go.a.y) * go.ny) < M.epDe(mo) / 2 + nv(22)) return { type: "ouv", id: o.id, dt: t - o.pos };
+    }
+    if (sel.elt) {
+      var e = M.element(B, sel.elt); if (!e) return null;
+      if (Math.hypot(q.x - e.x, q.y - e.y) < Math.max(e.w || 40, e.d || 40) / 2 + nv(20)) return { type: "elt", id: e.id, ox: e.x - q.x, oy: e.y - q.y };
+    }
+    return null;
+  }
+  function glisser(q) {
+    var p = geste.prise; geste.bouge = true;
+    if (p.type === "equipement") Reseaux.glisserEquipement(piece(sel.piece), sel.equipement, q);
+    if (p.type === "point") Reseaux.glisserPoint(piece(sel.piece), sel.conduite, p.i, q);
+    if (p.type === "noeud") {
+      // point orange (« seulement ce mur ») : au premier mouvement, le bout du mur choisi se détache des autres murs
+      if (sel && sel.seul && !p.detache) { var nd = M.detacher(B, sel.mur, p.id); p.detache = true; if (nd) { p.id = nd.id; sel.noeud = nd.id; } }
+      var x = q.x + p.ox, y = q.y + p.oy, n = M.noeud(B, p.id);
+      // aimant : sur un autre point tout proche (12 px : ils se rejoignent au lâcher), sinon à l'équerre des nœuds voisins (10 px)
+      var proche = null;
+      M.noeudsDe(B, nCur).forEach(function (o) { if (o.id === p.id) return; var d = Math.hypot(o.x - x, o.y - y); if (d < nv(12) && (!proche || d < proche.d)) proche = { d: d, o: o }; });
+      if (proche) { x = proche.o.x; y = proche.o.y; }
+      else M.mursDe(B, nCur).forEach(function (m) {
+        var o = m.a === p.id ? M.noeud(B, m.b) : m.b === p.id ? M.noeud(B, m.a) : null; if (!o) return;
+        if (Math.abs(x - o.x) < nv(10)) x = o.x; if (Math.abs(y - o.y) < nv(10)) y = o.y;
+      });
+      M.deplacerNoeud(l, n.id, Math.round(x), Math.round(y));
+      M.deriver(l);
+    } else if (p.type === "mur") {
+      var m = M.mur(B, p.id), g = M.geo(B, m); if (!g) return;
+      var d = Math.round((q.x - p.q0.x) * g.nx + (q.y - p.q0.y) * g.ny), delta = d - p.d;
+      if (delta) { M.deplacerLigne(l, p.id, delta); p.d = d; M.deriver(l); if (!M.mur(B, p.id)) { geste = null; sel = null; } }
+    } else if (p.type === "ouv") {
+      var o = M.ouverture(B, p.id), mo = M.mur(B, o.mur), go = M.geo(B, mo);
+      var t = (q.x - go.a.x) * go.ux + (q.y - go.a.y) * go.uy;
+      var pl = M.placeSurMur(l, mo); o.pos = Math.max(pl.min, Math.min(pl.max - o.larg, Math.round(t - p.dt)));
+      M.deriver(l);
+    } else if (p.type === "elt") {
+      var e = M.element(B, p.id); e.x = Math.round(q.x + p.ox); e.y = Math.round(q.y + p.oy);
+    }
+    dessinerVite();
+  }
+
+  // ------------------------------------------------------------ croquis
+  function finirTrait(pts) {
+    var el = document.getElementById("encours"); if (el) el.setAttribute("points", "");
+    if (!pts || !pts.length) return;
+    var e = 1 / vue.k, L0 = 0; for (var i = 1; i < pts.length; i++) L0 += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    var ponctuel = L0 * vue.k < 10;
+    if (ponctuel && outil !== "poteau" && outil !== "gaine") { dessiner(); return; }   // un simple toucher : rien
+    var t = { outil: outil, pts: pts, e: r1(e * 100) / 100 };
+    brouillon[nCur] = brouillon[nCur] || [];
+    if (outil === "cote") {
+      demander("Longueur réelle de ce que tu viens de coter ?", null, "cm", function (v) {
+        if (v == null || !(v > 10)) { dessiner(); return; }
+        t.valeur = v; brouillon[nCur].push(t); sauverBrouillon(); dessiner(); pied();
+      });
+      return;
+    }
+    brouillon[nCur].push(t); sauverBrouillon();
+    dessiner(); pied();
+  }
+  function gommer(q, glisse, tape) {
+    var tr = brouillon[nCur] || [], avant = tr.length, lim = nv(14);
+    brouillon[nCur] = tr.filter(function (t) { return !t.pts.some(function (p) { return Math.hypot(p[0] - q.x, p[1] - q.y) < lim; }); });
+    if (brouillon[nCur].length !== avant) { if (geste) geste.efface = true; sauverBrouillon(); dessiner(); pied(); return; }
+    if (tape && B) {   // un toucher sur ce qui est construit : on l'enlève (annulable)
+      var h = sousLeDoigt(q); if (!h || h.piece) return;
+      changer(function () {
+        if (h.ouv) B.ouvertures = B.ouvertures.filter(function (o) { return o.id !== h.ouv; });
+        else if (h.elt) B.elements = B.elements.filter(function (e) { return e.id !== h.elt; });
+        else if (h.mur) { M.supprimerMur(B, h.mur); M.normaliser(B, nCur); }
+        M.journal(B, "Effacé à la gomme");
+      });
+    }
+  }
+  function cle(q) { var p = q.mid || q.a || [0, 0]; return q.type + "@" + Math.round(p[0] / 40) + "," + Math.round(p[1] / 40); }
+  function generer() {
+    var traits = brouillon[nCur] || [];
+    if (!traits.length) return;
+    if (minuterie) ecrire();
+    gen = { n: nCur, avant: photo(), traits: traits.slice(), garder: [], ajouts: [], repondu: {}, annulAvant: annul.length };
+    // le croquis ne s'efface qu'avec « Garder ce plan » : d'ici là, il est toujours là si l'appli se ferme
+    lancerGen();
+  }
+  function lancerGen() {
+    revenir(gen.avant); nCur = gen.n;
+    var ancres = [];
+    [nCur, (M.niveauDessous(B, nCur) || {}).id, (M.niveauAuDessus(B, nCur) || {}).id].forEach(function (n, i) {
+      if (!n) return;
+      M.mursDe(B, n).forEach(function (m) { if (i && m.sorte !== "exterieur" && m.sorte !== "porteur") return; var g = M.geo(B, m); if (g) ancres.push({ a: [g.a.x, g.a.y], b: [g.b.x, g.b.y] }); });
+    });
+    var res, r;
+    try {
+      res = C.interpreter(gen.traits.concat(gen.ajouts), { ancres: ancres, garder: gen.garder });
+      r = C.appliquer(l, nCur, res);
+    } catch (e) {
+      console.error(e); revenir(gen.avant); gen = null;
+      alert("Je n'ai pas réussi à lire ce croquis. Ton dessin est gardé : essaie de refaire le trait qui pose problème.");
+      tout(); return;
+    }
+    gen.resultat = r;
+    gen.questions = r.questions.filter(function (q) { return !gen.repondu[cle(q)]; });
+    mode = "plan"; sel = null;
+    cadrer(); tout();
+  }
+  function repondre(q, choix) {
+    gen.repondu[cle(q)] = choix;
+    if (q.type === "angle" && choix === "garder") { gen.garder.push(q.mid); lancerGen(); return; }
+    if (q.type === "fermer" && (choix === "raccorder" || choix === "passage")) {
+      gen.ajouts.push({ outil: q.sorte || "cloison", pts: [q.a, q.b], e: 0.5 });
+      if (choix === "passage") gen.ajouts.push({ outil: "passage", pts: [q.a, q.b], e: 0.5 });
+      lancerGen(); return;
+    }
+    if (q.type === "petit") {
+      var p = piece(q.piece);
+      if (p && choix !== "garder") M.choisirUsage(l, p, choix === "gaine" ? "autre" : choix);
+      if (p && choix === "gaine") p.nom = "Gaine";
+    }
+    gen.questions = gen.questions.filter(function (x) { return x !== q; });
+    tout();
+  }
+  function validerGen() {
+    annul.push(gen.avant); if (annul.length > 40) annul.shift(); refaire = []; boutonsHistorique();
+    M.garderVersion(l, "Plan généré depuis le croquis");
+    var n = gen.n; gen = null;
+    if (ecrire() !== false) { brouillon[n] = []; sauverBrouillon(); } else sauver();   // le plan est écrit : le croquis y est passé
+    tout();
+  }
+  function abandonnerGen() { revenir(gen.avant); gen = null; mode = "dessin"; tout(); }
+
+  // ------------------------------------------------------------ panneaux
+  var actions = [];
+  function bouton(lib, f, classe, attrs) { actions.push(f); return '<button type="button" class="' + (classe || "leger") + '" data-action="' + (actions.length - 1) + '"' + (attrs || "") + ">" + lib + "</button>"; }
+  function champ(lib, valeur, unite, change, attrs) {
+    var id = "c" + Math.random().toString(36).slice(2);
+    setTimeout(function () { var el = document.getElementById(id); if (el) el.addEventListener("change", function () { change(el.value); }); }, 0);
+    return '<div class="ligne"><label for="' + id + '">' + lib + '</label><input id="' + id + '" type="' + (unite ? "number" : "text") + '" inputmode="' + (unite ? "decimal" : "text") + '" value="' + esc(valeur) + '"' + (attrs || "") + ">" + (unite ? '<span class="unite">' + unite + "</span>" : "") + "</div>";
+  }
+  function liste(lib, options, valeur, change) {
+    var id = "c" + Math.random().toString(36).slice(2);
+    setTimeout(function () { var el = document.getElementById(id); if (el) el.addEventListener("change", function () { change(el.value); }); }, 0);
+    return '<div class="ligne"><label for="' + id + '">' + lib + '</label><select id="' + id + '">' + options.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(valeur) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select></div>";
+  }
+  function caseACocher(lib, coche, change) {
+    var id = "c" + Math.random().toString(36).slice(2);
+    setTimeout(function () { var el = document.getElementById(id); if (el) el.addEventListener("change", function () { change(el.checked); }); }, 0);
+    return '<div class="ligne"><input id="' + id + '" type="checkbox"' + (coche ? " checked" : "") + '><label for="' + id + '" style="color:var(--texte)">' + lib + "</label></div>";
+  }
+  function couleurChamp(lib, valeur, change, palette) {
+    if (!window.Teinte) return "";
+    var id = "c" + Math.random().toString(36).slice(2);
+    setTimeout(function () { var el = document.getElementById(id); if (el) el.addEventListener("change", function () { change(el.value); }); }, 0);
+    return '<div class="ligne"><label for="' + id + '-b">' + lib + "</label>" + Teinte.champ({ id: id, valeur: valeur, palette: palette, titre: lib }) + "</div>";
+  }
+  function conseil(qui, texte, niveau, boutons) {
+    var img = qui === "Julia" ? "../art/julia_tete.webp" : "../art/julien_tete.webp";
+    return '<div class="conseil ' + (niveau || "") + '"><img src="' + img + '" alt=""><div><b>' + qui + "</b><br><span>" + texte + "</span>" + (boutons ? '<div class="actions">' + boutons + "</div>" : "") + "</div></div>";
+  }
+
+  function panneau() {
+    actions = [];
+    var h = "";
+    if (sel && sel.projets) h = panneauProjets();   // avant tout : un plan raté doit toujours pouvoir être supprimé
+    else if (!B) h = panneauMigration();
+    else if (gen) h = panneauQuestions();
+    else if (mode === "dessin") h = panneauDessin();
+    else if (sel && sel.ajoutNiveau) h = panneauAjoutNiveau();
+    else if (sel && sel.choix) h = panneauChoixCloisons();
+    else if (sel && sel.niveau) h = panneauNiveau();
+    else if (sel && sel.historique) h = panneauHistorique();
+    else if (sel && sel.reglages) h = panneauReglages();
+    else if (sel && sel.scanner) h = panneauScanner();
+    else if (sel && sel.reseaux) h = panneauReseaux(piece(sel.piece));
+    else if (sel && sel.piece) h = panneauPiece(piece(sel.piece));
+    else if (sel && sel.ouv) h = panneauOuverture(M.ouverture(B, sel.ouv));
+    else if (sel && sel.elt) h = panneauElement(M.element(B, sel.elt));
+    else if (sel && (sel.mur || sel.noeud)) h = panneauMur(M.mur(B, sel.mur));
+    else h = panneauMaison();
+    var el = document.getElementById("panneau");
+    el.innerHTML = '<div class="panneau">' + h + "</div>";
+    el.querySelectorAll("[data-action]").forEach(function (b) { b.addEventListener("click", function () { actions[+b.getAttribute("data-action")](); }); });
+  }
+
+  function panneauMigration() {
+    var n = l.pieces.filter(function (p) { return p.type !== "exterieur"; }).length;
+    var h = "<h2>Ton plan, pièce par pièce</h2>";
+    h += '<p class="note">Tu as dessiné ' + n + " pièce" + (n > 1 ? "s" : "") + " une à une. Je peux les assembler en une maison : les murs qui se touchent deviennent un seul mur partagé, chaque étage devient un niveau. Tes cotes, portes, équipements et meubles restent.</p>";
+    h += conseil("Nico", "Ton ancien plan est mis de côté avant l'assemblage : si le résultat ne te plaît pas, tu reviens en arrière d'un toucher (Historique).");
+    h += '<div class="actions">' + bouton("Assembler mon plan", function () {
+      var avant = photo();
+      try {
+        if (!M.garderAncien(avant) && !sansVersion()) return;
+        M.migrer(l); B = l.bati; M.deriver(l);
+        nCur = (M.niveaux(B).filter(function (x) { return x.ordre === 0; })[0] || M.niveaux(B)[0]).id;
+        annul.push(avant); boutonsHistorique();
+        M.garderVersion(l, "Maison assemblée");
+        L.enregistrer(l); cadrer(); tout();
+      } catch (e) {
+        console.error(e); revenir(avant);
+        alert("L'assemblage n'a pas marché sur ce plan. Rien n'a changé.");
+        tout();
+      }
+    }, "plein") + '<a class="bouton leger" href="logement.html?ancien=1">Garder l\'ancien éditeur</a></div>';
+    return h;
+  }
+
+  function panneauMaison() {
+    var bi = M.bilan(l), N = niveauCourant(), ps = piecesNiveau(nCur);
+    var h = "<h2>" + esc(B.nom || "Mon logement") + ' <span id="enregistre" class="enregistre"></span></h2>';
+    if (!M.mursDe(B, nCur).length && !(brouillon[nCur] || []).length) {
+      h += '<p class="note">' + esc(N.nom) + " est vide. Dessine-le à main levée : le tour de la maison, puis les cloisons, les portes et les fenêtres. Je redresse, je raccorde et je trouve les pièces.</p>";
+      if (M.niveauDessous(B, nCur) && M.mursDe(B, M.niveauDessous(B, nCur).id).length) h += '<p class="note">Le niveau du dessous apparaît en bleu, en transparence : sers-t\'en comme repère.</p>';
+      h += '<div class="actions">' + bouton("<i class=pic-crayon></i> Dessiner " + esc(N.nom.toLowerCase()), function () { mode = "dessin"; sel = null; tout(); }, "plein") + "</div>";
+    } else {
+      h += '<div class="chiffres"><div><b>' + (B.niveaux.some(function (x) { return M.echelleDe(B, x.id).approx; }) ? "≈ " : "") + L.fmt(bi.surface, 1) + " m²</b>au sol (" + bi.niveaux + " niveau" + (bi.niveaux > 1 ? "x" : "") + ")</div><div><b>" + bi.pieces + "</b>pièce" + (bi.pieces > 1 ? "s" : "") + "</div><div><b>" +
+        (bi.emprise ? L.fmt(bi.emprise.w / 100, 1) + " × " + L.fmt(bi.emprise.d / 100, 1) + " m" : "—") + "</b>emprise</div></div>";
+      h += '<p class="note">Touche une pièce, un mur, une porte pour le régler. Glisse avec un doigt pour te déplacer, pince pour zoomer.</p>';
+      h += '<div class="actions">' + bouton("<i class=pic-crayon></i> Compléter au croquis", function () { mode = "dessin"; sel = null; tout(); }) + bouton("Voir en 3D", function () { voir3d("maison", "Mon logement en 3D"); }) +
+        (B.niveaux.length > 1 ? bouton("3D de ce niveau", function () { voir3d("niveau:" + nCur, N.nom + " en 3D"); }) : "") + "</div>";
+    }
+    // messages de cohérence
+    var co = M.coherence(l).filter(function (c) { return !c.n || c.n === nCur; });
+    if (co.length) {
+      h += "<h3>À regarder</h3>";
+      co.slice(0, 8).forEach(function (c) {
+        var bs = "";
+        if (c.cible) bs += bouton("Voir", function () { sel = c.cible.mur ? { mur: c.cible.mur } : c.cible.piece ? { piece: c.cible.piece } : { elt: c.cible.element }; tout(); });
+        if (c.action) bs += bouton(esc(c.action.lib), function () { agir(c.action.code); });
+        bs += bouton("Ne plus le dire", function () { changer(function () { B.ignores = (B.ignores || []).concat([c.id]); }, { sansDeriver: true }); });
+        h += conseil(c.niveau === "attention" ? "Julia" : "Nico", esc(c.texte), c.niveau, bs);
+      });
+      if (co.length > 8) h += '<p class="note">Et ' + (co.length - 8) + (co.length > 9 ? " autres remarques" : " autre remarque") + ", à voir ensuite.</p>";
+    }
+    h += "<h3>Scanner</h3>" + '<p class="note">Tu marches, le téléphone filme et mesure. Le plan se fait tout seul : murs, portes, fenêtres, niveaux.</p>';
+    if (scanAttend()) h += conseil("Nico", "Ton scan du " + quand(scanGarde().date) + " attend ta décision.", "", bouton("Voir le résultat", ouvrirScan));
+    h += '<div class="actions">' + bouton("Le logement", function () { sel = { scanner: "logement" }; tout(); }) + bouton("Une pièce", function () { sel = { scanner: "piece" }; tout(); }) + "</div>";
+    h += '<div class="actions">' + bouton("Réglages de la maison", function () { sel = { reglages: true }; tout(); }) + bouton("Historique", function () { sel = { historique: true }; tout(); }) + "</div>";
+    h += '<p class="note">Tout reste sur ton téléphone. Les guides prennent ces mesures pour leurs calculs et leurs plans.</p>';
+    return h;
+  }
+  // ------------------------------------------------------------ Scanner : une pièce, le logement (mesure en marchant, ScanAR)
+  function scanEtat() {   // « oui », « installer », « attente », « non », ou « page » hors de l'appli
+    if (!window.AplombScan) return "page";
+    try { return AplombScan.possible() ? String(AplombScan.ar()) : "non"; } catch (e) { return "non"; }
+  }
+  function aScanner() {   // les pièces du plan, tous niveaux (pas l'extérieur), dans l'ordre des niveaux
+    var ns = M.niveaux(B).slice().sort(function (a, b) { return a.ordre - b.ordre; }), r = [];
+    ns.forEach(function (N) { piecesNiveau(N.id).forEach(function (p) { if (p.type !== "exterieur" && p.coins && p.coins.length >= 3) r.push({ p: p, N: N }); }); });
+    return r;
+  }
+  function dejaScannee(p) {
+    try { var x = JSON.parse(Logement.lireCarnet(p.id) || "null"); return x && x.scan && x.scan.ar ? x.scan.date : 0; } catch (e) { return 0; }
+  }
+  function quand(t) { var d = new Date(t); return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2); }
+  var scanMurs = true;   // toucher les murs avec le téléphone avant de filmer
+  var scanPiece = null, scanFini = null, releveLu = null;   // releveLu : le scan du logement lu (marche.js), en attente d'une décision
+  // Le dernier scan du logement est gardé jusqu'au suivant : on peut fermer l'appli avant d'avoir choisi quoi en faire.
+  var CLE_SCAN = Logement.cleProjet("aplomb-scan-logement");
+  // Il est écrit en fichier, à côté de ses photos : la mémoire de la page est petite, et les versions du plan la remplissent.
+  var FICHIER_SCAN = Logement.cleProjet("scan-attente"), scanTexte = null;
+  function scanGarde() {
+    if (scanTexte == null) {
+      scanTexte = ""; var P = window.AplombPhotos;
+      try { if (P && P.texte) scanTexte = P.texte(FICHIER_SCAN) || ""; } catch (e) { }
+      try { scanTexte = scanTexte || localStorage.getItem(CLE_SCAN) || ""; } catch (e) { }
+    }
+    try { return JSON.parse(scanTexte || "null"); } catch (e) { return null; }
+  }
+  // Vrai si c'est écrit. Sinon le scan n'est que dans cette page, et l'ancien est encore sur le téléphone.
+  function garderScan(x) {
+    var P = window.AplombPhotos, t = scanTexte = JSON.stringify(x);
+    try { if (P && P.garderTexte && P.garderTexte(FICHIER_SCAN, t)) { try { localStorage.removeItem(CLE_SCAN); } catch (e) { } return true; } } catch (e) { }
+    try { localStorage.setItem(CLE_SCAN, t); } catch (e) { return false; }
+    try { if (P) P.supprimer(FICHIER_SCAN); } catch (e) { }   // le fichier d'avant passerait devant
+    return true;
+  }
+  function scanAttend() { var x = scanGarde(); return !!(x && !x.fait); }
+  function ouvrirScan() {
+    var x = scanGarde(); if (!x) return;
+    sel = { scanner: "lecture" }; tout();
+    setTimeout(function () {   // le calcul prend quelques secondes : l'écran d'attente d'abord
+      var R = window.Marche.logement(x, window.AplombPhotos, l, nCur);
+      if (R.erreur) { releveLu = null; sel = { scanner: "rate", erreur: R.erreur }; } else { releveLu = R; sel = { scanner: "resultat" }; }
+      tout();
+    }, 60);
+  }
+  // Les photos et les points d'un scan du logement dont on n'a plus besoin. neuf : le scan qui le remplace, ses fichiers restent.
+  function jeterFichiersScan(x, neuf) {
+    var P = window.AplombPhotos, gardes = neuf ? Sc.nomsScan(neuf) : [];
+    if (P && x) Sc.effacer((x.fait ? (x.nuage ? [x.nuage.nom] : []) : Sc.nomsScan(x)).filter(function (n) { return gardes.indexOf(n) < 0; }), P, l);   // sauf ce qu'une pièce cite encore
+  }
+  function oublierScanGarde() {
+    var x = scanGarde(); if (!x) return;
+    jeterFichiersScan(x); scanTexte = "";
+    try { if (window.AplombPhotos) AplombPhotos.supprimer(FICHIER_SCAN); } catch (e) { }
+    localStorage.removeItem(CLE_SCAN); releveLu = null;
+  }
+  // Le plan mesuré, avec celui d'avant en pointillés quand il y en a un.
+  function dessinReleve(R) {
+    var h = "";
+    R.niveaux.forEach(function (x) {
+      if (!x.dedans.length) return;
+      var T = x.dedans.map(function (c) { return c.map(function (q) { return Marche.mettre(R.pose, q); }); }), vieux = R.cale ? piecesNiveau(x.id).filter(function (p) { return p.coins && p.type !== "exterieur"; }) : [];
+      var xs = [], ys = []; T.concat(vieux.map(function (p) { return p.coins.map(function (c) { return [c.x, c.y]; }); })).forEach(function (c) { c.forEach(function (q) { xs.push(q[0]); ys.push(q[1]); }); });
+      var x0 = Math.min.apply(null, xs) - 25, y0 = Math.min.apply(null, ys) - 25, W = Math.max.apply(null, xs) + 25 - x0, H = Math.max.apply(null, ys) + 25 - y0, e = Math.max(W / 320, H / 300);
+      var N = x.id && M.niveau(B, x.id);
+      if (R.niveaux.length > 1) h += '<p class="note"><b>' + esc(N ? N.nom : M.nomNiveau(x.ordre)) + "</b></p>";
+      h += '<svg style="display:block;max-width:100%;margin:6px auto" width="' + Math.round(W / e) + '" height="' + Math.round(H / e) + '" viewBox="' + [x0, y0, W, H].map(Math.round).join(" ") + '">';
+      T.forEach(function (c, i) {
+        var pts = c.map(function (q) { return q.map(Math.round).join(","); }).join(" "), g = M.pointInterieur(c.map(function (q) { return { x: q[0], y: q[1] }; })), f = x.fiche[i], a = Math.abs(M.aireP(c.map(function (q) { return { x: q[0], y: q[1] }; }))) / 1e4;
+        h += '<polygon points="' + pts + '" fill="var(--surface)" stroke="#E3A600" stroke-width="' + 3 * e + '" stroke-linejoin="round"/>';
+        if (g) h += '<text x="' + Math.round(g.x) + '" y="' + Math.round(g.y) + '" text-anchor="middle" font-size="' + 11 * e + '" font-weight="700" fill="var(--texte)">' + (f ? esc(f.p.nom) : "") + '<tspan x="' + Math.round(g.x) + '" dy="' + (f ? 13 * e : 0) + '">' + L.fmt(a, 1) + " m²</tspan></text>";
+        x.N.pieces[i].ouvertures.forEach(function (o) {
+          var q0 = x.N.pieces[i].coins[o.cote], q1 = x.N.pieces[i].coins[(o.cote + 1) % x.N.pieces[i].coins.length], D = Math.hypot(q1[0] - q0[0], q1[1] - q0[1]) || 1, dx = (q1[0] - q0[0]) / D * o.larg / 2, dy = (q1[1] - q0[1]) / D * o.larg / 2;
+          var A = Marche.mettre(R.pose, [o.P[0] - dx, o.P[1] - dy]), Z = Marche.mettre(R.pose, [o.P[0] + dx, o.P[1] + dy]);
+          h += '<line x1="' + Math.round(A[0]) + '" y1="' + Math.round(A[1]) + '" x2="' + Math.round(Z[0]) + '" y2="' + Math.round(Z[1]) + '" stroke="#2F6FB5" stroke-width="' + (o.type === "fenetre" ? 4 : 7) * e + '"/>';
+        });
+      });
+      vieux.forEach(function (p) { h += '<polygon points="' + p.coins.map(function (c) { return Math.round(c.x) + "," + Math.round(c.y); }).join(" ") + '" fill="none" stroke="var(--texte2)" stroke-width="' + 1.5 * e + '" stroke-dasharray="' + 5 * e + " " + 4 * e + '"/>'; });
+      h += "</svg>";
+    });
+    return h;
+  }
+  // remplacer : le plan des niveaux scannés devient celui du scan ; sinon le plan reste, et chaque pièce reçoit son scan.
+  function garderReleve(remplacer) {
+    var R = releveLu; if (!R) return;
+    if (remplacer) {
+      var avait = aScanner().length > 0; if (avait) M.garderVersion(l, "Avant le scan du logement");
+      changer(function () { R.ids = Marche.construire(R, l); M.journal(B, "Plan refait d'après le scan du logement"); }, { version: "Plan d'après le scan" });
+      if (!R.ids) return;   // annulé par changer (rien n'a bougé)
+    }
+    var P = window.AplombPhotos, r = Marche.ranger(R, l, P), x = scanGarde();
+    if (r.some(function (y) { return y.rate; })) alert("Il n'y a plus assez de place pour ranger les photos de toutes les pièces. Le scan est gardé : libère de la place, puis rouvre-le pour finir.");
+    else {
+      if (P) Sc.effacer(r.libres, P, l);   // prises entre deux pièces ou dans l'escalier : elles ne servent à aucune
+      if (x) { x.fait = true; garderScan(x); }
+    }
+    scanFini = r; releveLu = null; sel = { scanner: "fait" }; cadrer(); tout();
+  }
+  function panneauReleve() {
+    var R = releveLu, ici = aScanner().length > 0, n = R.niveaux.filter(function (x) { return x.dedans.length; }).length, h = "<h2>Ton logement, mesuré</h2>";
+    h += dessinReleve(R);
+    if (R.G && R.G.remis) h += conseil("Julia", "Tes touches ne faisaient pas le tour dans l'ordre : je les ai remises en place. Vérifie bien la forme avant de créer le plan.", "attention");
+    h += '<p class="note">' + R.nPieces + " pièce" + (R.nPieces > 1 ? "s" : "") + ", " + L.fmt(R.surface / 1e4, 1) + " m² au sol" + (n > 1 ? ", " + n + " niveaux" : "") + ". En jaune, ce que le téléphone a mesuré ; en bleu, les portes et les fenêtres" + (R.cale ? " ; en pointillés, ton plan actuel" : "") + ". Juste à 5 cm près environ : vérifie au mètre avant de couper ou de commander.</p>";
+    if (R.sc.pertes > 2) h += conseil("Julia", "Le téléphone a perdu ses repères " + R.sc.pertes + " fois pendant la marche : des murs peuvent être décalés. Si le dessin ne ressemble pas à chez toi, refais le scan plus doucement.", "attention");
+    if (!ici) h += '<div class="actions">' + bouton("Créer le plan", function () { garderReleve(true); }, "plein") + bouton("Jeter ce scan", jeterScan) + "</div>";
+    else {
+      if (!R.cale) h += conseil("Julia", "Je n'ai pas reconnu ton plan actuel dans ce scan : si tu le remplaces, tes pièces perdent leur nom et ce que tu y avais posé (l'ancien plan reste dans l'historique).", "attention");
+      else if (R.absentes.length) h += '<p class="note">Pas retrouvées dans le scan : ' + R.absentes.map(function (p) { return esc(p.nom); }).join(", ") + ".</p>";
+      h += '<div class="actions">' + bouton("Remplacer mon plan", function () {
+        var tapees = B.murs.filter(function (m) { return m.mesure && R.niveaux.some(function (x) { return x.id === m.n; }); }).length;
+        if (!confirm("Le plan " + (n > 1 ? "des niveaux scannés" : "de ce niveau") + " devient celui du scan." + (R.absentes.length ? " Les pièces non scannées (" + R.absentes.map(function (p) { return p.nom; }).join(", ") + ") en disparaissent." : "") + (tapees ? " Les " + tapees + " cotes que tu avais tapées ou mesurées sont remplacées." : "") + (R.cale ? " Les pièces reconnues gardent leur nom, leurs équipements et leurs meubles." : "") + "\n\nL'ancien plan reste dans l'historique.")) return;
+        garderReleve(true);
+      }, "plein");
+      if (R.cale) h += bouton("Garder mon plan, ajouter le scan", function () { garderReleve(false); });
+      h += bouton("Jeter ce scan", jeterScan) + "</div>";
+      if (R.cale) h += '<p class="note">« Garder mon plan » : rien ne bouge sur le plan ; chaque pièce reçoit ses photos et sa vue 3D « En l\'état », et tu choisis pièce par pièce les mesures à corriger.</p>';
+    }
+    return h;
+  }
+  function jeterScan() { if (!confirm("Supprimer ce scan et ses photos ? Ton plan ne change pas.")) return; oublierScanGarde(); sel = null; tout(); }
+  function panneauFait() {
+    var h = "<h2>Scan rangé</h2>", nouv = scanFini.map(function (x) { return piece(x.id); }).filter(function (p) { return p && p.aNommer; });
+    if (nouv.length) {
+      h += conseil("Nico", "Dis-moi quelle pièce est quoi : je ne devine pas à ta place.");
+      nouv.forEach(function (p) { h += liste(esc(p.nom) + " · " + L.fmt(L.surfaceSol(p), 1) + " m²", [["", "Choisir…"]].concat(M.USAGES.map(function (u) { return [u[0], u[1]]; })), "", function (v) { if (v) changer(function () { M.choisirUsage(l, p, v); }); }); });
+    }
+    h += '<p class="note">' + scanFini.length + " pièce" + (scanFini.length > 1 ? "s" : "") + ". Ouvre une pièce pour voir ses photos, ses mesures et sa vue 3D « En l'état ».</p>";
+    scanFini.forEach(function (x) {
+      var p = piece(x.id); if (!p) return;
+      h += '<div class="actions"><a class="bouton" href="photos.html?piece=' + encodeURIComponent(x.id) + '">' + esc(p.nom) + (x.ok ? "" : " (à vérifier)") + "</a></div>";
+    });
+    if (!scanFini.some(function (x) { return x.prof === "brute" || x.prof === "lissee"; })) h += '<p class="note">Ton téléphone n\'a pas de mesure de profondeur utilisable : reliefs et meubles sont tirés des seuls points suivis, moins précis.</p>';
+    return h + '<div class="actions">' + bouton("Fermer", function () { sel = null; tout(); }) + "</div>";
+  }
+  function panneauScanner() {
+    var quoi = sel.scanner, e = scanEtat(), liste = aScanner();
+    if (quoi === "fait" && scanFini) return panneauFait();
+    if (quoi === "resultat" && releveLu) return panneauReleve();
+    if (quoi === "lecture") return '<h2>Scanner</h2><p class="note">Je reconstitue le logement à partir des mesures : murs, portes, fenêtres, niveaux. Quelques secondes…</p>';
+    if (quoi === "rate") {
+      var g = scanGarde(), dessins = g && g.murs ? g.murs.map(function (m) { return window.Contour.dessin(m); }).join("") : "";
+      return "<h2>Scanner</h2>" + conseil("Julia", esc(sel.erreur), "attention") +
+        (dessins ? '<p class="note">Voici tes touches vues de dessus (le trait jaune montre la pièce). Envoie une capture de cet écran pour que le calcul soit corrigé. Le scan est gardé.</p>' + dessins : "") +
+        '<div class="actions">' + bouton("Fermer", function () { sel = null; tout(); }, "plein") + bouton("Recommencer", function () {
+          if (!confirm("Effacer ce scan (touches et photos) pour en refaire un ?")) return;
+          oublierScanGarde(); sel = { scanner: "logement" }; tout();
+        }) + "</div>";
+    }
+    var h = "<h2>Scanner</h2>";
+    h += '<div class="actions">' + bouton("Le logement", function () { sel = { scanner: "logement" }; tout(); }, quoi !== "piece" ? "plein" : "leger") +
+      bouton("Une pièce", function () { sel = { scanner: "piece" }; tout(); }, quoi === "piece" ? "plein" : "leger") + "</div>";
+    if (scanAttend()) h += conseil("Nico", "Un scan du " + quand(scanGarde().date) + " attend encore ta décision : un nouveau le remplacera.", "", bouton("Voir le résultat", ouvrirScan));
+    if (e === "page") h += conseil("Nico", "Le scan se fait dans l'appli Aplomb, sur le téléphone.");
+    else if (e === "non") h += conseil("Julia", "Ce téléphone ne sait pas mesurer en marchant (ARCore). Dans chaque pièce, « Affiner avec des photos » propose le tour à 360°.", "attention");
+    else if (e === "installer") h += '<p class="note">Il faudra l\'appli gratuite « Services Google Play pour la RA » (ARCore) : elle est proposée au lancement.</p>';
+    if (e !== "page" && e !== "non") h += '<p class="note">La mesure utilise les Services Google Play pour la RA (ARCore), fournis par Google et soumis à ses règles de confidentialité. Le calcul se fait dans le téléphone.</p>';
+    var actif = e !== "page" && e !== "non";
+    h += '<div class="actions">' + bouton("Toucher les murs, puis filmer", function () { scanMurs = true; tout(); }, scanMurs ? "plein" : "leger") +
+      bouton("Filmer seulement", function () { scanMurs = false; tout(); }, scanMurs ? "leger" : "plein") + "</div>";
+    // Sur un plan vide, rien à choisir : on part scanner, « une pièce » comme « le logement », et le plan se crée.
+    var vierge = !liste.length, partir = function () {
+      if (!actif) return;
+      if (scanMurs) { AplombScan.toucherLogement(); return; }
+      AplombScan.logement(JSON.stringify(liste.map(function (x) { return { id: x.p.id, nom: x.p.nom + (B.niveaux.length > 1 ? " (" + x.N.nom.toLowerCase() + ")" : "") }; })));
+    };
+    if (quoi !== "piece" || vierge)
+      h += '<div class="actions">' + bouton(quoi === "piece" ? "Commencer : scanner la pièce" : "Commencer le scan", partir, "plein", actif ? "" : " disabled") + "</div>";
+    if (scanMurs) h += '<ul class="note"><li>Plaque l\'écran contre un mur, la caméra vers la pièce, et appuie sur un bouton de volume. Le téléphone vibre. Volume inaccessible (coin) : « Point dans 4 s » à l\'écran, puis place le téléphone.</li><li>Plusieurs touches par mur : au milieu, puis dans chaque coin (une sur chaque mur).</li><li>Fais les murs dans l\'ordre, puis retouche le premier et le deuxième.</li><li>Le scan (mesures et photos) tourne déjà pendant les touches, avec une photo à chaque touche.</li><li>Ensuite « Je filme » pour compléter murs, sol et plafond, ou « Terminer ».</li></ul>';
+    if (quoi === "piece" && !vierge) {
+      h += '<p class="note">Choisis la pièce' + (scanMurs ? "." : ", puis filme ses murs, le sol et le plafond en marchant. Rien à marquer.") + "</p>";
+      liste.forEach(function (x) {
+        var d = dejaScannee(x.p);
+        h += '<div class="actions">' + bouton(esc(x.p.nom) + (B.niveaux.length > 1 ? " · " + esc(x.N.nom.toLowerCase()) : "") + (d ? " · scannée le " + quand(d) : ""), function () {
+          if (!actif) return;
+          scanPiece = x.p.id;
+          if (scanMurs) AplombScan.toucher(x.p.id); else AplombScan.marcher(x.p.id);
+        }, "leger", actif ? "" : " disabled") + "</div>";
+      });
+    } else {
+      if (quoi === "piece") return h + '<p class="note">' + (scanMurs ? "Touche les murs de la pièce, puis « Je filme » (pas « Pièce suivante »)." : "Filme la pièce : les murs du sol au plafond, puis le sol et le plafond.") + " Le plan se crée à la fin.</p>";
+      h += '<p class="note">' + (scanMurs ? "Touche les murs de chaque pièce, couloir et WC compris (« Pièce suivante » entre deux), puis filme tout le logement sans t\'arrêter." : "Promène-toi partout, d\'une pièce à l\'autre, sans t\'arrêter ni rien marquer. Je reconstitue le plan à la fin.") + "</p>";
+      h += '<ul class="note"><li>Ouvre les portes et allume les lumières avant de partir.</li><li>Dans chaque pièce, filme les murs du sol au plafond, coins compris, à 1 ou 2 mètres.</li><li>Passe les portes doucement, téléphone devant toi. Pour l\'étage, monte l\'escalier en filmant.</li><li>Finis là où tu as commencé : je corrige mieux la dérive.</li></ul>';
+      if (B.niveaux.length > 1) h += '<p class="note">Tu commences ici : <b>' + esc(niveauCourant().nom) + "</b>. Sinon, choisis d'abord le bon niveau en haut.</p>";
+    }
+    return h;
+  }
+  // le retour du scan (appli)
+  window.aplombScanFin = function (json) {
+    if (!json) return;
+    var r; try { r = JSON.parse(json); } catch (e) { alert("Le scan n'a pas pu être lu."); return; }
+    var P = window.AplombPhotos || null;
+    // La copie de secours de l'appli (ScanRendu.kt) part une fois le scan rangé ; elle reste s'il n'a pas pu l'être.
+    var range = function () { try { if (window.AplombScan && AplombScan.range) AplombScan.range(); } catch (e) { } };
+    if (r.logement && r.marche) {   // toute la marche d'un coup : on la garde, puis on la lit
+      var vieux = scanGarde(); releveLu = null;
+      if (garderScan(r)) { jeterFichiersScan(vieux, r); range(); }
+      else alert("Il n'y a plus assez de place pour garder ce scan. Il reste affiché ici : crée ton plan maintenant, ou libère de la place avant de quitter cette page.");
+      mode = "plan"; ouvrirScan(); return;
+    }
+    if (r.logement) {   // téléphone sans mesure de profondeur : pièce par pièce, coins marqués
+      scanFini = [];
+      var rates = 0;
+      (r.pieces || []).forEach(function (x) {
+        var p = piece(x.piece); if (!p || !x.scan) return;
+        var pose = null; try { pose = Sc.ranger(p, x.scan, P, 0); } catch (e) { console.error(e); rates++; }
+        scanFini.push({ id: p.id, ok: !!(pose && pose.ok), prof: x.scan.nuage ? x.scan.nuage.sorte : "" });
+      });
+      if (!rates) range();
+      sel = { scanner: "fait" }; tout(); return;
+    }
+    var p = scanPiece && piece(scanPiece); if (!p) return;
+    if (r.marche) {
+      var brut = r; r = Marche.pieceSeule(brut, P);
+    }
+    // La pièce n'est pas retrouvée : la mesure reste, avec ses photos. La page Photos propose de réessayer ou de la jeter.
+    try { if (r.erreur) Sc.garderRate(p, brut, r.erreur, P); else Sc.ranger(p, r, P, 0); } catch (e) { console.error(e); alert("Le scan n'a pas pu être rangé. Il est gardé : libère de la place, puis rouvre « Mon plan », je le reprendrai."); return; }
+    range();
+    clearTimeout(minuterie); L.enregistrer(l);
+    location.href = "photos.html?piece=" + encodeURIComponent(p.id);
+  };
+  var Sc = window.Scan;
+  // Android a fermé l'appli pendant un scan : il attend dans un fichier, on le reprend en ouvrant la page.
+  function reprendreScan() {
+    var x = null; try { x = JSON.parse(window.AplombScan && AplombScan.enAttente ? AplombScan.enAttente() || "null" : "null"); } catch (e) { }
+    if (!x || !x.scan || (x.projet || "p1") !== (L.projet() || "p1")) return;
+    var e = String(x.entree || "").split("|");
+    if (/^(logement|toucherlogement)$/.test(e[0])) { if (B && Sc.reprendre(x, window.AplombPhotos)) window.aplombScanFin(x.scan); }
+    else if (/^(marche|toucher)$/.test(e[0])) { if (piece(e[1]) && Sc.reprendre(x, window.AplombPhotos)) { scanPiece = e[1]; window.aplombScanFin(x.scan); } }
+    else { var id = e[0] === "ar" ? e[1] : e[0]; if (piece(id)) location.href = "photos.html?piece=" + encodeURIComponent(id); }   // la page des photos le reprend
+  }
+
+  function agir(code) {
+    var x = code.split(":");
+    if (x[0] === "niveau") { sel = { niveau: x[1] }; tout(); return; }
+    if (x[0] === "niveau-dessus") { nCur = x[1]; sel = { ajoutNiveau: { dessous: false, quoi: "exterieurs", escaliers: true, sorte: "etage" } }; tout(); return; }
+    if (code === "oublier" && !confirm("Oublier ces pièces ? Leur nom, leurs équipements et leurs meubles seront perdus. C'est définitif.")) return;
+    changer(function () { M.appliquerAction(l, code); });
+  }
+
+  function panneauReglages() {
+    var h = "<h2>Réglages de la maison</h2>";
+    h += champ("Nom", B.nom || "Mon logement", "", function (v) { changer(function () { B.nom = v.trim() || "Mon logement"; }, { sansDeriver: true }); });
+    h += liste("C'est", M.TYPES_LOGEMENT, B.type || "maison", function (v) { changer(function () { B.type = v; }, { sansDeriver: true }); });
+    h += "<h3>Épaisseurs des murs</h3>" + '<p class="note">Pour les murs dont tu n\'as pas donné l\'épaisseur. Un mur réglé un par un garde la sienne.</p>';
+    B.ep = B.ep || {};
+    ["exterieur", "porteur", "cloison"].forEach(function (k) {
+      h += champ(M.SORTES[k].nom, B.ep[k] || M.SORTES[k].ep, "cm", function (v) {
+        var e = Math.max(3, Math.min(80, Math.round(nombre(v, M.SORTES[k].ep))));
+        changer(function () { B.ep[k] = e; B.murs.forEach(function (m) { if (m.sorte === k && (m.ep == null || m.epDefaut)) { m.ep = e; m.epDefaut = true; delete m.epInconnue; } }); });
+      });
+    });
+    h += '<div class="actions">' + bouton("Fermer", function () { sel = null; tout(); }) + "</div>";
+    return h;
+  }
+
+  function panneauHistorique() {
+    var h = "<h2>Historique</h2>";
+    var j = (B.journal || []).slice(-12).reverse();
+    if (j.length) h += '<ul class="journal">' + j.map(function (x) { return "<li>" + new Date(x.t).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " — " + esc(x.quoi) + "</li>"; }).join("") + "</ul>";
+    var v = M.versions();
+    h += "<h3>Revenir à une version</h3>";
+    if (!v.length) h += '<p class="note">Pas encore de version gardée. J\'en garde une à chaque grande étape (plan généré, niveau ajouté ou supprimé).</p>';
+    v.slice().reverse().forEach(function (x, iInv) {
+      var i = v.length - 1 - iInv;
+      h += '<div class="ligne"><label>' + new Date(x.t).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + esc(x.quoi) + "</label>" +
+        bouton("Revenir", function () {
+          if (!confirm("Revenir à « " + x.quoi + " » ? Le plan actuel est gardé dans l'historique.")) return;
+          var r = M.restaurer(i); if (!r) { alert("Cette version ne se lit plus."); return; }
+          if (!M.garderVersion(l, "Avant retour en arrière") && !sansVersion()) return;
+          memoriser();
+          l = r; if (!l.choix) l.choix = {}; l.pieces.forEach(L.completer); B = l.bati || null;
+          if (B) { M.deriver(l); nCur = M.niveaux(B)[0].id; }
+          sel = null; L.enregistrer(l); cadrer(); tout();
+        }) + "</div>";
+    });
+    h += '<div class="actions">' + bouton("Fermer", function () { sel = null; tout(); }) + "</div>";
+    return h;
+  }
+
+  // --- projets : chaque logement à part, avec son plan, ses scans et ses photos (appli)
+  function listeProjets() { try { return JSON.parse(window.AplombLogement.projets()); } catch (e) { return []; } }
+  function barreProjet() {
+    var el = document.getElementById("projet"), ps = listeProjets(), moi = ps.filter(function (p) { return p.id === L.projet(); })[0];
+    if (!moi) { el.innerHTML = ""; el.style.display = "none"; return; }
+    el.innerHTML = '<button type="button">Projet : ' + esc(moi.nom) + " <i class=pic-descendre></i></button>";
+    el.firstChild.addEventListener("click", function () { if (gen) return; sel = sel && sel.projets ? null : { projets: true }; mode = "plan"; tout(); if (sel) document.getElementById("panneau").scrollIntoView({ block: "start" }); });
+  }
+  function changerProjet(f) { clearTimeout(minuterie); if (l) L.enregistrer(l); f(); location.reload(); }
+  // rien n'est enregistré au passage : le plan supprimé ne doit pas revenir
+  function supprimerProjet(id) {
+    clearTimeout(minuterie); oublierScanGarde(); l = null;
+    [CLE_BROUILLON, L.cleProjet("aplomb-maison-versions")].forEach(function (c) { localStorage.removeItem(c); });
+    AplombLogement.supprimerProjet(id);
+    setTimeout(function () { location.reload(); }, 400);
+  }
+  function panneauProjets() {
+    var ps = listeProjets(), h = "<h2>Mes projets</h2>";
+    h += '<p class="note">Un projet, c\'est un logement à part : son plan, ses scans, ses pièces et leurs photos.</p>';
+    ps.forEach(function (p) {
+      h += '<div class="actions">' + bouton(esc(p.nom) + " · " + p.pieces + " pièce" + (p.pieces > 1 ? "s" : ""), function () {
+        if (p.id !== L.projet()) changerProjet(function () { AplombLogement.ouvrirProjet(p.id); }); else { sel = null; tout(); }
+      }, p.id === L.projet() ? "plein" : "leger") + "</div>";
+    });
+    var moi = ps.filter(function (p) { return p.id === L.projet(); })[0];
+    h += champ("Nouveau projet", "", "", function (v) { if (v.trim()) changerProjet(function () { AplombLogement.creerProjet(v.trim()); }); });
+    h += '<p class="note">Écris son nom puis valide : il s\'ouvre, vide.</p>';
+    h += champ("Renommer « " + esc(moi.nom) + " »", moi.nom, "", function (v) { if (v.trim() && v.trim() !== moi.nom) { AplombLogement.renommerProjet(moi.id, v.trim()); tout(); } });
+    h += '<p class="note">Un plan raté ? Supprime le projet : tu repars d\'un plan vide.</p>';
+    h += '<div class="actions">' + bouton("Supprimer « " + esc(moi.nom) + " »", function () {
+      if (!confirm("Supprimer le projet « " + moi.nom + " » : son plan, ses versions gardées et son scan en attente ? C'est définitif.")) return;
+      supprimerProjet(moi.id);
+    }) + bouton("Fermer", function () { sel = null; tout(); }) + "</div>";
+    return h;
+  }
+
+  // --- niveaux
+  function barreNiveaux() {
+    var el = document.getElementById("niveaux");
+    if (!B) { el.innerHTML = ""; return; }
+    var h = "";
+    M.niveaux(B).slice().reverse().forEach(function (n) {
+      h += '<button type="button" data-n="' + n.id + '" class="' + (n.id === nCur ? "actif" : "") + '">' + esc(n.nom) + "</button>";
+    });
+    h += '<button type="button" data-n="+">+ Niveau</button>';
+    el.innerHTML = h;
+    el.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (gen) return;
+        var id = b.getAttribute("data-n");
+        if (id === "+") { sel = { ajoutNiveau: { dessous: false, quoi: M.mursDe(B, nCur).length ? "exterieurs" : "vierge", escaliers: true, sorte: "etage" } }; mode = "plan"; tout(); return; }
+        if (id === nCur) { sel = sel && sel.niveau ? null : { niveau: id }; tout(); return; }
+        nCur = id; sel = null; tout();
+      });
+    });
+  }
+  function panneauNiveau() {
+    var N = M.niveau(B, sel.niveau); if (!N) { sel = null; return panneauMaison(); }
+    var h = "<h2>" + esc(N.nom) + "</h2>";
+    h += champ("Nom", N.nom, "", function (v) { changer(function () { N.nom = v.trim() || M.nomNiveau(N.ordre, N.sorte); }); });
+    h += liste("C'est", Object.keys(M.SORTES_NIVEAU).map(function (k) { return [k, M.SORTES_NIVEAU[k]]; }), N.sorte, function (v) { changer(function () { N.sorte = v; }); });
+    h += champ("Hauteur sous plafond", N.hsp, "cm", function (v) { changer(function () { N.hsp = Math.max(150, Math.min(800, Math.round(nombre(v, N.hsp)))); delete N.hspDefaut; }); });
+    if (M.niveauDessous(B, N.id)) h += champ("Épaisseur du plancher (sous ce niveau)", N.plancher, "cm", function (v) { changer(function () { N.plancher = Math.max(5, Math.min(80, Math.round(nombre(v, N.plancher)))); }); });
+    var z = M.altitudes(B)[N.id] || 0;
+    h += '<p class="note">Le sol de ce niveau est à ' + fmtM(z) + " du sol du rez-de-chaussée. " + (N.hspDefaut ? "La hauteur sous plafond est supposée : mesure-la du sol au plafond." : "") + "</p>";
+    h += '<div class="actions">' + bouton("<i class=pic-monter></i> Monter", function () { changer(function () { M.deplacerNiveau(B, N.id, 1); }); }) + bouton("<i class=pic-descendre></i> Descendre", function () { changer(function () { M.deplacerNiveau(B, N.id, -1); }); }) +
+      bouton("Voir en 3D", function () { voir3d("niveau:" + N.id, N.nom + " en 3D"); }) + "</div>";
+    h += '<div class="actions">' + (B.niveaux.length > 1 ? bouton("Supprimer ce niveau", function () {
+      var nb = piecesNiveau(N.id).length;
+      if (!confirm("Supprimer « " + N.nom + " »" + (nb ? (nb > 1 ? " et ses " + nb + " pièces avec leur contenu" : " et sa pièce avec son contenu") : "") + " ? Une version est gardée dans l'historique.")) return;
+      if (!M.garderVersion(l, "Avant suppression de « " + N.nom + " »") && !sansVersion()) return;
+      changer(function () { M.supprimerNiveau(l, N.id); M.journal(B, "Niveau supprimé : " + N.nom); nCur = M.niveaux(B)[0].id; sel = null; });
+    }, "danger") : "") + bouton("Fermer", function () { sel = null; tout(); }) + "</div>";
+    return h;
+  }
+  function panneauAjoutNiveau() {
+    var a = sel.ajoutNiveau, src = niveauCourant(), plein = M.mursDe(B, nCur).length;
+    var h = "<h2>Ajouter un niveau</h2>";
+    h += '<div class="actions">' + bouton("Au-dessus de " + esc(src.nom.toLowerCase()), function () { a.dessous = false; if (a.sorte === "sous-sol" || a.sorte === "cave") a.sorte = "etage"; tout(); }, a.dessous ? "leger" : "noir") +
+      bouton("En dessous", function () { a.dessous = true; if (src.ordre <= 0 && (a.sorte === "etage" || a.sorte === "combles")) a.sorte = "sous-sol"; tout(); }, a.dessous ? "noir" : "leger") + "</div>";
+    h += liste("C'est", Object.keys(M.SORTES_NIVEAU).filter(function (k) { return k !== "rdc"; }).map(function (k) { return [k, M.SORTES_NIVEAU[k]]; }), a.sorte, function (v) { a.sorte = v; });
+    if (plein) {
+      h += "<h3>Partir de</h3>";
+      var opts = [["vierge", "Une feuille blanche", "Tu dessines tout."], ["exterieurs", "Les murs extérieurs", "Même emprise : tu dessines les cloisons dedans."],
+        ["porteurs", "Les murs extérieurs et les porteurs", "Ceux que tu as dits porteurs. Ça ne prouve pas qu'ils le sont au-dessus."],
+        ["cloisons", "Les extérieurs et quelques cloisons", "Tu touches celles à reprendre."], ["tout", "Une copie complète", "Tous les murs, portes, fenêtres et noms de pièces."]];
+      h += '<div class="choix">' + opts.map(function (o) { return bouton("<span>" + o[1] + "</span><small>" + o[2] + "</small>", function () { a.quoi = o[0]; tout(); }, a.quoi === o[0] ? "actif" : "leger"); }).join("") + "</div>";
+      if (!a.dessous && B.elements.some(function (e) { return e.n === nCur && e.type === "escalier"; })) h += caseACocher("Percer la trémie au-dessus des escaliers", a.escaliers, function (v) { a.escaliers = v; });
+      if (a.quoi !== "vierge" && a.quoi !== "tout") h += caseACocher("Reprendre aussi les fenêtres", a.fenetres, function (v) { a.fenetres = v; });
+    }
+    h += '<div class="actions">' + bouton(a.quoi === "cloisons" && plein ? "Choisir les cloisons" : "Créer le niveau", function () {
+      if (a.quoi === "cloisons" && plein) { sel = { choix: [], ajout: a }; tout(); return; }
+      creerNiveau(a, null);
+    }, "plein") + bouton("Annuler", function () { sel = null; tout(); }) + "</div>";
+    return h;
+  }
+  function panneauChoixCloisons() {
+    var h = "<h2>Quelles cloisons reprendre ?</h2>" + '<p class="note">Touche les cloisons sur le plan (elles passent en jaune). Les murs extérieurs sont repris d\'office.</p>';
+    h += '<p class="note"><b>' + sel.choix.length + "</b> cloison(s) choisie(s).</p>";
+    h += '<div class="actions">' + bouton("Créer le niveau", function () { creerNiveau(sel.ajout, sel.choix.slice()); }, "plein") + bouton("Retour", function () { sel = { ajoutNiveau: sel.ajout }; tout(); }) + "</div>";
+    return h;
+  }
+  function creerNiveau(a, cloisons) {
+    var src = nCur, quoi = null;
+    if (a.quoi === "exterieurs") quoi = { exterieurs: true };
+    else if (a.quoi === "porteurs") quoi = { exterieurs: true, porteurs: true };
+    else if (a.quoi === "cloisons") quoi = { exterieurs: true, porteurs: true, cloisons: cloisons || [] };
+    else if (a.quoi === "tout") quoi = { exterieurs: true, porteurs: true, cloisons: true, ouvertures: true, pieces: true };
+    if (quoi) { quoi.escaliers = a.escaliers && !a.dessous; if (a.fenetres && !quoi.ouvertures) quoi.ouvertures = "fenetres"; }
+    changer(function () {
+      var N = M.nouveauNiveauDepuis(l, src, quoi && M.mursDe(B, src).length ? quoi : null, { dessous: a.dessous, sorte: a.sorte });
+      if (a.sorte !== "etage" && a.sorte !== "sous-sol") N.nom = M.SORTES_NIVEAU[a.sorte];
+      M.journal(B, "Niveau ajouté : " + N.nom);
+      nCur = N.id; sel = null;
+    }, { version: "Niveau ajouté" });
+    if (!M.mursDe(B, nCur).length) { mode = "dessin"; outil = "exterieur"; tout(); }
+  }
+
+  // --- croquis
+  function panneauDessin() {
+    var tr = brouillon[nCur] || [];
+    var h = "<h2>Croquis · " + esc(niveauCourant().nom.toLowerCase()) + "</h2>";
+    // rien encore : on peut scanner tout de suite, à partir de rien
+    if (!tr.length && !M.mursDe(B, nCur).length) h += '<p class="note">Scanne pour créer le plan, ou dessine-le au doigt.</p><div class="actions">' + bouton("Scanner le logement", function () { mode = "plan"; sel = { scanner: "logement" }; tout(); }, "plein") +
+      bouton("Scanner une pièce", function () { mode = "plan"; sel = { scanner: "piece" }; tout(); }, "plein") + "</div>";
+    h += '<p class="note">' + CONSIGNES[outil] + "</p>";
+    h += '<p class="note">Un doigt dessine, deux doigts déplacent et zooment.' + (tr.length ? " " + tr.length + (tr.length > 1 ? " traits" : " trait") + " en attente." : "") + "</p>";
+    h += '<div class="actions">' + bouton("<i class=pic-annuler></i> Dernier trait", function () { tr.pop(); sauverBrouillon(); tout(); }, "leger", tr.length ? "" : " disabled") +
+      bouton("Tout effacer", function () { if (!confirm("Effacer tout le croquis en cours ? Le plan déjà généré reste.")) return; brouillon[nCur] = []; sauverBrouillon(); tout(); }, "leger", tr.length ? "" : " disabled") +
+      bouton("Terminer", function () { mode = "plan"; tout(); }) + "</div>";
+    return h;
+  }
+  function barreOutils() {
+    var el = document.getElementById("outils");
+    if (mode !== "dessin" || gen || !B) { el.innerHTML = ""; return; }
+    el.innerHTML = '<div class="outils">' + OUTILS.map(function (o) {
+      return '<button type="button" data-outil="' + o[0] + '" class="' + (o[0] === outil ? "actif" : "") + '"><i style="background:' + o[2] + '"></i>' + o[1] + "</button>";
+    }).join("") + "</div>";
+    el.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { outil = b.getAttribute("data-outil"); tout(); }); });
+    var actif = el.querySelector(".actif"); if (actif && actif.scrollIntoView) actif.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+  function panneauQuestions() {
+    var r = gen.resultat || {}, qs = gen.questions || [];
+    var h = "<h2>Le plan est prêt</h2>";
+    h += '<p class="note">' + (r.murs || 0) + " mur(s), " + (r.ouvertures || 0) + " ouverture(s), " + piecesNiveau(gen.n).length + " pièce(s) trouvée(s)." + (r.approx ? " Les dimensions suivent ton croquis : elles sont approximatives tant que tu n'as pas donné une vraie mesure." : "") + "</p>";
+    if (qs.length) h += conseil("Nico", "Il me reste " + qs.length + " question" + (qs.length > 1 ? "s" : "") + " : je préfère te demander que d'inventer.");
+    qs.forEach(function (q) {
+      h += '<div class="question"><p>' + esc(q.texte) + '</p><div class="actions">';
+      if (q.type === "angle") h += bouton("Oui, d'équerre", function () { repondre(q, "equerre"); }) + bouton("Non, garder le biais", function () { repondre(q, "garder"); });
+      else if (q.type === "fermer") h += bouton("Raccorder par un mur", function () { repondre(q, "raccorder"); }) + bouton("C'est un passage", function () { repondre(q, "passage"); }) + bouton("Laisser ouvert", function () { repondre(q, "laisser"); });
+      else if (q.type === "petit") h += bouton("Un placard", function () { repondre(q, "placard"); }) + bouton("Une gaine", function () { repondre(q, "gaine"); }) + bouton("Une vraie pièce", function () { repondre(q, "garder"); });
+      else h += bouton("Compris", function () { repondre(q, "ok"); });
+      h += "</div></div>";
+    });
+    h += '<div class="actions">' + bouton("<i class=pic-coche></i> Garder ce plan", validerGen, "plein") + bouton("Revenir au croquis", abandonnerGen) + "</div>";
+    return h;
+  }
+
+  // --- pièce
+  // L'eau, l'électricité, le chauffage d'une pièce : sur le plan de la maison, sans changer de page.
+  var H = { bouton: bouton, champ: champ, liste: liste, changer: changer, tout: tout, aller: function (x) { sel = Object.assign({ piece: sel.piece, reseaux: true }, x); if (x && !x.ajout) scrollTo(0, 0); } };   // le plan revient sous les yeux
+  function panneauReseaux(p) {
+    var f = Reseaux.fiche(H, p, sel); if (f) return f;
+    if (sel.trace || sel.equipement || sel.conduite) sel = { piece: p.id, reseaux: true };   // supprimé ou annulé
+    var vide = !p.equipements.length && !p.conduites.length;
+    return "<h2>" + esc(p.nom) + " : eau, électricité, chauffage</h2>" + '<p class="note">' + (vide ? "Rien de placé ici. Note au moins les arrivées d'eau, les prises et le tableau : les guides s'en servent pour te dire où couper et où ne pas percer." :
+      "Touche un élément sur le plan ou dans la liste, puis fais-le glisser.") + "</p>" + Reseaux.sommaire(H, p) +
+      '<div class="actions">' + bouton("Voir en 3D", function () { voir3d(p.id, p.nom + " en 3D"); }) + bouton("Retour à la pièce", reculer) + "</div>";
+  }
+  function panneauPiece(p) {
+    if (!p) { sel = null; return panneauMaison(); }
+    var approx = M.echelleDe(B, p.n).approx, S = L.surfaceSol(p), ap = approx ? "≈ " : "", dehors = p.type === "exterieur";
+    var h = "<h2>" + esc(p.nom) + "</h2>";
+    h += '<div class="chiffres"><div><b>' + ap + L.fmt(S, 2) + " m²</b>au sol</div><div><b>" + ap + L.fmt(L.perimetre(p), 2) + " m</b>périmètre</div>" + (dehors ? "" : "<div><b>" + ap + L.fmt(M.volume(p), 1) + " m³</b>volume</div>") + "</div>";
+    h += champ("Nom", p.aNommer ? "" : p.nom, "", function (v) { changer(function () { p.nom = v.trim() || M.nomUsage(M.usageDe(p)); delete p.aNommer; }); }, ' placeholder="' + esc(p.nom) + '"');
+    h += liste("Usage", [["", "— Choisir —"]].concat(M.USAGES.map(function (u) { return [u[0], u[1]]; })), p.aNommer && p.type === "autre" && !p.usage ? "" : M.usageDe(p), function (v) { if (v) changer(function () { M.choisirUsage(l, p, v); }); });
+    var ouvert = Object.keys(p.ouverts || {}).length;
+    if (ouvert && !dehors) h += '<p class="note">Cet espace est ouvert sur un autre (limite sans mur) : chacun garde son usage, sans cloison inventée.</p>';
+    var N = M.niveau(B, p.n);
+    if (!dehors) h += "<h3>Hauteur</h3>" + champ("Hauteur sous plafond", p.hsp || N.hsp, "cm", function (v) { changer(function () { var x = Math.round(nombre(v, N.hsp)); if (x === N.hsp) delete p.hsp; else p.hsp = Math.max(150, Math.min(800, x)); }); });
+    if (!dehors && M.niveauAuDessus(B, p.n)) h += caseACocher("Double hauteur (pas de plancher au-dessus)", p.doubleHauteur, function (v) { changer(function () { p.doubleHauteur = v; }); });
+    if (!dehors) h += Reseaux.plafond(H, p);
+    // les côtés
+    var marques = {};
+    h += '<h3>Les côtés</h3><div class="liste-cotes">';
+    L.murs(p).forEach(function (mu, i) {
+      var ids = (p.murIds || [])[i] || [], m = ids.length ? M.mur(B, ids[0]) : null, sorte = (p.sortes || [])[i];
+      var nomS = sorte && M.SORTES[sorte] ? M.SORTES[sorte].court : "Retour";
+      var o = M.origineCote(l, p, i); if (o) marques[o.nom] = true;
+      var id = "lg" + i;
+      setTimeout(function () {
+        var el = document.getElementById(id); if (!el) return;
+        el.addEventListener("change", function () { var v = nombre(el.value, mu.long); if (v > 10) coterCote(p, i, v); });
+      }, 0);
+      h += '<div class="ligne"><span class="pastille">' + mu.lettre + '</span><label for="' + id + '">' + esc(nomS) + (o ? '<span class="marque">' + esc(o.nom) + "</span>" + (o.quoi ? '<small class="note" style="display:block">' + esc(o.quoi) + "</small>" : "") : "") + "</label>" +
+        '<input id="' + id + '" type="number" inputmode="decimal" value="' + Math.round(mu.long) + '"' + (m && ids.length === 1 ? "" : " disabled") + '><span class="unite">cm</span></div>';
+    });
+    h += '</div><p class="note">Tape la longueur intérieure mesurée au mètre : la pièce s\'ajuste, ses voisines suivent leurs murs communs.</p>';
+    var LEGENDE = [["mesurée", "prise au mètre"], ["tapée", "écrite sur ton croquis"], ["≈ photo", "calculée sur une photo"], ["≈ scan", "relevée en marchant"], ["≈ croquis", "d'après ton dessin"], ["déduite", "ce qui reste pour refermer la pièce, personne ne l'a mesurée"], ["à revoir", "le mur a changé depuis ta mesure"]].filter(function (x) { return marques[x[0]]; });
+    if (LEGENDE.length) h += '<p class="note">' + LEGENDE.map(function (x) { return "« " + x[0] + " » : " + x[1]; }).join(". ") + ".</p>";
+    // revêtements
+    h += "<h3>Revêtements</h3>";
+    var SOLS = dehors ? [["herbe", "Pelouse"], ["dalles", "Dalles, terrasse"], ["beton", "Béton"]] : [["parquet", "Parquet"], ["carrelage", "Carrelage"], ["beton", "Béton, chape"], ["moquette", "Moquette"], ["lino", "Sol vinyle, lino"]];
+    h += liste("Sol", SOLS, L.solDe(p), function (v) { changer(function () { p.sol = v; delete p.couleurSol; }); });
+    h += couleurChamp("Couleur du sol", p.couleurSol || L.COULEURS_SOL[L.solDe(p)] || "#B08560", function (v) { changer(function () { p.couleurSol = v; }); }, "sol");
+    if (L.solDe(p) === "parquet") h += liste("Sens des lames", [["", "Comme le plan"], ["parallele", "Parallèles au mur A"], ["perpendiculaire", "Perpendiculaires au mur A"]], p.sensSol || "", function (v) { changer(function () { p.sensSol = v || undefined; }); });
+    if (!dehors) h += '<p class="note">Murs à peindre : ' + ap + L.fmt(L.surfaceMurs(p), 1) + " m², portes et fenêtres déduites.</p>";
+    if (!dehors) h += liste("Murs", [["peinture", "Peinture"], ["enduit", "Enduit"], ["papier", "Papier peint"], ["pierre", "Pierre"], ["brique", "Brique"], ["bois", "Bois (lambris)"], ["faience", "Faïence"]], p.matiereMurs || "peinture", function (v) { changer(function () { p.matiereMurs = v; }); });
+    if (!dehors) h += couleurChamp("Couleur des murs", p.couleurMurs || "#EDE8DE", function (v) { changer(function () { p.couleurMurs = v; }); }, "mur");
+    if (!dehors) h += couleurChamp("Couleur du plafond", p.couleurPlafond || "#F2F0EB", function (v) { changer(function () { p.couleurPlafond = v; }); }, "plafond");
+    // contenu
+    var nbM = (p.meubles || []).length, nbE = (p.equipements || []).length;
+    h += "<h3>Dedans</h3>" + '<p class="note">' + nbM + (nbM > 1 ? " meubles, " : " meuble, ") + nbE + (nbE > 1 ? " équipements" : " équipement") + " (prises, arrivées d'eau, radiateurs…)." + (p.releve ? " Pièce relevée en photos." : "") + "</p>";
+    if (!dehors) h += '<div class="actions"><a class="bouton" style="background:var(--accent);border-color:var(--accent);color:var(--sur-accent)" href="agencement.html?piece=' + encodeURIComponent(p.id) + (nbM ? "" : "&auto=1") + '">' + (nbM ? "Ameublement" : "Meubler") + "</a>" +
+      '<a class="bouton" href="photos.html?piece=' + encodeURIComponent(p.id) + '"><i class=pic-photo></i> Affiner avec des photos</a></div>';
+    h += '<div class="actions">' + bouton("Eau, électricité, chauffage", function () { mode = "plan"; sel = { piece: p.id, reseaux: true }; cadrerPiece(p); tout(); }) + bouton("Voir en 3D", function () { voir3d(p.id, p.nom + " en 3D"); }) + "</div>";
+    if (p.fusion && p.fusion.length) h += '<p class="note">Elle a repris le contenu de : ' + esc(p.fusion.join(", ")) + " (un mur a été retiré).</p>";
+    h += '<div class="actions">' + bouton("Fermer", function () { sel = null; tout(); }) + "</div>";
+    return h;
+  }
+  // Plus de place pour l'historique : on le dit avant, la personne décide.
+  function sansVersion() { return confirm("Il n'y a plus assez de place pour garder ton plan actuel dans l'historique : tu ne pourras pas y revenir plus tard. Continuer quand même ?"); }
+  // Une longueur intérieure tapée : le mur se déplace (les angles restent), on dit ce qui change.
+  function coterCote(p, i, v) {
+    var ids = p.murIds[i]; if (!ids || ids.length !== 1) return;
+    if (premiereCote(v / L.murs(p)[i].long, v, function () { M.coterCote(l, p.id, i, v, { forcer: true }); })) return;
+    poserCote("le mur " + L.lettre(i) + " de « " + p.nom + " »", v, function (l2, o) { return M.coterCote(l2, p.id, i, v, o); });
+  }
+  // La première vraie mesure met tout le croquis à l'échelle ; suite() rattrape les épaisseurs, qui ne changent pas d'échelle.
+  // Un niveau déjà mesuré ne bouge jamais parce qu'on en mesure un autre.
+  function premiereCote(k, v, suite) {
+    var E = M.echelleDe(B, nCur), seul = M.seulALEchelle(B, nCur);
+    if (!E.approx || !M.metALEchelle(E, k)) return false;
+    changer(function () {
+      M.mettreAEchelle(l, k, seul ? nCur : null); E.refs = 1; M.deriver(l); suite();
+      M.journal(B, (seul ? niveauCourant().nom : "Plan") + " mis à l'échelle sur une mesure de " + Math.round(v) + " cm");
+    });
+    alert((seul ? "Ce niveau" : "Tout le plan") + " est maintenant à l'échelle de cette mesure. Donne une deuxième mesure, dans l'autre sens, pour le rendre juste.");
+    return true;
+  }
+  // Essayée d'abord sur une copie : si elle contredit une cote déjà donnée, rien ne bouge, c'est la personne qui choisit.
+  function poserCote(quoi, v, f) {
+    var r = f(JSON.parse(photo()), {});
+    if (r.ok) { appliquerCote(quoi, v, f, {}); return; }
+    if (!r.conflits) { alert("Cette longueur ne va pas avec le reste du plan. Vérifie-la, puis retape-la."); tout(); return; }
+    var c = r.conflits, choix = [["Garder " + Math.round(v) + " cm, je remesurerai l'autre", function () { appliquerCote(quoi, v, f, { forcer: true }); }]];
+    if (c.length > 1) choix[0][0] = "Garder " + Math.round(v) + " cm, je remesurerai les autres";
+    if (r.biais) choix.unshift(["Les deux sont justes : la pièce n'est pas d'équerre", function () { appliquerCote(quoi, v, f, { biais: true }); }]);
+    choix.push(["Ne rien changer", tout]);
+    choisir("Ces cotes ne vont pas ensemble", "Tu donnes " + Math.round(v) + " cm pour " + quoi + ". " + c.map(function (x) { return "Le mur " + x.lettre + " de « " + x.piece + " », que tu as donné à " + x.avant + " cm, passerait à " + x.apres + " cm."; }).join(" "), choix);
+  }
+  function appliquerCote(quoi, v, f, o) {
+    var r = null, E = M.echelleDe(B, nCur);
+    changer(function () {
+      r = f(l, o);
+      if (E.approx) { E.refs = (E.refs || 0) + 1; if (E.refs >= 2) E.approx = false; }
+      M.journal(B, quoi.charAt(0).toUpperCase() + quoi.slice(1) + " mis à " + Math.round(v) + " cm");
+    });
+    if (r && r.touchees && r.touchees.length > 1) alert("Pièces ajustées : " + r.touchees.join(", ") + ".");
+  }
+
+  // --- mur
+  function panneauMur(m) {
+    if (!m) { sel = null; return panneauMaison(); }
+    var g = M.geo(B, m), ps = M.piecesAvecMur(l, m.id);
+    var h = "<h2>" + esc(M.SORTES[m.sorte] ? M.SORTES[m.sorte].nom : "Mur") + "</h2>";
+    h += '<p class="note">' + (ps.length ? "Entre " + ps.map(function (p) { return "« " + esc(p.nom) + " »"; }).join(" et ") + (ps.length === 1 ? " et l'extérieur" : "") + ". " : "") + "Glisse-le pour le déplacer, ou glisse un de ses bouts.</p>";
+    if (ancrage) h += '<p class="note alerte">Touche ce mur (ou un autre) là où tu veux le point d\'ancrage.</p><div class="actions">' + bouton("Annuler", function () { ancrage = null; tout(); }) + "</div>";
+    var qn = sel.noeud && M.noeud(B, sel.noeud);
+    if (qn) {
+      var nb = M.mursAuNoeud(B, qn.id).length;
+      h += "<h3>" + (qn.garde ? "Point d'ancrage" : "Bout du mur") + "</h3>";
+      h += '<p class="note">' + (sel.seul ? "<b>Orange</b> : il ne tient plus qu'à ce mur. Glisse-le : ce mur seul change de forme, les autres restent. Pose-le sur un autre point pour l'y rattacher. Touche-le encore pour qu'il retienne de nouveau tout."
+        : "<b>Jaune</b> : glisse-le, " + (nb > 1 ? "les " + nb + " murs qui s'y rattachent suivent." : "le mur suit.") + (nb > 1 ? " Touche-le encore : il passe en orange et ne tient plus qu'à ce mur." : "")) + "</p>";
+      if (qn.garde && nb === 2) h += '<div class="actions">' + bouton("Retirer ce point", function () { changer(function () { M.retirerAncrage(l, qn.id); M.journal(B, "Point d'ancrage retiré"); sel = null; }); }) + "</div>";
+    }
+    h += liste("C'est", Object.keys(M.SORTES).map(function (k) { return [k, M.SORTES[k].nom]; }), m.sorte, function (v) {
+      changer(function () { m.sorte = v; if (m.epDefaut || m.ep == null) { delete m.ep; delete m.epDefaut; } if (v === "porteur" && m.porteur === "inconnu") m.porteur = "declare"; });
+    });
+    if (m.sorte !== "limite") {
+      h += champ("Épaisseur", Math.round(M.epDe(m)), "cm", function (v) { changer(function () { m.ep = Math.max(1, Math.min(100, Math.round(nombre(v, M.epDe(m))))); delete m.epInconnue; delete m.epDefaut; }); });
+      if (m.epInconnue) h += '<p class="note">Épaisseur pas encore connue : mesure-la au bord d\'une porte (d\'un côté à l\'autre du tableau).</p>';
+      h += liste("Porteur ?", Object.keys(M.PORTEUR).map(function (k) { return [k, M.PORTEUR[k]]; }), m.porteur || "inconnu", function (v) { changer(function () { m.porteur = v; if (v === "non" && m.sorte === "porteur") m.sorte = "cloison"; }); });
+      h += '<p class="note">' + (m.porteur === "confirme" ? "Confirmé par un professionnel." : m.porteur === "declare" ? "Tu le dis porteur : c'est noté comme ton avis, pas comme une certitude." : "Un croquis ou une photo ne disent pas si un mur porte. Avant d'ouvrir ou de percer gros, fais-le vérifier.") + "</p>";
+      h += liste("Matériau", L.MURS, m.nature || "inconnu", function (v) { changer(function () { m.nature = v; }); });
+    }
+    h += champ("Longueur (d'axe en axe)", Math.round(g.L), "cm", function (v) {
+      var x = nombre(v, g.L); if (!(x > 10) || Math.abs(x - g.L) < 0.5) return;
+      if (premiereCote(x / g.L, x, function () { M.coterMur(l, m.id, x, { forcer: true, origine: "mesuree" }); })) return;
+      poserCote("ce mur, d'axe en axe", x, function (l2, o) { return M.coterMur(l2, m.id, x, { forcer: o.forcer, origine: "mesuree" }); });
+    });
+    if (m.sorte !== "limite") {
+      h += "<h3>Ajouter sur ce mur</h3>";
+      h += '<div class="actions">' + ["porte", "fenetre", "porte-fenetre", "baie", "passage"].map(function (t) { return bouton("+ " + M.TYPES_OUVERTURE[t].nom, function () { ajouterOuverture(m, t); }); }).join("") + "</div>";
+    }
+    h += '<div class="actions">' + bouton("+ Point d'ancrage", function () { ancrage = m.id; tout(); }) + bouton("Couper en deux", function () { changer(function () { var q = M.couperAuMilieu(B, m); sel = q ? { mur: m.id, noeud: q.id } : null; }); }) +
+      bouton("Supprimer", function () {
+        if (ps.length > 1 && !confirm("Retirer ce mur ? « " + ps[0].nom + " » et « " + ps[1].nom + " » deviennent un seul espace ; rien de leur contenu n'est perdu.")) return;
+        changer(function () { M.supprimerMur(B, m.id); M.normaliser(B, m.n); M.journal(B, "Mur retiré"); sel = null; });
+      }, "danger") + bouton("Fermer", function () { sel = null; tout(); }) + "</div>";
+    return h;
+  }
+  function ajouterOuverture(m, type) {
+    var g = M.geo(B, m), T = M.TYPES_OUVERTURE[type];
+    var pl = M.placeSurMur(l, m), larg = Math.min(T.larg, Math.max(40, Math.min(g.L - 20, pl.max - pl.min)));
+    changer(function () {
+      // ouvrir du côté de la pièce choisie avant, sinon vers la plus petite pièce
+      var ps = M.piecesAvecMur(l, m.id), cote = 1;
+      if (ps.length) {
+        var mid = { x: (g.a.x + g.b.x) / 2, y: (g.a.y + g.b.y) / 2 };
+        var vise = ps.slice().sort(function (a, b) { return L.surfaceSol(a) - L.surfaceSol(b); })[0];
+        cote = L.dedans(vise, mid.x + g.nx * 30, mid.y + g.ny * 30) ? 1 : -1;
+        if (type !== "porte" && ps.length === 1) cote = L.dedans(ps[0], mid.x + g.nx * 30, mid.y + g.ny * 30) ? 1 : -1;
+      }
+      var o = { id: M.id("o"), mur: m.id, type: type, pos: Math.round((pl.min + pl.max - larg) / 2), larg: larg, haut: T.haut, allege: T.allege, cote: cote, charniere: 0, src: "saisie" };
+      B.ouvertures.push(o); sel = { ouv: o.id };
+      M.journal(B, M.TYPES_OUVERTURE[type].nom + " ajoutée");
+    });
+  }
+  // --- ouverture
+  function panneauOuverture(o) {
+    if (!o) { sel = null; return panneauMaison(); }
+    var m = M.mur(B, o.mur), T = M.TYPES_OUVERTURE[o.type];
+    var plafond = Math.max.apply(null, [M.niveau(B, m.n).hsp].concat(M.piecesAvecMur(l, m.id).map(function (p) { return p.hauteur || 0; })));
+    // sa largeur et sa place : entre les faces des murs voisins, sinon la pièce n'en verrait qu'un bout
+    function caler(larg, pos) { var pl = M.placeSurMur(l, m); o.larg = Math.max(20, Math.min(pl.max - pl.min, larg)); o.pos = Math.max(pl.min, Math.min(pl.max - o.larg, pos)); }
+    var h = "<h2>" + esc(T.nom) + "</h2>" + '<p class="note">Glisse-la le long du mur, ou tape ses cotes.' + (o.conf === "estime" ? " Sa largeur est estimée (point rouge) : mesure-la." : "") + "</p>";
+    h += liste("Type", Object.keys(M.TYPES_OUVERTURE).map(function (k) { return [k, M.TYPES_OUVERTURE[k].nom]; }), o.type, function (v) {
+      changer(function () { var T2 = M.TYPES_OUVERTURE[v]; o.type = v; o.allege = T2.allege; o.haut = T2.haut; if (o.larg < T2.min || o.larg > T2.max) caler(T2.larg, o.pos + (o.larg - T2.larg) / 2); });
+    });
+    h += champ("Largeur", Math.round(o.larg), "cm", function (v) { changer(function () { caler(Math.round(nombre(v, o.larg)), o.pos); delete o.conf; }); });
+    h += champ("Hauteur", Math.round(o.haut), "cm", function (v) { changer(function () { o.haut = Math.max(20, Math.min(400, Math.round(nombre(v, o.haut)))); }); });
+    if (o.type === "fenetre") h += champ("Allège (du sol au bas de la fenêtre)", Math.round(o.allege || 0), "cm", function (v) { changer(function () { o.allege = Math.max(0, Math.min(plafond - 20, Math.round(nombre(v, o.allege)))); }); });
+    h += champ("Depuis le bout du mur", Math.round(o.pos), "cm", function (v) { changer(function () { caler(o.larg, Math.round(nombre(v, o.pos))); }); });
+    h += '<div class="actions">' + (o.type !== "passage" ? bouton(o.type === "porte" ? "<i class=pic-inverser></i> Ouvre de l'autre côté" : "<i class=pic-inverser></i> Changer le côté intérieur", function () { changer(function () { o.cote = -(o.cote || 1); }); }) : "") +
+      (o.type === "porte" ? bouton("<i class=pic-inverser></i> Charnière de l'autre côté", function () { changer(function () { o.charniere = o.charniere ? 0 : 1; }); }) : "") + "</div>";
+    h += '<div class="actions">' + bouton("Supprimer", function () { changer(function () { B.ouvertures = B.ouvertures.filter(function (x) { return x.id !== o.id; }); sel = null; }); }, "danger") + bouton("Fermer", function () { sel = null; tout(); }) + "</div>";
+    return h;
+  }
+  // --- élément
+  function panneauElement(e) {
+    if (!e) { sel = null; return panneauMaison(); }
+    var T = M.TYPES_ELEMENT[e.type];
+    var h = "<h2>" + esc(T.nom) + "</h2>" + '<p class="note">Glisse-le pour le placer.</p>';
+    h += champ(e.type === "escalier" ? "Largeur de passage" : "Largeur", Math.round(e.w || T.w), "cm", function (v) { changer(function () { e.w = Math.max(10, Math.round(nombre(v, e.w))); }); });
+    h += champ(e.type === "escalier" ? "Longueur au sol (reculement)" : "Profondeur", Math.round(e.d || T.d), "cm", function (v) { changer(function () { e.d = Math.max(10, Math.round(nombre(v, e.d))); }); });
+    if (e.type === "escalier") {
+      var autres = M.niveaux(B).filter(function (n) { return n.id !== e.n; });
+      if (autres.length) h += liste("Il monte à", [["", "Le niveau du dessus"]].concat(autres.map(function (n) { return [n.id, n.nom]; })), e.vers || "", function (v) { changer(function () { if (v) e.vers = v; else delete e.vers; }); });
+    }
+    h += '<div class="actions">' + bouton("<i class=pic-tourner></i> Tourner", function () { changer(function () { e.a = ((e.a || 0) + 90) % 360; }); }) +
+      (e.type === "escalier" ? bouton("Inverser la montée", function () { changer(function () { e.a = ((e.a || 0) + 180) % 360; }); }) : "") +
+      bouton("Supprimer", function () { changer(function () { B.elements = B.elements.filter(function (x) { return x.id !== e.id; }); sel = null; }); }, "danger") + bouton("Fermer", function () { sel = null; tout(); }) + "</div>";
+    return h;
+  }
+
+  // ------------------------------------------------------------ modes, pied, 3D
+  function barreModes() {
+    var el = document.getElementById("modes");
+    if (!B || gen) { el.innerHTML = ""; el.style.display = "none"; return; }
+    el.style.display = "";
+    el.innerHTML = '<button type="button" data-m="plan" class="' + (mode === "plan" ? "actif" : "") + '">Plan</button><button type="button" data-m="dessin" class="' + (mode === "dessin" ? "actif" : "") + '"><i class=pic-crayon></i> Croquis</button><button type="button" data-m="3d">3D</button>';
+    el.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var m = b.getAttribute("data-m");
+        if (m === "3d") { voir3d(B.niveaux.length > 1 ? "maison" : "maison", "Mon logement en 3D"); return; }
+        mode = m; sel = null; tout();
+      });
+    });
+  }
+  function pied() {
+    var el = document.getElementById("pied"), h = "";
+    if (B && mode === "dessin" && !gen && (brouillon[nCur] || []).length) h = '<button type="button" class="plein" id="generer">Générer le plan</button>';
+    else if (sel && sel.trace) h = '<button type="button" class="plein" id="finir">Terminer la conduite</button>';
+    else if (retourGuide && !gen) h = '<button type="button" class="noir" id="fini"><i class=pic-coche></i> Mettre le guide à jour</button>';
+    el.innerHTML = h;
+    var b = document.getElementById("generer"); if (b) b.addEventListener("click", generer);
+    b = document.getElementById("finir"); if (b) b.addEventListener("click", reculer);
+    b = document.getElementById("fini"); if (b) b.addEventListener("click", fermer);
+  }
+  var fenetre = null;
+  function voir3d(quoi, titre) {
+    clearTimeout(minuterie); L.enregistrer(l);
+    fenetre = document.createElement("div"); fenetre.className = "fenetre";
+    fenetre.innerHTML = '<div class="cadre"><div class="tete"><b></b><button type="button"><i class=pic-fermer></i> Fermer</button></div><iframe title="Vue 3D"></iframe></div>';
+    fenetre.querySelector("b").textContent = titre;
+    fenetre.querySelector("iframe").src = "3d/logement.html?hote=maison#" + encodeURIComponent(quoi);
+    fenetre.querySelector("button").addEventListener("click", fermerFenetre);
+    document.body.appendChild(fenetre);
+  }
+  function fermerFenetre() { if (fenetre) { fenetre.remove(); fenetre = null; } }
+  window.fermer3d = function () { if (!fenetre) return false; fermerFenetre(); return true; };
+  // La vue 3D ouverte par-dessus change la pièce par ici (réglages de la vue « Conception », état des lieux d'un scan) :
+  // le plan reste tenu par cette page, avec de quoi annuler.
+  L.ecouter3d(function () { return fenetre && fenetre.querySelector("iframe"); }, {
+    regler: function (id, r) { var p = piece(id); if (!p) return; changer(function () { L.reglerPiece(p, r); }, { sansDeriver: true }); clearTimeout(minuterie); L.enregistrer(l); },
+    meubler: function (id, auto) { if (!piece(id)) return; clearTimeout(minuterie); L.enregistrer(l); location.href = L.pageMeubler(id, auto); }
+  });
+  // la vue 3D : « Sa fiche » / « Ce mur sur le plan » sur ce qu'on a touché
+  window.addEventListener("message", function (ev) {
+    var d = ev.data; if (!d || d.aplomb !== "maison" || !fenetre || ev.source !== fenetre.querySelector("iframe").contentWindow) return;
+    var p = piece(d.piece); if (!p) return;
+    fermerFenetre(); mode = "plan"; if (p.n) nCur = p.n;
+    var idm = d.cote != null && p.murIds && p.murIds[d.cote] && p.murIds[d.cote][0];
+    sel = idm && M.mur(B, idm) ? { mur: idm } : { piece: p.id };
+    cadrer(); tout();
+  });
+
+  function tout() {
+    document.getElementById("titre").textContent = "Mon plan";
+    barreProjet(); barreNiveaux(); barreModes(); barreOutils(); dessiner(); panneau(); pied();
+  }
+  window.addEventListener("resize", function () { dessiner(); });
+  // une autre page (aménagement, photos, éditeur d'une pièce seule) a pu changer le logement : on relit au retour
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) { charger(); tout(); } });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") ecrire(); });
+
+  charger();
+  var demande = params.get("piece");
+  if (demande && piece(demande)) { var pd = piece(demande); if (pd.n) nCur = pd.n; sel = { piece: demande }; }
+  if (B && !M.mursDe(B, nCur).length && !l.pieces.length) mode = "dessin";
+  cadrer(); tout();
+  reprendreScan();
+  window.MaisonPage = { etat: function () { return { l: l, nCur: nCur, mode: mode, sel: sel, gen: gen, brouillon: brouillon, vue: vue }; }, finirTrait: function (pts, o) { if (o) outil = o; finirTrait(pts); }, generer: generer, tout: tout, choisir: function (x) { sel = x; tout(); }, ecran: function (x, y) { return { x: (x - vue.x0) * vue.k, y: (y - vue.y0) * vue.k }; }, repondre: function (i, c) { repondre(gen.questions[i], c); }, valider: function () { validerGen(); } };
+})();
+</script>
+</body>
+</html>

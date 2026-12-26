@@ -1,0 +1,126 @@
+/* L'atelier sur mesure : projet.js, atelier.html, agencement.html. S'ajoute à guide.css (mêmes jetons de couleur). */
+/* En-tête des pages d'outil : le bouton retour carré des écrans natifs, puis le titre. */
+header .entete { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+header .entete h1 { font-size: 20px; line-height: 1.3; margin: 0; }
+.gratuit { font-size: 13px; color: var(--valide-texte); margin: 6px 0 0; }
+.vue { position: relative; background: #FFFFFF; border: 1px solid var(--trait); border-radius: 8px; margin: 12px 0 8px; overflow: hidden; }
+.vue canvas { display: block; width: 100%; height: auto; }
+.vue-boutons { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; gap: 6px; justify-content: flex-end; }
+/* Boutons : rectangles à trait fin ; le jaune pour l'action principale, l'encre pour ce qui est choisi. */
+button, .bouton { font: inherit; color: var(--texte); border: 1px solid var(--champ); background: var(--surface); border-radius: 8px; padding: 6px 12px;
+  min-width: 48px; min-height: 48px; justify-content: center; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+/* Le choix en cours est jaune, comme dans les écrans natifs (« noir » est l'ancien nom de cette classe). */
+button.actif, button.noir { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: 700; }
+button.plein, .bouton.plein { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: 700; }
+button.leger, .bouton.leger { border-color: var(--trait); font-weight: 600; }
+button.danger { border-color: var(--alerte); color: var(--alerte); }
+button:disabled { opacity: .35; }
+.vue-boutons button { background: rgba(255, 255, 255, .94); color: #222420; border-color: #E3E1DA; }
+.vue-boutons button.actif, .vue-boutons button.noir { background: #FFC93C; color: #222420; border-color: #FFC93C; }
+.panneau-cotes { background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 10px 14px; }
+.ligne { display: flex; align-items: center; gap: 8px; margin: 7px 0; flex-wrap: wrap; }
+.ligne label { flex: 1 1 130px; font-size: 14px; color: var(--texte2); }
+.ligne label small { display: block; font-size: 12px; }
+.ligne input, .ligne select { font: inherit; color: var(--texte); flex: 1 1 140px; min-width: 0; min-height: 48px; border: 1px solid var(--champ); border-radius: 8px; padding: 7px 9px; background: var(--surface); }
+.ligne input[type=number] { flex: 0 1 100px; text-align: right; }
+.ligne select { flex: 2 1 190px; }   /* le nom d'un panneau se lit en entier */
+.unite { font-size: 13px; color: var(--texte2); }
+label.case { display: flex; gap: 10px; align-items: center; font-size: 15px; margin: 8px 0; min-height: 48px; }
+label.case input { width: 20px; height: 20px; accent-color: var(--valide); }
+#facesvg { width: 100%; height: auto; max-height: 62vh; display: block; touch-action: none; user-select: none; -webkit-user-select: none; margin: 6px 0; background: var(--papier); border-radius: 8px; }
+.actions-face, .actions-cotes { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+.choix-titre { font-size: 14px; font-weight: 700; margin-top: 4px; }
+.note { font-size: 14px; color: var(--texte2); }
+.pastille { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: transparent; border: 1.5px solid var(--texte2); color: var(--texte);
+  font-size: 12px; font-weight: 700; align-items: center; justify-content: center; }
+canvas.petite, canvas.etape { display: block; width: 100%; height: auto; background: #FFFFFF; border-radius: 8px; border: 1px solid var(--trait); margin: 8px 0; }
+ol.etapes > li > b { display: block; font-size: 16px; }
+figure.plan svg { width: 100%; height: auto; font-family: system-ui, sans-serif; }
+ul.cases small { color: var(--texte2); }
+.pied-projet { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 28px 0 10px; }
+.pied-projet button, .pied-projet .bouton { min-height: 48px; padding: 10px 18px; font-size: 15px; }
+.chiffres div b { font-size: 15px; }
+/* Vue principale qui tourne au doigt, pièce choisie, chat du mode création. */
+.vue canvas { touch-action: none; cursor: grab; }
+.aide-vue { margin: 0 0 6px; font-size: 13px; }
+.panneau-piece { background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; padding: 8px 12px 10px; margin: 6px 0 10px; }
+.tete-piece { display: flex; align-items: center; gap: 8px; }
+.tete-piece b { flex: 1; font-size: 16px; }
+.tete-piece button { min-height: 48px; padding: 4px 10px; }
+.ligne .valeur { font-size: 14px; color: var(--texte2); }
+.teintes, .deplacer { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.teintes .note, .deplacer .note { flex-basis: 100%; margin: 0; font-size: 13px; }
+.pastille-teinte { width: 48px; min-height: 48px; padding: 0; border: 1px solid var(--champ); }
+.pastille-teinte.actif { outline: 3px solid var(--accent); outline-offset: 1px; }
+.deplacer button { min-width: 48px; justify-content: center; }
+.discussion { background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 0 12px; margin: 6px 0 10px; }
+.discussion summary { cursor: pointer; font-weight: 700; padding: 12px 0; list-style: none; }
+.discussion summary::-webkit-details-marker { display: none; }
+.discussion summary::after { content: ""; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--pic-suivant) center / contain no-repeat; mask: var(--pic-suivant) center / contain no-repeat; float: right; margin-top: .2em; color: var(--texte2); transition: transform .15s; }
+.discussion[open] summary::after { transform: rotate(90deg); }
+.discussion summary small { font-weight: 500; color: var(--texte2); margin-left: 4px; }
+.messages { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-bottom: 4px; }
+.msg { margin: 0; padding: 8px 10px; border-radius: 8px; font-size: 14px; max-width: 88%; }
+.msg b { display: block; font-size: 12px; color: var(--texte2); }
+.msg.lui { background: var(--doux); align-self: flex-start; }
+.msg.moi { background: var(--surligne); align-self: flex-end; }
+.ecrire { display: flex; gap: 6px; margin: 8px 0 4px; }
+.ecrire input { flex: 1; min-width: 0; font: inherit; color: var(--texte); min-height: 48px; border: 1px solid var(--champ); border-radius: 8px; padding: 8px 10px; background: var(--surface); }
+
+/* Fenêtre de choix (enregistrer avant de quitter, supprimer) */
+.dialogue-fond { position: fixed; inset: 0; z-index: 30; background: rgba(20, 21, 18, .48); display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+.dialogue { width: 100%; max-width: 460px; background: var(--surface); color: var(--texte); border: 1px solid var(--trait); border-radius: 14px; padding: 18px 18px 14px; box-shadow: 0 8px 30px rgba(0, 0, 0, .22); }
+.dialogue h3 { margin: 0 0 6px; font-size: 18px; }
+.dialogue p { margin: 0 0 14px; color: var(--texte2); font-size: 15px; line-height: 1.45; }
+.dialogue-boutons { display: flex; flex-direction: column; gap: 8px; }
+.dialogue-boutons button { min-height: 48px; font-size: 15px; width: 100%; }
+/* Barre du haut d'un projet : retour, état, enregistrer */
+.barre-projet { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; gap: 8px; margin: 0 -20px; padding: 8px 20px; background: var(--fond); border-bottom: 1px solid var(--trait); }
+.barre-projet .retour { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; min-width: 48px; min-height: 48px; font-size: 17px; line-height: 1; padding: 0; }
+.barre-projet .etat { flex: 1; min-width: 0; font-size: 13px; color: var(--texte2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barre-projet .etat.modifie { color: var(--texte); font-weight: 700; }
+.barre-projet .etat.modifie::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
+.barre-projet button.plein { min-height: 48px; padding: 6px 16px; }
+
+/* 0.55 : portes, assemblages, plans de perçage. Les plans restent sur papier clair, comme les dessins. */
+.raccourcis { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.raccourcis .bouton { font-size: 14px; padding: 8px 12px; }
+.reglages-porte { border-top: 1px solid var(--trait); margin-top: 10px; padding-top: 10px; }
+.opt-porte { margin: 8px 0; }
+.opt-porte > .note { display: block; margin: 0; font-size: 13px; }
+.opt-porte select { width: 100%; margin-top: 4px; padding: 10px; border-radius: 8px; border: 1px solid var(--trait); background: var(--champ); color: var(--texte); font: inherit; }
+.conseil-assemblage p { margin: 4px 0 0; }
+.techniques { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; margin: 10px 0; }
+.technique { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; padding: 10px 12px; border: 1px solid var(--trait); border-radius: 8px; background: transparent; color: var(--texte); }
+.technique small { color: var(--texte2); font-size: 12px; font-weight: 600; }
+.technique.actif { border: 2px solid var(--accent); background: var(--surface); color: var(--texte); }
+.technique.actif small { color: var(--texte2); }
+.technique:disabled { opacity: .4; }
+.fiche-technique { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 10px 0; }
+.fiche-technique p { margin: 6px 0; }
+.piece-plan { border-bottom: 1px solid var(--trait); padding: 8px 0; }
+.piece-plan summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 48px; }
+.piece-plan summary small { color: var(--texte2); font-weight: 600; }
+.plan-percage { margin: 12px 0; }
+.plan-percage figcaption { font-size: 13px; color: var(--texte2); margin-bottom: 6px; }
+.plan-percage figcaption b { color: var(--texte); }
+.plan-percage svg { width: 100%; height: auto; background: #FBF9F4; border-radius: 8px; }
+table.trous { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+table.trous th, table.trous td { padding: 4px 6px; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; }
+table.trous td:nth-child(-n+5) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chants-perces p { font-size: 14px; margin: 6px 0; }
+/* Vues de côté et de dessus. */
+.vues-onglets { display: flex; gap: 6px; margin-bottom: 4px; }
+#vueforme { width: 100%; height: auto; max-height: 420px; border-radius: 8px; touch-action: none; display: block; margin: 8px 0; }
+table.points-forme { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.points-forme th { text-align: left; font-size: 12px; color: var(--texte2); font-weight: 600; padding: 4px; }
+table.points-forme td { padding: 4px; border-top: 1px solid var(--trait); white-space: nowrap; }
+table.points-forme input { width: 76px; min-height: 48px; padding: 8px; border-radius: 8px; border: 1px solid var(--trait); background: var(--champ); color: var(--texte); font: inherit; }
+table.points-forme button { padding: 6px 10px; }
+.ok-forme { color: var(--texte2); }
+/* Outils du projet comparés à la caisse. */
+ul.outils-caisse { list-style: none; padding: 0; margin: 6px 0; }
+ul.outils-caisse li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--trait); }
+ul.outils-caisse small { color: var(--texte2); font-size: 13px; white-space: nowrap; }
+ul.outils-caisse li.la small { color: var(--accent); font-weight: 700; }
+ul.outils-caisse li.la span::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .3em; vertical-align: -.14em; background: currentColor; -webkit-mask: var(--pic-coche) center / contain no-repeat; mask: var(--pic-coche) center / contain no-repeat; }

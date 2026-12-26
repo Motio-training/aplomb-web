@@ -1,0 +1,362 @@
+@@Fabriquer une bibliothèque sur mesure|Menuiserie|2|4 h 45|100 à 200 €|
+Une bibliothèque à tes cotes : le guide calcule les pièces, le plan de découpe et les achats.
+G: projet-bibliotheque
+S: Lunettes et casque à la scie. Une bibliothèque se fixe toujours au mur : elle peut basculer.
+M: Panneaux (selon tes cotes, voir le guide), Panneau de fond, Vis à bois 4 × 50, Taquets, Chant thermocollant, Colle à bois, Fixation anti-basculement, Chevilles adaptées au mur, Chiffon, Ruban de masquage
+O: Mètre ruban, Équerre, Crayon, Perceuse-visseuse, Serre-joints, Scie circulaire, Marteau, Lunettes, Casque antibruit, Fer à repasser (chants), Cutter, Cale à poncer, Forets à bois, Détecteur de matériaux
+F: Nico
+I: Une bibliothèque sur mesure occupe exactement la place prévue, entre deux murs ou jusqu'au plafond. Le guide calcule les pièces, le plan de découpe et les achats à partir de tes cotes ; ici, je t'apprends l'ordre et les vérifications. Ce que je vise : un caisson d'équerre, des étagères de niveau, et un meuble fixé au mur. ¶ La précision se joue au débit et à l'équerrage. Une pièce coupée de travers ou un caisson monté en losange, et plus rien ne tombe juste : ni les étagères, ni le fond.
+E: Régler les cotes :: Dans le guide, entre largeur, hauteur, profondeur. Place les étagères. La liste des pièces se met à jour.
+D: 15 min
+V: Je mesure la place réelle à trois hauteurs, et je garde la plus petite cote : un mur n'est jamais tout à fait droit. Pour un meuble qui monte jusqu'au plafond, je retire quelques centimètres à la hauteur : sa diagonale est plus longue que lui, et il doit pouvoir se redresser.
+K: Les cotes saisies sont celles de la place réelle, avec le jeu pour redresser le meuble.
+E: Faire débiter :: Donne le plan de découpe en magasin ou coupe toi-même. Écris la lettre de chaque pièce sur sa tranche.
+D: 1 h
+V: Une scie de magasin coupe plus droit qu'une scie à main sur de grandes longueurs. J'écris la lettre de chaque pièce sur sa tranche dès qu'elle est coupée : au montage, on ne confond plus deux côtés presque identiques.
+K: Chaque pièce porte sa lettre, et les pièces de même lettre ont la même longueur.
+R: Deux pièces censées être identiques diffèrent à l'œil, posées côte à côte : fais recouper la plus longue avant d'assembler.
+E: Plaquer les chants :: Au fer à repasser sur les bords visibles, puis coupe le surplus.
+D: 1 h
+V: Le chant thermocollant se pose au fer à repasser, sans vapeur, réglé selon l'emballage du chant, en appuyant à travers un chiffon. Je coupe le surplus une fois refroidi, puis je casse l'arête à la cale : un chant qui dépasse s'accroche et se décolle.
+K: Le chant est collé sur toute sa longueur, sans bulle, et ne dépasse pas.
+E: Assembler le caisson :: Côtés, dessus, dessous : pré-perce, encolle, visse.
+D: 1 h
+V: Je pré-perce chaque vis, sinon le panneau éclate. Un filet de colle, puis la vis : la colle tient le meuble, les vis serrent pendant qu'elle prend. J'essuie tout de suite la colle qui ressort, elle empêcherait la finition de prendre.
+K: Les quatre côtés sont assemblés, sans éclat autour des vis.
+E: Fond et équerrage :: Diagonales égales, puis cloue le fond.
+D: 30 min
+V: Je mesure les deux diagonales du caisson, et je pousse l'angle le plus long jusqu'à ce qu'elles soient égales. Alors seulement, je cloue le fond : c'est lui qui bloque l'équerrage pour de bon.
+K: Les deux diagonales sont égales : le caisson est d'équerre.
+E: Étagères et fixation :: Perce les trous de taquets au gabarit, pose les étagères, fixe au mur.
+D: 1 h
+V: Je perce les trous de taquets au gabarit, à la même hauteur des deux côtés : sans ça, l'étagère penche. Puis on redresse le meuble à deux, et je le fixe au mur en haut, avec une cheville adaptée à ce mur.
+K: Les étagères sont de niveau, et le meuble ne bouge pas quand tu le pousses en haut.
+X: Un ruban adhésif autour de la mèche marque la profondeur des trous de taquets. Sans repère, on finit par traverser le côté, et le trou se voit de l'extérieur.
+P: Oublier la fixation au mur.
+C: Diagonales égales, étagères de niveau, meuble fixé au mur.
+Q: Un mur qui s'effrite, une cloison légère pour un meuble très chargé, ou un tuyau repéré derrière : fais choisir la fixation.
+Z: Avant de charger les étagères, laisse la colle prendre le temps indiqué sur le flacon. Puis range les livres lourds en bas : le meuble est plus stable, et les étagères du haut fléchissent moins.
+@@Fabriquer une étagère murale|Menuiserie|1|2 h 25|40 à 90 €|A
+Un caisson ouvert à suspendre, à tes cotes.
+G: projet-etagere-murale
+S: Avant de percer le mur, cherche câbles et tuyaux au détecteur.
+M: Contreplaqué 18 mm, Vis à bois, Colle à bois, Équerres de suspension, Chevilles adaptées au mur, Papier abrasif, Ruban de masquage
+O: Mètre ruban, Équerre, Crayon, Perceuse-visseuse, Serre-joints, Scie sauteuse, Niveau à bulle, Détecteur de matériaux, Lunettes, Cale à poncer, Forets à bois
+F: Julia
+I: Une étagère murale en caisson, c'est un cadre en contreplaqué, avec ou sans séparations, accroché au mur par des équerres de suspension. Le guide calcule les pièces à partir de tes cotes. Le but : une étagère de niveau, qui ne bouge pas quand on tire dessus. ¶ Le passage délicat n'est pas le caisson, c'est la fixation : la cheville dépend de ton mur, et le poids des objets compte autant que celui du bois.
+E: Régler les cotes :: Dans le guide, largeur, hauteur, profondeur et séparations.
+D: 10 min
+V: Je choisis la profondeur selon ce que je range : plus le caisson avance, plus il tire sur le haut des fixations. Et je vérifie en quoi est le mur avant de choisir les chevilles.
+K: Les cotes sont fixées, et tu sais en quoi est le mur.
+E: Couper et poncer :: Suis la liste de débit, ponce les bords.
+D: 1 h
+V: Je coupe à la scie sauteuse le long d'une règle serrée sur le panneau : à main levée, la coupe ondule. La lame éclate le dessus du contreplaqué, alors je mets la belle face dessous et je trace sur l'autre.
+K: Les bords sont droits, et la face visible est sans éclat.
+E: Assembler :: Pré-perce, encolle, visse. Vérifie l'équerre.
+D: 45 min
+V: Pré-perçage, colle, vis, puis l'équerre à chaque angle. Au mur, à côté d'une ligne de niveau, un caisson de travers se voit tout de suite.
+K: Chaque angle est à l'équerre.
+E: Fixer au mur :: Trace au niveau, pose les équerres avec les bonnes chevilles, accroche.
+D: 30 min
+V: Je passe le détecteur, je trace au niveau, puis je pose les équerres avec la fixation faite pour mon mur : une vis dans un montant ou une cheville métallique dans le placo, une cheville adaptée dans un mur plein.
+K: L'étagère est de niveau, et elle ne bouge pas quand on tire dessus.
+R: Une cheville tourne dans le mur : le trou est trop grand. Déplace la fixation de quelques centimètres, avec la bonne cheville.
+X: Je présente l'étagère au mur avec du ruban de masquage avant de percer. On voit tout de suite si la hauteur et la largeur conviennent, et on peut encore changer d'avis.
+P: Cheville plastique dans du placo pour une charge lourde.
+C: L'étagère est de niveau et ne bouge pas quand on tire dessus.
+Q: Une charge lourde sur une cloison légère, ou un mur dont tu ne reconnais pas la matière : fais choisir la fixation.
+Z: Les guides « Fixer une étagère sur du placo » et « Fixer une charge sur un mur plein » détaillent les chevilles. Charge d'abord à moitié, et regarde de nouveau les fixations quelques jours plus tard.
+@@Fabriquer un meuble bas avec portes et tiroirs|Menuiserie|2|6 h 50|120 à 250 €|
+Un buffet ou meuble TV sur mesure, avec portes et tiroirs.
+G: projet-meuble-bas
+S: Lunettes et casque à la scie, masque au ponçage.
+M: Panneaux (selon tes cotes), Panneau de fond, Charnières invisibles, Coulisses de tiroir, Poignées, Vis à bois, Chant thermocollant, Colle à bois
+O: Mètre ruban, Équerre, Crayon, Perceuse-visseuse, Mèche Forstner Ø 35 mm, Serre-joints, Scie circulaire, Lunettes, Fer à repasser (chants), Cutter, Forets à bois, Tournevis, Casque antibruit, Masque FFP2
+F: Nico
+I: Un meuble bas avec portes et tiroirs, c'est un caisson comme une bibliothèque, plus deux pièces de précision : les charnières invisibles et les coulisses de tiroir. Le guide calcule les pièces et la place de chaque façade. Ce qui compte à la fin : des portes alignées, et des tiroirs qui coulissent sans frotter. ¶ La règle qui évite la plupart des problèmes : chaque coulisse et chaque charnière se pose avec une cale ou un gabarit, jamais à vue. Un millimètre d'écart d'un côté, et le tiroir force.
+E: Régler les cotes :: Dans le guide, choisis portes et tiroirs case par case.
+D: 20 min
+V: Je choisis portes et tiroirs case par case, d'après ce que je range : les tiroirs pour les petits objets, les portes pour le volumineux.
+K: Chaque case a sa façade, et la liste des pièces est à jour.
+E: Débiter et plaquer :: Suis le plan de découpe, plaque les chants visibles.
+D: 2 h
+V: Le plan de découpe donne toutes les pièces ; j'écris la lettre de chacune sur sa tranche. Je plaque seulement les chants qui se verront : ceux du dos et du dessous restent nus.
+K: Chaque pièce porte sa lettre, et les chants visibles sont plaqués.
+E: Assembler le caisson :: Côtés, dessus, dessous, séparations.
+D: 1 h 30
+V: Pré-perçage, colle, vis, et je vérifie les diagonales avant que la colle prenne. Un caisson d'équerre, c'est la condition pour que les façades s'alignent ensuite.
+K: Les diagonales sont égales.
+E: Monter les tiroirs :: Caissons, coulisses, façades.
+D: 2 h
+V: Je pose les coulisses sur une cale de même hauteur des deux côtés, appuyée sur le fond du caisson : elles sont parallèles sans rien mesurer. J'assemble les caissons de tiroir, et je fixe les façades en dernier, réglées sur place.
+K: Chaque tiroir coulisse jusqu'au bout sans frotter.
+R: Un tiroir force : une coulisse est plus haute que l'autre. Desserre-la et repose-la sur la cale.
+X: Je fixe d'abord chaque façade avec deux vis seulement, par l'intérieur, et je ferme pour voir. Une fois l'alignement bon, je mets les autres. Une façade vissée à fond du premier coup ne se rattrape plus.
+E: Poser les portes :: Trous de charnières, réglage.
+D: 1 h
+V: Je perce les trous de charnières à la mèche Forstner de 35 mm, à la profondeur donnée par la notice des charnières : trop profond, je traverse la porte. Puis je règle chaque porte avec les trois vis de ses charnières.
+K: Les portes sont alignées, avec des jeux réguliers.
+P: Coulisses posées de travers : le tiroir force.
+C: Portes alignées, tiroirs qui coulissent sans frotter.
+Q: Un évier, une plaque de cuisson ou une prise à intégrer : la plomberie et l'électricité passent avant le meuble.
+Z: Le guide « Régler une porte de placard » détaille les trois réglages des charnières : garde-le ouvert pendant la pose. Quand le meuble aura servi quelque temps, un tour de tournevis sur les charnières reprendra ce que le bois a travaillé.
+@@Fabriquer une étagère échelle|Menuiserie|2|3 h 45|80 à 180 €|
+Des côtés en biais, des étagères de plus en plus étroites.
+G: projet-etagere-echelle
+S: Lunettes à la scie. Fixe-la au mur : elle peut basculer.
+M: Panneaux pin massif 18 mm, Vis à bois, Colle à bois, Fixation anti-basculement, Huile ou vernis, Papier abrasif, Chevilles adaptées au mur
+O: Mètre ruban, Équerre, Crayon, Scie sauteuse, Perceuse-visseuse, Serre-joints, Cale à poncer, Lunettes, Niveau à bulle, Forets à bois, Détecteur de matériaux
+F: Nico
+I: L'étagère échelle s'appuie contre le mur : ses côtés sont coupés en biais, et ses étagères sont de plus en plus étroites vers le haut. Le guide calcule l'angle et la longueur de chaque étagère. Le résultat que je cherche : des étagères de niveau malgré les côtés penchés, et une étagère fixée au mur. ¶ Le biais est le seul passage délicat : les deux côtés doivent être identiques, sinon toutes les étagères penchent. C'est pour ça qu'on les coupe ensemble.
+E: Régler les cotes :: Dans le guide, ou dessine le côté à main levée dans l'atelier.
+D: 15 min
+V: Je règle la hauteur et l'écart au pied dans le guide. Plus le pied s'écarte du mur, plus l'étagère est stable, mais plus elle prend de place dans la pièce.
+K: Le côté est dessiné, avec ses cotes.
+E: Tracer et couper les côtés :: Trace le biais avec une règle, coupe à la scie sauteuse, les deux côtés serrés ensemble.
+D: 1 h
+V: Je trace le biais sur un seul côté, à la règle, puis je serre les deux côtés l'un sur l'autre et je les coupe ensemble. Ils sortent identiques, même si ma coupe n'est pas parfaite.
+K: Posés l'un sur l'autre, les deux côtés coïncident.
+R: Les côtés diffèrent : ponce le plus grand jusqu'au trait, les deux serrés ensemble.
+X: Je scie un peu à côté du trait, côté chute, puis je ponce jusqu'au trait. Dans du bois épais, la lame de scie sauteuse dévie, et on rattrape mieux en ponçant qu'en recoupant.
+E: Assembler :: Étagères entre les côtés, pré-perce, encolle, visse.
+D: 1 h 30
+V: Chaque étagère se pose de niveau, pas parallèle au biais. Je trace leur place sur les deux côtés serrés ensemble, puis pré-perçage, colle, vis.
+K: Posée contre le mur, chaque étagère est de niveau.
+E: Finir et fixer :: Ponce, huile, fixe au mur.
+D: 1 h
+V: Je ponce, j'huile, puis je fixe le haut au mur : simplement appuyée, elle peut glisser ou basculer quand on tire sur une étagère.
+K: Elle ne bouge pas quand tu tires sur la planche du haut.
+P: La laisser appuyée sans la fixer : elle glisse ou bascule.
+C: Étagères de niveau, étagère fixée au mur.
+Q: Une cloison légère, ou un mur dont tu ne reconnais pas la matière : fais choisir la fixation.
+Z: Mets les objets lourds en bas, sur les étagères les plus profondes. Et revois la fixation après quelques semaines : le bois massif bouge un peu au début.
+@@Fabriquer une table basse|Menuiserie|2|5 h 10|80 à 160 €|
+Quatre pieds, une ceinture, un plateau et une tablette.
+G: projet-table-basse
+S: Lunettes et casque à la scie, masque au ponçage.
+M: Carrelets pour les pieds, Planches pour la ceinture, Panneau pour le plateau, Tourillons, Colle à bois, Équerres, Vernis ou huile, Papier abrasif
+O: Mètre ruban, Équerre, Crayon, Perceuse-visseuse, Gabarit de tourillonnage, Serre-joints, Scie circulaire, Cale à poncer, Lunettes, Casque antibruit, Masque FFP2
+F: Nico
+I: Une table basse, c'est quatre pieds, une ceinture qui les relie, un plateau, et ici une tablette en dessous. Le guide calcule les pièces à tes cotes. Ce que je veux à la fin : une table qui ne boite pas, et un plateau qui ne bouge pas. ¶ Les pieds et la ceinture s'assemblent aux tourillons, des chevilles de bois collées dans des trous percés face à face. Tout dépend de l'alignement des trous : c'est le rôle du gabarit de tourillonnage.
+E: Régler les cotes :: Dans le guide : longueur, largeur, hauteur, tablette.
+D: 10 min
+V: Je règle les cotes dans le guide. Pour la hauteur, je mesure l'assise du canapé : une table basse à peu près à cette hauteur, ou un peu en dessous, reste pratique.
+K: Les cotes sont fixées, hauteur comprise.
+E: Couper :: Suis la liste de débit.
+D: 1 h
+V: Je coupe les quatre pieds ensemble, serrés : ils ont exactement la même longueur. Un pied plus court d'un millimètre, et la table boite.
+K: Posés côte à côte, les quatre pieds ont la même longueur.
+E: Assembler les cadres :: Tourillons, colle, serre-joints.
+D: 2 h
+V: Je perce les trous de tourillons au gabarit, sur les pieds et les traverses, et je monte tout à blanc, sans colle, pour vérifier. Puis colle, tourillons, serre-joints, et je contrôle les diagonales avant que la colle prenne.
+K: Le cadre est d'équerre, et la table posée ne boite pas.
+R: La table boite : un pied est trop long. Repère-le sur une surface plane, et ponce son bout petit à petit.
+X: Je colle d'abord deux cadres opposés, chacun à plat, puis je les relie. Coller tout d'un coup, c'est trop de pièces à garder d'équerre à la fois.
+E: Plateau et finition :: Fixe le plateau par en dessous, ponce, protège.
+D: 2 h
+V: Je fixe le plateau par en dessous, avec des équerres, sans colle : un plateau en bois massif bouge avec l'humidité, il faut le laisser travailler. Puis je ponce, je dépoussière, et j'applique l'huile ou le vernis.
+K: Le plateau ne bouge pas, et la finition est uniforme.
+P: Coller le plateau en bois massif : il fend quand le bois bouge.
+C: La table ne boite pas, le plateau ne bouge pas.
+Q: Des coupes d'onglet, un plateau épais à dresser : un menuisier le fait à la machine.
+Z: Colle des patins sous les pieds : ils protègent le sol et rattrapent un très léger défaut. Et respecte le séchage complet de la finition avant de poser quoi que ce soit sur le plateau.
+@@Fabriquer un bureau|Menuiserie|2|5 h 10|80 à 160 €|
+Un bureau solide à ta largeur.
+G: projet-bureau
+S: Lunettes et casque à la scie.
+M: Carrelets, Planches, Panneau pour le plateau, Tourillons, Colle à bois, Équerres, Papier abrasif, Vernis ou huile
+O: Mètre ruban, Équerre, Crayon, Perceuse-visseuse, Gabarit de tourillonnage, Serre-joints, Scie circulaire, Lunettes, Cale à poncer, Casque antibruit
+F: Nico
+I: Un bureau à ta largeur se construit comme une table : des pieds, une ceinture assemblée aux tourillons, un plateau. Il doit surtout être stable, puisqu'on s'y appuie, qu'on y écrit et qu'on y tape au clavier. Le résultat attendu : un bureau qui ne bouge pas quand on s'y appuie, avec un plateau de niveau. ¶ La hauteur courante est de 74 cm, mais elle dépend de ta taille et de ta chaise : assis, les avant-bras doivent reposer à plat sur le plateau, coudes à angle droit.
+E: Régler les cotes :: Dans le guide. Hauteur courante : 74 cm.
+D: 10 min
+V: Pour la hauteur, je m'assieds sur ma chaise, coudes à angle droit, et je mesure du sol jusque sous mes avant-bras. C'est la hauteur du dessus du plateau.
+K: La hauteur choisie correspond à ta chaise.
+E: Couper et assembler :: Pieds et ceinture aux tourillons, puis le plateau.
+D: 4 h
+V: Je coupe les pieds ensemble, je perce les tourillons au gabarit, je monte à blanc, puis je colle. Sur un bureau, c'est la ceinture qui empêche le balancement : je vérifie les diagonales avant que la colle prenne.
+K: Le bureau ne balance pas quand tu pousses le plateau sur le côté.
+R: Il balance encore : ajoute une traverse basse à l'arrière, ou des équerres aux angles de la ceinture.
+X: Je perce un passe-câble à l'arrière du plateau avant de le fixer. Une fois le bureau contre le mur, c'est beaucoup moins pratique.
+E: Finir :: Ponce et protège.
+D: 1 h
+V: Je ponce le plateau et je casse les arêtes, surtout celle de devant, où reposent les avant-bras. Puis je protège avec une finition qui résiste à l'usure.
+K: L'arête de devant est douce sous l'avant-bras, et la finition est sèche.
+P: Coller sans montage à blanc : un trou décalé se découvre trop tard.
+C: Le bureau est stable, le plateau de niveau.
+Q: Un plateau très long ou une charge lourde, comme plusieurs écrans : demande la section des pièces à un menuisier.
+Z: Un plateau de bureau s'use là où reposent les mains. Regarde-le de temps en temps, et remets une couche de finition à cet endroit avant que le bois soit à nu.
+@@Fabriquer un banc|Menuiserie|1|4 h 10|60 à 120 €|
+Un banc d'entrée avec une tablette à chaussures.
+G: projet-banc
+S: Lunettes à la scie, masque au ponçage.
+M: Carrelets, Planches, Panneau pin massif, Tourillons, Colle à bois, Fixations de plateau, Papier abrasif, Vernis ou huile
+O: Mètre ruban, Équerre, Crayon, Perceuse-visseuse, Serre-joints, Scie sauteuse, Cale à poncer, Lunettes, Gabarit de tourillonnage, Masque FFP2
+F: Julia
+I: Un banc d'entrée sert à s'asseoir pour se chausser, et sa tablette du bas range les chaussures. Le guide calcule les pièces et donne le montage pas à pas. À l'arrivée : un banc qui ne bouge pas quand quelqu'un s'assoit tout au bout. ¶ C'est le test le plus dur pour un banc : presque tout le poids sur un seul pied. La tablette basse, assemblée aux pieds, sert aussi de renfort.
+E: Régler les cotes :: Dans le guide.
+D: 10 min
+V: Je règle longueur et hauteur dans le guide, et je mesure la place dans l'entrée : un banc qui gêne l'ouverture de la porte ne reste pas longtemps en place.
+K: Le banc tient dans l'entrée, porte grande ouverte.
+E: Couper et assembler :: Suis la liste de débit et le montage pas à pas.
+D: 3 h
+V: Je suis la liste de débit, je coupe les pieds ensemble, puis je monte à blanc avant de coller. Le plateau se fixe avec des fixations qui le laissent bouger : le pin massif travaille avec l'humidité.
+K: Les assemblages sont serrés, et le banc posé ne boite pas.
+R: Le banc boite : un pied est trop long. Ponce son bout petit à petit, sur une surface plane.
+X: Je colle la tablette basse en même temps que les pieds, pas après : c'est elle qui empêche les pieds de s'écarter quand on s'assoit.
+E: Finir :: Casse les angles, ponce, protège.
+D: 1 h
+V: Je casse tous les angles, surtout ceux du plateau, où l'on se cogne les jambes. Puis je ponce et je protège : une entrée voit passer des chaussures mouillées.
+K: Aucun angle vif, et la finition est sèche.
+P: Oublier la tablette basse : les pieds s'écartent.
+C: Le banc ne bouge pas quand on s'assoit au bout.
+Q: Un banc long, sans pied au milieu : demande la section des pièces à un menuisier.
+Z: Des patins sous les pieds protègent le sol de l'entrée. Et repasse une couche de finition sur le plateau dès qu'il ternit : c'est la partie qui s'use le plus.
+@@Fabriquer un établi|Menuiserie|2|6 h 10|200 à 350 €|
+Un établi lourd et stable pour l'atelier.
+G: projet-etabli
+S: Lunettes et casque à la scie. À deux pour retourner le plateau.
+M: Carrelets 70 × 70, Planches, Contreplaqué 18 mm, Tourillons, Vis à bois, Colle à bois, Équerres
+O: Mètre ruban, Équerre, Crayon, Perceuse-visseuse, Gabarit de tourillonnage, Serre-joints, Scie circulaire, Lunettes, Casque antibruit, Fraisoir
+F: Nico
+I: Un établi doit être lourd et parfaitement stable : on y scie, on y rabote, on y frappe. Celui-ci a des pieds en carrelets de 70 × 70, une tablette basse et un plateau double. Ce que je vise : un établi qui ne bouge pas quand on rabote dessus. ¶ Sa hauteur se règle sur toi : celle de ton poignet, bras le long du corps. Trop haut, on force avec les épaules ; trop bas, on travaille le dos courbé.
+E: Régler les cotes :: Dans le guide. Hauteur courante : celle de ton poignet, bras le long du corps.
+D: 10 min
+V: Je mesure la hauteur de mon poignet, bras le long du corps, debout, avec mes chaussures d'atelier. C'est la hauteur du dessus du plateau fini, plateau double compris.
+K: La hauteur saisie est celle de ton poignet, chaussures comprises.
+E: Couper :: Suis le plan de découpe.
+D: 1 h 30
+V: Je suis le plan de découpe, et je coupe les pieds ensemble pour qu'ils soient identiques. Des carrelets de 70 × 70 sont lourds : je les cale bien avant de scier, pour que la lame ne coince pas.
+K: Les quatre pieds ont la même longueur.
+E: Assembler la structure :: Cadres, traverses, tablette basse.
+D: 3 h
+V: Je monte les deux cadres de côté, puis je les relie par les traverses et la tablette basse. La tablette n'est pas qu'un rangement : chargée, elle alourdit l'établi et le tient au sol.
+K: La structure ne balance pas quand tu la pousses en haut.
+R: Elle balance : vérifie les diagonales, et ajoute des équerres aux angles.
+E: Plateau double :: Colle et visse les deux épaisseurs, fixe sur la structure.
+D: 1 h 30
+V: Je colle et je visse les deux épaisseurs de contreplaqué, vis en quinconce, têtes noyées : une tête qui dépasse abîmerait les outils et les pièces. Puis je fixe le plateau sur la structure. On le retourne à deux : il est lourd.
+K: Le plateau est plan, et aucune tête de vis ne dépasse.
+X: Je fais dépasser le plateau de quelques centimètres tout autour de la structure. On y serre des serre-joints sans difficulté, et c'est ce qu'on fait le plus sur un établi.
+P: Laisser une tête de vis dépasser du plateau : elle abîme outils et pièces.
+C: L'établi ne bouge pas quand on rabote dessus.
+Q: Une machine lourde à fixer dessus : demande la section des pièces à un menuisier.
+Z: Un établi se complète à l'usage : une butée, un étau, des trous pour des valets, quand le besoin vient. Et si le plateau s'abîme, un ponçage le remet à plat.
+@@Fabriquer un composteur|Extérieur|1|2 h 40|60 à 140 €|
+Un bac à planches espacées pour aérer le compost.
+G: projet-composteur
+S: Gants pour le bois traité.
+M: Planches traitées classe 4, Carrelets traités, Vis inox, Cale de 2 cm
+O: Mètre ruban, Équerre, Crayon, Scie égoïne, Perceuse-visseuse, Gants, Niveau à bulle, Forets à bois, Lunettes
+F: Julia
+I: Un composteur en bois, c'est un bac à planches espacées : l'air passe entre elles, et c'est lui qui transforme les déchets en compost sans mauvaise odeur. Le guide donne la liste des pièces. Ce qui compte à la fin : un bac stable, posé à même la terre, où l'air circule. ¶ L'écart entre les planches compte : trop serrées, le compost manque d'air ; trop écartées, il sèche et s'éboule. Le guide prévoit 2 cm.
+E: Régler les cotes :: Dans le guide.
+D: 10 min
+V: Je choisis la taille d'après la place au jardin et la quantité de déchets de la maison.
+K: Les cotes sont fixées.
+E: Couper et assembler :: Planches espacées de 2 cm sur les pieds d'angle.
+D: 2 h
+V: Je visse les planches sur les pieds d'angle, avec une cale de 2 cm entre chaque planche : l'écart reste régulier sans mesurer. Vis inox, et un avant-trou à chaque fois.
+K: L'écart est le même entre toutes les planches.
+R: Une planche fend au vissage : remplace-la, et n'oublie pas l'avant-trou.
+X: Je rends une face démontable, avec des planches qui glissent dans des coulisses. Pour sortir le compost mûr par le bas, c'est bien plus simple que de tout vider par le haut.
+E: Installer :: À même la terre, à mi-ombre, de niveau.
+D: 30 min
+V: Je le pose à même la terre, pour que les vers et les petits organismes du sol y montent. À mi-ombre : en plein soleil, il sèche ; à l'ombre complète, il reste froid et détrempé. Je le cale de niveau.
+K: Le bac ne bouge pas, et l'air passe entre les planches.
+P: Visser sans avant-trou : le bout des planches fend.
+C: Le bac ne bouge pas, l'air passe entre les planches.
+Q: Un terrain en forte pente, ou un composteur partagé entre plusieurs maisons : demande conseil à ta commune.
+Z: Alterne les déchets verts et humides avec des déchets bruns et secs : feuilles mortes, carton brun, petits branchages. Un compost qui sent mauvais manque de brun et d'air ; un compost qui ne bouge plus manque d'humidité.
+@@Fabriquer un abri à bûches|Extérieur|2|≈ 1 jour|180 à 320 €|
+Un abri ventilé, toit en pente, plancher au-dessus du sol.
+G: projet-abri-buches
+S: Gants pour le bois traité, lunettes à la scie. Escabeau stable.
+M: Poteaux traités, Carrelets, Chevrons, Liteaux, Lames, Plaques ondulées, Pieds de poteau, Vis inox, Équerres, Vis de couverture
+O: Mètre ruban, Niveau à bulle, Équerre, Crayon, Scie circulaire, Perceuse-visseuse, Marteau, Gants, Lunettes, Escabeau, Cordeau, Forets à bois
+F: Nico
+I: Un abri à bûches doit faire deux choses : garder le bois au sec, et le laisser sécher. D'où un toit en pente, un plancher au-dessus du sol, et des côtés à lames espacées. Le guide calcule les pièces. Le résultat que je cherche : un abri d'aplomb, dont l'eau de pluie tombe à l'arrière. ¶ Ce qui décide de tout, c'est la base : des pieds de poteau de niveau entre eux. Un abri qui part de travers ne se rattrape pas en montant.
+E: Régler les cotes :: Dans le guide.
+D: 10 min
+A: Séparé de la maison et de 5 m² au plus, un abri est en général dispensé de démarche. Plus grand, accolé à la maison ou près d'un monument : demande à la mairie avant d'acheter.
+V: Les cotes se règlent dans le guide ; ce qui compte surtout, c'est la place : le dos de l'abri face au vent dominant, et assez de place devant pour charger le bois.
+K: Les cotes et la place sont choisies.
+E: Appuis et cadres :: Pieds de poteau de niveau, cadres et plancher.
+D: 3 h
+V: Les pieds de poteau gardent le bois loin du sol humide. Je les pose de niveau entre eux, au cordeau et au niveau, avant tout le reste. Puis je monte les cadres et le plancher.
+K: Les pieds de poteau sont de niveau entre eux, et les cadres d'aplomb.
+R: Un pied est plus bas que les autres : reprends son appui avant de monter les cadres, pas après.
+E: Charpente :: Chevrons en pente, liteaux.
+D: 2 h
+V: Les chevrons donnent la pente du toit, vers l'arrière : l'eau tombe loin du bois rangé et de la personne qui vient le prendre. Puis je pose les liteaux, à l'écartement indiqué par la notice des plaques.
+K: La pente va vers l'arrière, et les liteaux sont parallèles.
+X: Je fais dépasser le toit de quelques centimètres à l'avant et sur les côtés. La pluie poussée par le vent ne mouille pas le premier rang de bûches.
+E: Bardage et toit :: Lames espacées, plaques ondulées.
+D: 2 h
+V: Je pose les lames des côtés avec un espace entre elles : l'air doit traverser pour sécher le bois. Puis les plaques ondulées, vissées en haut des ondes, jamais au creux, là où l'eau coule.
+K: L'abri est d'aplomb, et l'eau tombe derrière.
+P: Le fermer entièrement : sans air, le bois moisit au lieu de sécher.
+C: L'abri est d'aplomb, l'eau tombe derrière.
+Q: Un abri adossé à une maison, ou un sol qui s'affaisse : fais vérifier les appuis.
+Z: Range les bûches écorce vers le haut, en laissant un peu d'air entre le tas et le fond de l'abri. Après le premier hiver, resserre les vis des plaques : le bois a travaillé.
+@@Fabriquer un poulailler|Extérieur|2|≈ 1,5 jour|300 à 700 €|
+Un poulailler surélevé avec nids, perchoirs, trappe et parc grillagé.
+G: projet-poulailler
+S: Gants pour le grillage et le bois traité, lunettes à la scie.
+M: Poteaux et carrelets traités, Panneaux OSB, Plaques ondulées, Grillage soudé, Charnières, Loquets anti-renard, Vis inox, Vis de couverture
+O: Mètre ruban, Niveau à bulle, Équerre, Crayon, Scie sauteuse, Scie circulaire, Perceuse-visseuse, Pince coupante, Bêche, Gants, Lunettes, Agrafeuse, Forets à bois
+F: Julia
+I: Ce poulailler est surélevé, avec des nids, des perchoirs, une trappe et un parc grillagé. Le guide calcule les pièces selon le nombre de poules. Ce que je veux à la fin : un abri sec, facile à nettoyer, et un parc où aucun prédateur ne passe. ¶ Le renard est l'ennemi principal : il creuse au pied du grillage, et il passe par un trou bien plus petit qu'on ne l'imagine. Tout ce qui ferme le poulailler, grillage, loquets et trappe, se fait sans compromis.
+E: Régler le projet :: Dans le guide : nombre de poules, parc.
+D: 10 min
+A: Avant d'acheter, demande à la mairie les règles pour les poules (nombre, distance des voisins, déclaration) et pour l'abri. Séparé de la maison et de 5 m² au plus, il est en général dispensé de démarche.
+V: Je règle le nombre de poules et la taille du parc dans le guide. Puis je choisis la place : un sol qui ne garde pas l'eau, et la porte de nettoyage du côté où l'on passe.
+K: Les cotes sont fixées, et la place est choisie.
+E: Base et murs :: Poteaux, plancher, façade, côtés, porte de nettoyage.
+D: 4 h
+V: Surélevé, le poulailler reste sec, et les poules s'abritent dessous. Je pose les poteaux de niveau, puis le plancher, la façade et les côtés. La porte de nettoyage, je la fais grande : c'est elle qu'on ouvre chaque semaine.
+K: Le plancher est de niveau, et la porte de nettoyage s'ouvre en grand.
+E: Toit et intérieur :: Toit, nids, perchoirs, trappe et rampe.
+D: 3 h
+V: Les perchoirs vont plus haut que les nids : sinon, les poules dorment dans les nids et les salissent. La trappe se ferme chaque soir, et la rampe doit être assez douce pour qu'elles montent sans sauter.
+K: La trappe coulisse sans forcer, et les perchoirs sont plus hauts que les nids.
+R: La trappe coince : le bois a gonflé à l'humidité. Donne du jeu dans la glissière.
+E: Le parc :: Poteaux, lisses, grillage enterré de 30 cm.
+D: 5 h
+V: J'enterre le bas du grillage de 30 cm : le renard creuse au pied. Grillage soudé à petites mailles, jamais de simple torsion. Puis je fais le tour, et je bouche tout trou de plus de 2 cm.
+K: Le grillage est enterré tout autour, et aucun trou ne dépasse 2 cm.
+X: Pour les loquets, je prends des modèles à deux gestes, qu'il faut soulever puis tourner. Un loquet simple peut céder sous la poussée d'un animal.
+P: Un grillage simple torsion ou à grandes mailles : le renard passe.
+C: Trappe et loquets fonctionnent, aucun trou de plus de 2 cm.
+Q: De l'électricité à amener dehors : un électricien.
+Z: Fais le tour du grillage en ramassant les œufs : une trace de terre creusée au pied se rebouche tout de suite. Et ferme la trappe chaque soir, même l'été.
+@@Fabriquer un car-port en bois|Extérieur|3|≈ 4 jours|900 à 2 000 €|R
+Un abri de voiture sur plots béton, toit à une pente.
+G: projet-carport
+S: Fais valider la charpente par un professionnel avant d'acheter et de fabriquer. À deux au minimum pour lever poutres et tôles. Attends la réponse de la mairie.
+M: Poteaux douglas, Poutres lamellé-collé, Bastaings, Chevrons, Bac acier ou polycarbonate, Pieds de poteau, Béton, Boulonnerie, Vis de charpente, Vis de couverture, Étais
+O: Mètre ruban, Niveau à bulle, Cordeau, Équerre, Bêche, Brouette, Scie circulaire, Perceuse-visseuse, Clés plates, Escabeau, Gants, Lunettes, Seau, Forets à bois
+F: Julia
+I: Un car-port en bois abrite une voiture sous un toit à une pente, porté par des poteaux sur des plots en béton. C'est le plus gros projet de l'application : quatre jours, au moins deux personnes, et une démarche en mairie avant d'acheter quoi que ce soit. Le résultat attendu : des poteaux d'aplomb, une structure rigide, et l'eau qui s'écoule à l'arrière. ¶ Une charpente porte la neige et résiste au vent. Le guide te donne un dessin, une liste et une estimation : il ne remplace pas ce calcul. Avant d'acheter et de fabriquer, fais valider les sections, les plots et les ancrages par un charpentier.
+E: Régler les cotes, faire valider et déclarer :: Règle les cotes dans le guide, puis montre le plan à un charpentier. En mairie, un car-port séparé de la maison demande une déclaration préalable au-delà de 5 m², un permis de construire au-delà de 20 m². Accolé à la maison ou en secteur protégé, les limites changent.
+D: 30 min
+V: Je règle les cotes dans le guide, puis je montre le plan à un charpentier : il confirme ou corrige les sections, les plots et les ancrages, selon la neige, le vent et le sol. Ensuite, je passe en mairie avec le plan corrigé. C'est elle qui dit s'il faut une déclaration ou un permis, et j'attends sa réponse avant de commander.
+K: Tu as l'accord d'un professionnel sur la charpente, et la réponse de la mairie, par écrit.
+E: Plots béton :: Implanter au cordeau, creuser, couler, sceller les pieds de poteau.
+D: 1 jour
+V: J'implante au cordeau, avec la règle 3-4-5 pour les angles droits. Je creuse les plots à la profondeur donnée par le guide, je coule, et je scelle les pieds de poteau alignés au cordeau pendant que le béton est frais.
+K: Les pieds de poteau sont alignés et de niveau entre eux, et les diagonales du rectangle sont égales.
+R: Un pied de poteau est décalé : corrige-le tant que le béton est frais. Une fois pris, il faudra refaire le plot.
+E: Structure :: Poteaux, sablières, contrefiches, chevrons, liteaux.
+D: 2 jours
+V: À deux au minimum : un poteau ou une poutre qui tombe blesse. Je dresse les poteaux d'aplomb sur deux faces, étayés, puis je pose les sablières, les contrefiches qui rigidifient chaque angle, et les chevrons, avec la pente vers l'arrière.
+K: Les poteaux sont d'aplomb, et la structure ne bouge pas quand tu pousses un poteau.
+X: Je serre la boulonnerie au montage, puis de nouveau quelques semaines plus tard. Le bois neuf sèche et se rétracte, et les boulons prennent du jeu.
+E: Couverture :: Tôles ou plaques, vissées en haut des nervures.
+D: 1 jour
+V: Je visse les tôles ou les plaques en haut des nervures, jamais au creux, là où l'eau coule. Je commence la pose du côté opposé au vent dominant : les recouvrements ne prennent pas la pluie de face.
+K: L'eau versée en haut du toit s'écoule à l'arrière, sans goutter dessous.
+P: Acheter le bois avant l'avis du charpentier et la réponse de la mairie.
+C: Poteaux d'aplomb, structure rigide, eau qui s'écoule à l'arrière.
+Q: Toujours, pour valider la charpente avant d'acheter. En zone de neige ou de vent fort, ou à plus de 4,50 m de large : fais-la dimensionner et construire par un professionnel.
+Z: Après la première grosse pluie, regarde la couverture par en dessous et resserre les vis qui ont pris du jeu. Range le plan et la réponse de la mairie avec les papiers de la maison.

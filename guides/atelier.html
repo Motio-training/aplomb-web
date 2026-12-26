@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'atelier sur mesure</title>
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="atelier.css">
+<style>
+  .cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .carte { background: var(--surface); border: 1px solid var(--trait); border-radius: 8px; padding: 6px 8px 10px; text-decoration: none; color: inherit; display: block; }
+  .carte canvas { width: 100%; height: auto; display: block; background: #FFFFFF; border-radius: 6px; }
+  .carte b { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; margin-top: 6px; }
+  .carte small { color: var(--texte2); font-size: 12px; }
+  .grand { display: flex; gap: 12px; align-items: center; background: var(--surface); color: var(--texte); border: 1px solid var(--trait); border-radius: 10px; padding: 14px; text-decoration: none; margin: 12px 0; min-height: 64px; }
+  .grand b { display: block; font-size: 16px; font-weight: 700; }
+  .grand small { color: var(--texte2); font-size: 14px; }
+  .grand i { font-style: normal; font-size: 26px; }
+  .grand.clair { background: var(--surface); color: var(--texte); border: 1px solid var(--trait); }
+  .grand.clair small { color: var(--texte2); }
+  .projets a { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 2px; border-bottom: 1px solid var(--trait); text-decoration: none; color: inherit;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .projets a > span.txt { flex: 1; min-width: 0; }
+  .projets small { color: var(--texte2); }
+  .projets .mini { width: 72px; height: 54px; flex: none; border-radius: 6px; background: var(--doux) center / cover no-repeat; border: 1px solid var(--trait); }
+  .projets .coche { display: none; width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px solid var(--champ); }
+  .projets.selection .coche { display: block; }
+  .projets.selection .fleche { display: none; }
+  .projets a.choisi { background: var(--surligne); }
+  .projets a.choisi .coche { background: var(--texte); border-color: var(--texte); box-shadow: inset 0 0 0 4px var(--surface); }
+  .tete-selection { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 -20px; padding: 8px 20px; background: var(--fond); border-bottom: 1px solid var(--trait); }
+  .tete-selection b { flex: 1; font-size: 15px; }
+  .tete-selection button { min-height: 48px; }
+  .h-mes { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .h-mes small { color: var(--texte2); font-size: 13px; font-weight: 500; }
+  #dessin { display: none; }
+  .toile { position: relative; background: #FFFFFF; border: 1px dashed #C9C7BE; border-radius: 8px; touch-action: none; }
+  .toile canvas { display: block; width: 100%; touch-action: none; }
+  .toile .indice { position: absolute; left: 10px; right: 10px; top: 8px; font-size: 13px; color: #8A8C84; text-align: center; pointer-events: none; }
+  .lu { font-size: 14px; color: var(--valide-texte); min-height: 20px; margin: 6px 0; }
+</style>
+</head>
+<body>
+<div id="accueil">
+  <header><div class="entete"><button type="button" id="retour" aria-label="Retour" onclick="if (window.AplombNav) AplombNav.retour(); else history.back();"><i class=pic-retour></i></button><h1>L'atelier sur mesure</h1></div><p>Dessine ton meuble ou pars d'un modèle : l'appli construit la 3D, la liste des pièces à couper, le plan de découpe, les achats et le montage.</p></header>
+  <p class="gratuit">Gratuit et sans connexion : tout se calcule dans ton téléphone.</p>
+  <a class="grand" href="#dessin" id="ouvrirDessin"><i class=pic-crayon></i><span><b>Dessiner mon meuble à la main</b><small>Dessine-le en entier, puis « Générer ». Tu le tournes et tu modifies chaque pièce.</small></span></a>
+  <a class="grand clair" href="agencement.html"><i class=pic-agencer></i><span><b>Agencer une pièce</b><small>Cuisine, salon, atelier : meubles, rangements, lumières.</small></span></a>
+  <div id="mes"></div>
+  <h2>Partir d'un modèle</h2>
+  <div class="cartes" id="modeles"></div>
+</div>
+
+<div id="dessin">
+  <header><h1>Dessine ton meuble</h1><p>Dessine-le en entier, de face : le contour, les étagères, les séparations. Un côté en biais est gardé s'il penche franchement ; sinon, l'appli met des angles droits.</p></header>
+  <div class="toile"><canvas id="toile"></canvas><p class="indice" id="indice">Dessine ici avec le doigt, comme sur une feuille.</p></div>
+  <p class="lu" id="lu"></p>
+  <div class="actions-face"><button type="button" id="effacerTrait" class="leger"><i class=pic-annuler></i> Effacer le dernier trait</button><button type="button" id="toutEffacer" class="leger">Tout effacer</button></div>
+  <div class="pied-projet"><button type="button" id="generer" class="plein" disabled>Générer le meuble</button><button type="button" id="annulerDessin" class="leger">Retour</button></div>
+  <div id="chatDessin"></div>
+</div>
+
+<script src="atelier.js"></script>
+<script src="chat-atelier.js"></script>
+<script>
+(function () {
+  var A = Atelier, q = new URLSearchParams(location.search), E = A.echapper;
+
+  // ------------------------------------------------------------ accueil
+  // Mes projets : aperçu tiré de la 3D, appui long pour en sélectionner plusieurs (et les supprimer).
+  var selection = null;   // null : pas en mode sélection ; sinon { id: true }
+  function accueil() {
+    var base = A.charger(), ids = Object.keys(base.projets).sort(function (a, b) { return (base.projets[b].maj || 0) - (base.projets[a].maj || 0); });
+    var minis = base.miniatures || {}, brouillons = base.brouillons || {}, manquent = [];
+    var n = selection ? Object.keys(selection).length : 0;
+    document.getElementById("mes").innerHTML = ids.length ? (selection
+      ? '<div class="tete-selection"><button type="button" class="leger" id="selQuitter" aria-label="Quitter la sélection"><i class=pic-fermer></i></button><b>' + (n ? A.pluriel(n, "projet") + (n > 1 ? " sélectionnés" : " sélectionné") : "Touche les projets à choisir") + '</b>' +
+        '<button type="button" class="leger" id="selTout">' + (n === ids.length ? "Aucun" : "Tout") + '</button><button type="button" class="danger" id="selSuppr"' + (n ? "" : " disabled") + '>Supprimer</button></div>'
+      : '<h2 class="h-mes">Mes projets <small>Appui long pour sélectionner</small></h2>') +
+      '<div class="projets' + (selection ? " selection" : "") + '">' + ids.map(function (id) {
+      var p = base.projets[id], md = A.MODELES[p.modele], url = "projet.html?id=" + encodeURIComponent(id), d = "";
+      try { var R = A.calculer(p); d = A.cm(R.dims[0]).replace(" cm", "") + " × " + A.cm(R.dims[1]).replace(" cm", "") + " × " + A.cm(R.dims[2]); } catch (e) { }
+      if (!minis[id]) manquent.push(p);
+      var etat = brouillons[id] ? " · modifications non enregistrées" : "";
+      return '<a href="' + url + '" data-id="' + E(id) + '"' + (selection && selection[id] ? ' class="choisi" aria-checked="true"' : selection ? ' aria-checked="false"' : "") + (selection ? ' role="checkbox"' : "") + '>' +
+        '<span class="coche"></span><span class="mini"' + (minis[id] ? ' style="background-image:url(' + minis[id] + ')"' : "") + '></span>' +
+        '<span class="txt"><b>' + E(p.nom || (md ? md.court : "Mon meuble")) + "</b><br><small>" + d + E(etat) + '</small></span><span class="fleche"><i class=pic-suivant></i></span></a>';
+    }).join("") + "</div>" : "";
+    brancherProjets(ids);
+    // Les aperçus manquants (projets d'avant la 0.54) se fabriquent un par un, depuis la vraie 3D.
+    manquent.forEach(function (p) {
+      A.miniature(p, function (url) {
+        var el = document.querySelector('.projets a[data-id="' + p.id.replace(/"/g, '') + '"] .mini');
+        if (el && url) el.style.backgroundImage = "url(" + url + ")";
+      });
+    });
+    var h = "";
+    Object.keys(A.MODELES).forEach(function (s) { var md = A.MODELES[s]; h += '<a class="carte" href="projet-' + s + '.html"><canvas data-m="' + s + '"></canvas><b>' + E(md.court) + "</b><small>" + E(md.resume) + "</small></a>"; });
+    document.getElementById("modeles").innerHTML = h;
+    // Les vignettes se dessinent une par une, sans bloquer la page.
+    var cvs = Array.prototype.slice.call(document.querySelectorAll("canvas[data-m]"));
+    (function suivante() {
+      var cv = cvs.shift(); if (!cv) return;
+      A.dessiner(cv, A.calculer(A.depuisModele(cv.getAttribute("data-m"))), { ratio: 0.8 });
+      setTimeout(suivante, 0);
+    })();
+  }
+
+  function brancherProjets(ids) {
+    var liste = document.querySelector(".projets"); if (!liste) return;
+    var minuterie = null, long = false;
+    liste.querySelectorAll("a[data-id]").forEach(function (a) {
+      var id = a.getAttribute("data-id");
+      a.addEventListener("pointerdown", function () { long = false; clearTimeout(minuterie); minuterie = setTimeout(function () {
+        long = true; if (!selection) selection = {}; selection[id] = true; if (navigator.vibrate) navigator.vibrate(15); accueil();
+      }, 480); });
+      ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { a.addEventListener(t, function () { clearTimeout(minuterie); }); });
+      a.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      a.addEventListener("click", function (e) {
+        if (long) { e.preventDefault(); long = false; return; }
+        if (!selection) return;
+        e.preventDefault();
+        if (selection[id]) delete selection[id]; else selection[id] = true;
+        accueil();
+      });
+    });
+    var q2 = function (x) { return document.getElementById(x); };
+    if (q2("selQuitter")) q2("selQuitter").addEventListener("click", function () { selection = null; accueil(); });
+    if (q2("selTout")) q2("selTout").addEventListener("click", function () {
+      var tous = Object.keys(selection).length === ids.length; selection = {};
+      if (!tous) ids.forEach(function (i) { selection[i] = true; });
+      accueil();
+    });
+    if (q2("selSuppr")) q2("selSuppr").addEventListener("click", supprimerSelection);
+  }
+  function supprimerSelection() {
+    var choisis = Object.keys(selection || {}); if (!choisis.length) return;
+    // Les chantiers gardent leurs étapes et leur aperçu : seul le projet (sa 3D modifiable) disparaît.
+    var lies = []; try { if (window.AplombAtelier && window.AplombAtelier.projetsLies) lies = JSON.parse(window.AplombAtelier.projetsLies()); } catch (e) { }
+    var nLies = choisis.filter(function (i) { return lies.indexOf(i) >= 0; }).length;
+    A.dialogue(choisis.length > 1 ? "Supprimer " + choisis.length + " projets ?" : "Supprimer ce projet ?",
+      "C'est définitif : le dessin, les cotes et les réglages seront effacés." + (nLies ? " " + (nLies > 1 ? nLies + " d'entre eux ont" : "Il a") + " un chantier : le chantier reste, avec ses étapes et son aperçu, mais le meuble ne pourra plus être modifié." : ""),
+      [{ texte: choisis.length > 1 ? "Supprimer les " + choisis.length + " projets" : "Supprimer le projet", style: "danger", action: function () {
+          var b = A.charger(); b.brouillons = b.brouillons || {}; b.miniatures = b.miniatures || {};
+          choisis.forEach(function (i) { delete b.projets[i]; delete b.brouillons[i]; if (lies.indexOf(i) < 0) delete b.miniatures[i]; });
+          if (!A.enregistrer(b)) A.pasEnregistre();
+          selection = null; accueil();
+        } },
+       { texte: "Garder", style: "leger" }]);
+  }
+
+  // ------------------------------------------------------------ dessin à main levée
+  // On dessine tout le meuble de face, d'un seul coup ; rien n'est interprété avant « Générer ».
+  // Les traits sont gardés avec le projet (en fractions de la toile) pour pouvoir le redessiner.
+  var traits = [], toile = document.getElementById("toile"), ctx = toile.getContext("2d"), enCours = null, brouillon = { discussion: [], params: {} };
+  var idProjet = q.get("id"), ancien = null, traitsDepart = "[]";
+  (function () {
+    var base = A.charger();
+    ancien = idProjet && base.projets[idProjet];
+    if (ancien && ancien.traits) traits = ancien.traits.map(function (t) { return t.map(function (p) { return p.slice(); }); });
+    if (ancien) brouillon.discussion = (ancien.discussion || []).slice();
+    traitsDepart = JSON.stringify(traits);
+  })();
+  function dessinModifie() { return document.getElementById("dessin").style.display === "block" && JSON.stringify(traits) !== traitsDepart; }
+  // Quitter le dessin : s'il a changé, on propose de générer le meuble (c'est son enregistrement).
+  function quitterDessin(apres) {
+    if (!dessinModifie()) { apres(); return; }
+    A.dialogue("Enregistrer ton dessin ?", "Ton dessin n'est pas encore devenu un meuble. L'enregistrer le génère et le range dans « Mes projets ».", [
+      { texte: "Enregistrer et quitter", style: "plein", action: function () { var id = generer(true); if (id) { traitsDepart = JSON.stringify(traits); apres(); } } },
+      { texte: "Quitter sans enregistrer", style: "danger", action: function () { traits = JSON.parse(traitsDepart); redessiner(); traitsDepart = JSON.stringify(traits); apres(); } },
+      { texte: "Continuer mon dessin", style: "leger" }
+    ]);
+  }
+  function fermerDessin() { if (q.get("id") || q.get("dessin")) A.sortir(); else { location.hash = ""; montrer(); } }
+  window.aplombRetour = function () {
+    if (window.fermerDialogue && window.fermerDialogue()) return true;
+    if (selection && document.getElementById("accueil").style.display !== "none") { selection = null; accueil(); return true; }
+    if (dessinModifie()) { quitterDessin(fermerDessin); return true; }
+    return false;
+  };
+  function taille() {
+    var w = toile.parentNode.clientWidth;
+    toile.width = w * 2; toile.height = Math.round(Math.min(window.innerHeight * 0.58, w * 1.2)) * 2;
+    toile.style.height = toile.height / 2 + "px";
+    redessiner();
+  }
+  // Les traits sont gardés en fractions de la largeur de la toile.
+  function px(p) { return [p[0] * toile.width / 2, p[1] * toile.width / 2]; }
+  function redessiner() {
+    ctx.clearRect(0, 0, toile.width, toile.height);
+    ctx.save(); ctx.scale(2, 2);
+    ctx.strokeStyle = "#222420"; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    traits.concat(enCours ? [enCours] : []).forEach(function (t) {
+      ctx.beginPath(); t.forEach(function (p, i) { var q2 = px(p); if (i) ctx.lineTo(q2[0], q2[1]); else ctx.moveTo(q2[0], q2[1]); }); ctx.stroke();
+    });
+    ctx.restore();
+    document.getElementById("indice").style.display = traits.length || enCours ? "none" : "block";
+    document.getElementById("generer").disabled = !traits.length;
+  }
+  function pos(ev) { var r = toile.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.width]; }
+  toile.addEventListener("pointerdown", function (ev) { toile.setPointerCapture(ev.pointerId); enCours = [pos(ev)]; ev.preventDefault(); });
+  toile.addEventListener("pointermove", function (ev) { if (!enCours) return; enCours.push(pos(ev)); redessiner(); });
+  toile.addEventListener("pointerup", function () { if (enCours && enCours.length > 2) traits.push(enCours); enCours = null; document.getElementById("lu").textContent = ""; redessiner(); });
+  toile.addEventListener("pointercancel", function () { enCours = null; redessiner(); });
+  document.getElementById("effacerTrait").addEventListener("click", function () { traits.pop(); redessiner(); });
+  document.getElementById("toutEffacer").addEventListener("click", function () { traits = []; redessiner(); });
+  document.getElementById("annulerDessin").addEventListener("click", function () { quitterDessin(fermerDessin); });
+  document.getElementById("generer").addEventListener("click", function () { generer(false); });
+  // Génère le meuble depuis le dessin et l'enregistre ; rester : ne pas ouvrir la page du projet. Rend l'id, ou null.
+  function generer(rester) {
+    var W = toile.width / 2, f = A.lireDessin(traits.map(function (t) { return t.map(function (p) { return [p[0] * W, p[1] * W]; }); }));
+    if (!f) { document.getElementById("lu").textContent = "Dessine au moins le contour du meuble."; return null; }
+    var base = A.charger(), id = idProjet, pr = id && base.projets[id], r = function (x) { return Math.round(x / 10) * 10; };
+    if (!pr || pr.gen !== "dessin" || pr.modele) {
+      // Taille de départ d'après la forme du dessin ; les cotes dites dans le chat passent avant.
+      var H = f.ratio < 0.8 ? 1800 : f.ratio > 1.6 ? r(1500 / f.ratio) : 900, L = r(Math.max(300, Math.min(2600, H * f.ratio)));
+      H = r(Math.max(200, Math.min(2600, H)));
+      var bp = brouillon.params;
+      id = "p-" + Date.now();
+      pr = { id: id, nom: (pr && pr.nom) || "Mon meuble", gen: "dessin", params: { L: bp.L || L, H: bp.H || H, P: bp.P || 350, mat: bp.mat || "mela18", fond: bp.fond || "hdf", pose: bp.pose || "sol", reglables: bp.reglables != null ? bp.reglables : true }, cellules: [] };
+    }
+    else Object.keys(brouillon.params).forEach(function (k) { pr.params[k] = brouillon.params[k]; });   // un dessin repris : ce qu'on vient de dire dans le chat compte aussi
+    brouillon.params = {};
+    // Un nouveau dessin : les pièces ne sont plus les mêmes, on repart sans retouches ni portes.
+    pr.dessin = { contour: f.contour, segments: f.segments };
+    pr.traits = traits; pr.retouches = {}; pr.cellules = [];
+    pr.discussion = brouillon.discussion;
+    pr.maj = Date.now(); base.projets[id] = pr;
+    if (base.brouillons) delete base.brouillons[id];   // le nouveau dessin remplace les retouches en cours
+    if (!A.enregistrer(base)) { A.pasEnregistre(); return null; }
+    idProjet = id;
+    if (!rester) location.href = "projet.html?id=" + encodeURIComponent(id);
+    else A.miniature(pr);
+    return id;
+  }
+  // Le chat : ce qu'on dit avant de générer est gardé et appliqué au meuble.
+  if (window.ChatAtelier) window.ChatAtelier(document.getElementById("chatDessin"), {
+    lire: function () { return brouillon.discussion; },
+    ecrire: function (l) { brouillon.discussion = l; },
+    suite: "Je m'en sers quand tu touches « Générer le meuble ».",
+    appliquer: function (r) { return A.reporter("dessin", brouillon.params, r); }
+  });
+  function montrer() {
+    var d = location.hash === "#dessin" || q.get("dessin");
+    document.getElementById("accueil").style.display = d ? "none" : "block";
+    document.getElementById("dessin").style.display = d ? "block" : "none";
+    if (d) taille(); else accueil();
+  }
+  window.addEventListener("hashchange", montrer);
+  window.addEventListener("resize", function () { if (document.getElementById("dessin").style.display === "block") taille(); });
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) montrer(); });
+  montrer();
+})();
+</script>
+<script src="mise-en-page.js"></script></body>
+</html>

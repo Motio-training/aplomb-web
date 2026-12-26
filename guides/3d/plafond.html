@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Le plafond en 3D</title>
+<link rel="stylesheet" href="../pictos.css">
+<style>
+  html, body { margin: 0; height: 100%; background: linear-gradient(#ffffff 30%, #f6f5f2); color: #222420; font-family: system-ui, Roboto, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  header { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px; pointer-events: none; }
+  header h1 { flex: 1; margin: 0; font-size: 16px; }
+  a.fermer { pointer-events: auto; color: #222420; text-decoration: none; font-size: 14px; background: #fff; border: 1px solid #E2DFD2; border-radius: 20px; padding: 6px 12px; }
+  .aide { position: fixed; top: 46px; left: 12px; right: 12px; margin: 0; font-size: 12.5px; color: #4b4c46; pointer-events: none; text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .ligne { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  button { font: inherit; font-size: 13px; min-height: 48px; padding: 4px 12px; border-radius: 20px; border: 1px solid #E2DFD2; background: #fff; color: #222420; }
+  button b { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; background: #F4F5F8; margin-right: 4px; }
+  button.actif { border-color: #222420; }
+  button.actif b { background: #FFC93C; }
+  .sans { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 32px; text-align: center; }
+  .attente { display: flex; color: #5E6058; font-size: 14px; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="toile"></canvas>
+<header><h1>Le plafond en 3D</h1><a class="fermer" href="../plafond-suspendu.html" onclick="if (history.length > 1) { history.back(); return false; }"><i class=pic-fermer></i> Fermer</a></header>
+<p class="aide">Un doigt : tourner. Deux doigts : zoomer et déplacer. Touche deux fois : revenir au départ.</p>
+<nav>
+  <div class="ligne" id="etapes">
+    <button data-etape="1"><b>1</b>Rails</button>
+    <button data-etape="2"><b>2</b>Ossature</button>
+    <button data-etape="3"><b>3</b>Plaques</button>
+    <button data-etape="4" class="actif"><b>4</b>Joints</button>
+  </div>
+  <div class="ligne">
+    <button data-vue="dessous">Vu d'en bas</button>
+    <button data-vue="dessus">Vu d'en haut</button>
+  </div>
+</nav>
+<p class="sans" id="sans">Ce téléphone n'affiche pas la 3D (WebGL). Les vues du guide montrent les mêmes étapes.</p>
+<p class="sans attente" id="attente">Je prépare la 3D…</p>
+<script src="../logement.js"></script>
+<script src="../calepin.js"></script>
+<script src="moteur/three.js"></script>
+<script src="moteur/aplomb3d.js"></script>
+<script src="biblio/biblio.js"></script>
+<script src="biblio/photo.js"></script>
+<script src="plafond-vues.js"></script>
+<script src="plafond-piece.js"></script>
+<script>
+  // Si une pièce est dessinée dans « Mon plan », le plafond est construit à ses cotes ; sinon, l'exemple de 4 × 3 m.
+  var pose = null;
+  try {
+    var piece = window.Calepin && Calepin.piece(Logement.charger());
+    if (piece) {
+      var exemple = /[?&]exemple/.test(location.search);
+      var choixPiece = document.createElement("div"); choixPiece.className = "ligne";
+      [[false, piece.nom], [true, "Exemple 4 × 3 m"]].forEach(function (x) {
+        var b = document.createElement("button"); b.textContent = x[1]; b.className = x[0] === exemple ? "actif" : "";
+        b.addEventListener("click", function () { if (x[0] !== exemple) location.replace("plafond.html" + (x[0] ? "?exemple" : "") + location.hash); });
+        choixPiece.appendChild(b);
+      });
+      document.querySelector("nav").insertBefore(choixPiece, document.getElementById("etapes"));
+      if (!exemple) pose = Calepin.calculer(piece);
+    }
+  } catch (e) { console.error(e); pose = null; }
+  if (window.parent !== window) {   // ouvert dans la fenêtre du guide : elle a déjà son titre et son bouton Fermer
+    document.querySelector("header").style.display = "none";
+    document.querySelector(".aide").style.top = "10px";
+  }
+  function dire(id) { document.getElementById("attente").style.display = "none"; if (id) document.getElementById(id).style.display = "flex"; }
+  var V = window.THREE && window.Aplomb3D ? Aplomb3D.creer(document.getElementById("toile"), {}) : null;
+  if (!V) dire("sans");
+  else {
+    var r = null;
+    if (pose) {
+      try {
+        r = PlafondPiece.construire(V, pose, VUES);
+        document.querySelector("header h1").textContent = piece.nom + " : " + Logement.fmt(r.largeur, 2) + " × " + Logement.fmt(r.profondeur, 2) + " m";
+      } catch (e) { console.error(e); V.vider(); r = null; }   // une pièce impossible à construire : l'exemple
+    }
+    if (!r) r = PlafondPiece.construire(V, PlafondPiece.exemple(), VUES);
+    // La lumière change selon qu'on regarde le plafond par-dessous ou par-dessus.
+    var lum = { lum: "ensemble" }, lumiere = function () { r.eclairer(lum.lum, lum.cible); };
+    ["pointermove", "pointerup", "pointerdown"].forEach(function (e) { document.getElementById("toile").addEventListener(e, lumiere); });
+    var boutons = document.querySelectorAll("[data-etape]");
+    var etape = function (n) {
+      boutons.forEach(function (x) { x.classList.toggle("actif", +x.dataset.etape === n); });
+      V.etape(n);
+    };
+    boutons.forEach(function (b) { b.addEventListener("click", function () { etape(+b.dataset.etape); }); });
+    document.querySelector("[data-vue=dessous]").addEventListener("click", function () { V.vue(0.66, -0.72); lumiere(); });
+    document.querySelector("[data-vue=dessus]").addEventListener("click", function () { V.vue(0.66, 0.9); lumiere(); });
+    // plafond.html#vue2 ou #zoom1 : la même vue que l'image du guide.
+    var depart = function (n) { return r.depart(Math.min(0.4, document.querySelector("nav").offsetHeight / innerHeight + 0.02), n); };
+    var lireAdresse = function () {
+      var v = r.vues[location.hash.slice(1)];
+      if (!v) return false;
+      V.aller(/^#vue/.test(location.hash) ? depart(v.etape) : v); lum = v; lumiere(); etape(v.etape);
+      return true;
+    };
+    window.addEventListener("hashchange", lireAdresse);
+    if (!lireAdresse()) { V.aller(depart(4)); lumiere(); etape(4); }
+    r.details(); window.PLAFOND = V;
+    V.premiere(function () { dire(); });
+  }
+</script>
+</body>
+</html>

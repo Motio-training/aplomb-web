@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Vue 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #F5F3EE; color: #222420; font-family: system-ui, Roboto, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  .aide { position: fixed; left: 12px; right: 12px; bottom: 12px; margin: 0; font-size: 12.5px; color: #5E6058; text-align: center; pointer-events: none; }
+  .sans { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 32px; text-align: center; }
+</style>
+</head>
+<body>
+<!-- Une pièce, un outil ou un schéma seul, à tourner au doigt : voir.html#objets/seau charge objets/seau.js. -->
+<canvas id="toile"></canvas>
+<p class="aide">Un doigt : tourner. Deux doigts : zoomer et déplacer. Touche deux fois : revenir au départ.</p>
+<p class="sans" id="sans">Ce téléphone n'affiche pas la 3D (WebGL).</p>
+<script src="visionneuse.js"></script>
+<script>
+  (function () {
+    // Une erreur pendant le dessin ne doit plus laisser une fenêtre vide sans explication.
+    window.addEventListener("error", function (e) {
+      if (window.console) console.error("Vue 3D :", e.message, e.filename + ":" + e.lineno);
+      var p = document.getElementById("sans");
+      p.textContent = "Cette vue 3D n'a pas pu s'afficher. Ferme la fenêtre et réessaie.";
+      p.style.display = "flex";
+    });
+    var nom = decodeURIComponent(location.hash.slice(1)).replace(/[^a-z0-9_\/-]/gi, "").replace(/^\/+/, "");   // jamais « //ailleurs/… » : un script d'un autre site
+    var s = document.createElement("script");
+    s.src = nom + ".js";
+    s.onload = function () {
+      if (window.MODELE && MODELE.camera) MODELE.camera.d *= MODELE.sol ? 1.18 : 1.08;   // un peu d'air autour, l'écran est plus étroit que l'image
+      var V = window.MODELE && Visionneuse(document.getElementById("toile"), MODELE);
+      if (!V) document.getElementById("sans").style.display = "flex";
+    };
+    s.onerror = function () { document.getElementById("sans").textContent = "Cette vue 3D n'est pas encore prête."; document.getElementById("sans").style.display = "flex"; };
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

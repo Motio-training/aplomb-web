@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agencer une pièce</title>
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="atelier.css">
+<style>
+  .onglets { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
+  .onglets button { flex: none; }
+  #plan { background: #FFFFFF; border-radius: 8px; border: 1px solid var(--trait); touch-action: none; user-select: none; -webkit-user-select: none; }
+  #plan svg { display: block; }
+  .familles { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 4px; scrollbar-width: none; }
+  .familles button { flex: none; }
+  .catalogue { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 6px 0; }
+  .catalogue button { justify-content: flex-start; text-align: left; border-radius: 8px; font-weight: 600; font-size: 13.5px; line-height: 1.2; }
+  .catalogue small { display: block; font-weight: 500; color: var(--texte2); font-size: 12px; }
+  .catalogue i { width: 12px; height: 12px; border-radius: 3px; flex: none; margin-right: 4px; }
+  .panneau { background: var(--surface); border-radius: 10px; padding: 10px 14px; margin-top: 10px; border: 1px solid var(--trait); }
+  .panneau h3 { margin: 0 0 6px; font-size: 16px; }
+  .conseils li { margin: 6px 0; }
+  .conseils li.ok { list-style: none; position: relative; }
+  .conseils li.ok::before { content: ""; position: absolute; left: -1.35em; top: .22em; width: 1.05em; height: 1.05em; background: var(--valide-texte); -webkit-mask: var(--pic-coche) center / contain no-repeat; mask: var(--pic-coche) center / contain no-repeat; }
+  .conseils li.ko::marker { content: "!  "; color: var(--alerte); font-weight: 800; }
+  .vide { text-align: center; padding: 20px 8px; }
+  details.auto { background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 8px 14px; margin: 8px 0; }
+  details.auto summary { font-weight: 700; cursor: pointer; min-height: 48px; display: flex; align-items: center; gap: 8px; }
+  details.auto label.case { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 14.5px; }
+  details.auto label.case input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .bilan { font-size: 14px; margin: 8px 0 0; }
+  .bilan b { font-weight: 700; }
+</style>
+</head>
+<body>
+<header><div class="entete"><button type="button" id="retour" aria-label="Retour" onclick="if (window.AplombNav) AplombNav.retour(); else history.back();"><i class=pic-retour></i></button><h1>Agencer une pièce</h1></div><p>Place meubles, rangements et lumières sur le plan de ta pièce. L'appli vérifie les passages, l'éclairage et les prises.</p></header>
+<p class="gratuit">Gratuit et sans connexion : tout se calcule dans ton téléphone.</p>
+<div id="app"></div>
+<script src="vue3d.js"></script>
+<script src="logement.js"></script>
+<script src="maison.js"></script>
+<script src="catalogue-meubles.js"></script>
+<script src="atelier.js"></script>
+<script src="amenagement.js"></script>
+<script src="distances.js"></script>
+<script>
+(function () {
+  var Lg = Logement, A = Atelier, E = Lg.echapper, app = document.getElementById("app");
+  var l = Lg.charger(), pid = null, sel = null, famille = "cuisine", annuler = [];
+
+  var FAM = CatalogueMeubles.FAM, CAT = CatalogueMeubles.CAT;   // catalogue-meubles.js
+  var LUX = { cuisine: 300, sejour: 150, chambre: 150, bureau: 400, garage: 500, buanderie: 200, sdb: 250, entree: 100, wc: 100, exterieur: 0 };
+
+  function piece() { return l.pieces.filter(function (p) { return p.id === pid; })[0]; }
+  function sauver() { Lg.enregistrer(l); }
+  // Le bouton Retour du téléphone : la cote en cours de frappe est d'abord enregistrée.
+  window.aplombRetour = function () {
+    if (window.fermer3d && window.fermer3d()) return true;
+    var a = document.activeElement; if (a && a !== document.body && a.blur) a.blur();
+    return false;
+  };
+  function retenir() { annuler.push(JSON.stringify(l)); if (annuler.length > 40) annuler.shift(); }
+  function projets() { var b = A.charger(); return b.projets; }
+  // Les cotes d'un meuble sur mesure suivent son projet.
+  function majSurMesure(p) {
+    var pr = projets();
+    (p.meubles || []).forEach(function (m) {
+      if (!m.projet || !pr[m.projet]) return;
+      try { var R = A.calculer(pr[m.projet]); m.w = Math.round(R.dims[0] / 10); m.d = Math.round(R.dims[1] / 10); m.h = Math.round(R.dims[2] / 10); m.nom = pr[m.projet].nom || (A.MODELES[pr[m.projet].modele] || {}).court || m.nom; } catch (e) { }
+    });
+  }
+
+  // ------------------------------------------------------------ affichage
+  function rendre() {
+    if (!l.pieces.filter(function (p) { return p.type !== "exterieur"; }).length) {
+      app.innerHTML = '<div class="vide"><p>Commence par dessiner ta pièce : ses murs, ses portes et fenêtres.</p>' +
+        '<p><a class="bouton plein" href="logement.html?retour=' + encodeURIComponent("agencement.html") + '">Dessiner mes pièces</a></p>' +
+        '<p class="note">Ou une pièce rectangulaire tout de suite :</p><div class="ligne"><label>Usage</label><select id="ty">' +
+        Lg.TYPES_PIECE.filter(function (t) { return t[0] !== "exterieur"; }).map(function (t) { return '<option value="' + t[0] + '">' + E(t[1]) + "</option>"; }).join("") + '</select></div>' +
+        '<div class="ligne"><label>Longueur</label><input type="number" id="pl" value="400"><span class="unite">cm</span></div>' +
+        '<div class="ligne"><label>Largeur</label><input type="number" id="pw" value="300"><span class="unite">cm</span></div>' +
+        '<button type="button" id="creer" class="noir">Créer la pièce</button></div>';
+      document.getElementById("creer").addEventListener("click", function () {
+        var p = Lg.nouvellePiece(l, document.getElementById("ty").value), L = +document.getElementById("pl").value || 400, W = +document.getElementById("pw").value || 300;
+        p.coins = [{ x: 0, y: 0 }, { x: L, y: 0 }, { x: L, y: W }, { x: 0, y: W }];
+        Maison.joindreLibres(l);   // « Mon plan » déjà ouvert : la pièce y a ses murs tout de suite
+        pid = p.id; sauver(); rendre();
+      });
+      return;
+    }
+    var ps = l.pieces.filter(function (p) { return p.type !== "exterieur"; });
+    if (!piece() || piece().type === "exterieur") { var q = new URLSearchParams(location.search).get("piece"); pid = (ps.filter(function (p) { return p.id === q; })[0] || ps[0]).id; }
+    var p = piece(); p.meubles = p.meubles || []; majSurMesure(p);
+    if (FAM[{ cuisine: "cuisine", sejour: "salon", chambre: "chambre", garage: "atelier", buanderie: "rangement", bureau: "chambre" }[p.type]] && !rendre.famille) { famille = { cuisine: "cuisine", sejour: "salon", chambre: "chambre", garage: "atelier", buanderie: "rangement", bureau: "chambre" }[p.type]; rendre.famille = true; }
+    var h = '<div class="onglets">' + ps.map(function (q) { return '<button type="button" data-p="' + q.id + '" class="' + (q.id === pid ? "actif" : "leger") + '">' + E(q.nom) + "</button>"; }).join("") +
+      '<a class="bouton leger" href="' + (p.derive ? "maison.html?piece=" + encodeURIComponent(pid) : "logement.html?retour=" + encodeURIComponent("agencement.html?piece=" + pid) + "&piece=" + pid) + '"><i class=pic-crayon></i> Murs</a></div>';
+    var STY = [["scandinave", "Scandinave"], ["contemporain", "Contemporain"], ["moderne", "Moderne"], ["minimaliste", "Minimaliste"], ["industriel", "Industriel"], ["rustique", "Rustique"], ["campagne", "Campagne"], ["nature", "Nature"]];
+    h += '<div class="ligne"><label for="style">Style des meubles</label><select id="style">' + STY.map(function (s) { return '<option value="' + s[0] + '"' + ((p.style || "scandinave") === s[0] ? " selected" : "") + ">" + s[1] + "</option>"; }).join("") + "</select></div>";
+    h += autoPanneau(p);
+    h += '<div id="plan"></div>';
+    h += '<div class="actions-face"><button type="button" id="b3d" class="plein" data-3d="logement.html#' + pid + '" data-titre="' + E(p.nom) + ' en 3D"><i class=pic-cube></i> Voir en 3D</button><button type="button" id="annuler" class="leger"' + (annuler.length ? "" : " disabled") + '><i class=pic-annuler></i> Annuler</button></div>';
+    h += '<div id="selection"></div>';
+    h += '<h2>Ajouter</h2><div class="familles">' + Object.keys(FAM).map(function (f) { return '<button type="button" data-f="' + f + '" class="' + (f === famille ? "actif" : "leger") + '">' + FAM[f].nom + "</button>"; }).join("") + "</div>";
+    h += '<div class="catalogue">' + catalogue() + "</div>";
+    h += '<h2>Les conseils pour cette pièce</h2><ul class="conseils" id="conseils"></ul>';
+    app.innerHTML = h;
+    dessinerPlan(); panneau(); conseils();
+    app.querySelectorAll("[data-p]").forEach(function (b) { b.addEventListener("click", function () { pid = b.getAttribute("data-p"); sel = null; rendre.famille = false; choixAuto = false; bilanAuto = null; rendre(); }); });
+    app.querySelectorAll("[data-f]").forEach(function (b) { b.addEventListener("click", function () { famille = b.getAttribute("data-f"); rendre(); }); });
+    app.querySelectorAll("[data-ajout]").forEach(function (b) { b.addEventListener("click", function () { ajouter(b.getAttribute("data-ajout")); }); });
+    document.getElementById("style").addEventListener("change", function () { retenir(); piece().style = this.value; sauver(); rendre(); });
+    autoBrancher();
+    document.getElementById("annuler").addEventListener("click", function () { if (!annuler.length) return; l = JSON.parse(annuler.pop()); sel = null; sauver(); rendre(); });
+  }
+  function catalogue() {
+    if (famille === "mesure") {
+      var pr = projets(), ids = Object.keys(pr);
+      if (!ids.length) return '<p class="note" style="grid-column: 1 / -1">Pas encore de meuble sur mesure. <a href="atelier.html">Ouvre l\'atelier</a> pour en dessiner un.</p>';
+      return ids.map(function (id) {
+        var x = pr[id], d = ""; try { var R = A.calculer(x); d = Math.round(R.dims[0] / 10) + " × " + Math.round(R.dims[1] / 10) + " × " + Math.round(R.dims[2] / 10) + " cm"; } catch (e) { }
+        return '<button type="button" data-ajout="projet:' + E(id) + '"><i style="background:#F2D58A"></i><span>' + E(x.nom || (A.MODELES[x.modele] || {}).court || "Mon meuble") + "<small>" + d + "</small></span></button>";
+      }).join("");
+    }
+    return Object.keys(CAT).filter(function (k) { return CAT[k].f === famille; }).map(function (k) {
+      var c = CAT[k];
+      return '<button type="button" data-ajout="' + k + '"><i style="background:' + FAM[c.f].c + '"></i><span>' + E(c.nom) + "<small>" + (c.lm ? c.lm + " lm" : c.w + " × " + c.d + " cm") + "</small></span></button>";
+    }).join("");
+  }
+  // Les luminaires proposés servent à répartir la lumière, pas à câbler (U17).
+  function PAS_ELECTRIQUE(p) {
+    return "Les luminaires montrent où mettre la lumière : ce n'est pas un plan électrique." + (p.type === "sdb" ? " Dans une salle de bain, les volumes autour de la douche et de la baignoire ne sont pas vérifiés : ils limitent les appareils permis et leur place. Fais valider par un électricien avant d'acheter." : " Les circuits et les arrivées de courant se vérifient avant de percer.");
+  }
+  var P = null;   // le plan affiché (échelle, conversions)
+  function dessinerPlan() {
+    var p = piece();
+    P = Lg.plan(p, { largeur: Math.min(600, app.clientWidth || 340), hautMax: Math.round(window.innerHeight * 0.55), familles: ["eau", "sanitaire", "elec", "chauffage", "conduite"], description: p.meubles.length ? "Posé dans la pièce : " + p.meubles.map(nom).join(", ") + "." : "Rien de posé.", extra: function (X, Y, k) {
+      var s = "";
+      // Les objets au sol d'abord, les lumières par-dessus.
+      p.meubles.slice().sort(function (a, b) { return (CAT[a.type] && CAT[a.type].f === "lumiere" ? 1 : 0) - (CAT[b.type] && CAT[b.type].f === "lumiere" ? 1 : 0) || (a.type === "tapis" ? -1 : 0); }).forEach(function (m) {
+        var c = CAT[m.type] || {}, f = m.projet ? "mesure" : FAM[c.f] ? c.f : "rangement", cx = X(m.x), cy = Y(m.y), w = m.w * k, d = m.d * k, on = sel === m.id;
+        if (f === "lumiere") {
+          var r = Math.max(6, Math.min(w, d) / 2);
+          s += '<g transform="translate(' + cx.toFixed(1) + "," + cy.toFixed(1) + ") rotate(" + (m.a || 0) + ')" data-meuble="' + m.id + '">';
+          if (m.w > 50 || m.type === "ruban") s += '<rect x="' + (-w / 2) + '" y="' + (-Math.max(4, d) / 2) + '" width="' + w + '" height="' + Math.max(4, d) + '" rx="2" fill="#FFC93C" stroke="' + (on ? "#E07B00" : "#16182B") + '" stroke-width="' + (on ? 2.5 : 1) + '"/>';
+          else s += '<circle r="' + r + '" fill="#FFC93C" stroke="' + (on ? "#E07B00" : "#16182B") + '" stroke-width="' + (on ? 2.5 : 1) + '"/>' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { var ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180); return '<line x1="' + (ca * (r + 2)) + '" y1="' + (sa * (r + 2)) + '" x2="' + (ca * (r + 5)) + '" y2="' + (sa * (r + 5)) + '" stroke="#E8A400" stroke-width="1.3"/>'; }).join("");
+          s += '<circle r="16" fill="transparent"/></g>';
+          return;
+        }
+        s += '<g transform="translate(' + cx.toFixed(1) + "," + cy.toFixed(1) + ") rotate(" + (m.a || 0) + ')" data-meuble="' + m.id + '">' +
+          '<rect x="' + (-w / 2).toFixed(1) + '" y="' + (-d / 2).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + d.toFixed(1) + '" rx="2" fill="' + FAM[f].c + '" fill-opacity="' + (m.type === "tapis" ? 0.45 : c.mural ? 0.7 : 0.92) + '" stroke="' + (on ? "#E07B00" : "#16182B") + '" stroke-width="' + (on ? 2.5 : 1.1) + '"' + (c.mural ? ' stroke-dasharray="4 2"' : "") + "/>" +
+          // Un trait épais marque l'arrière (contre le mur).
+          (m.type !== "tapis" ? '<line x1="' + (-w / 2 + 1).toFixed(1) + '" y1="' + (-d / 2 + 1).toFixed(1) + '" x2="' + (w / 2 - 1).toFixed(1) + '" y2="' + (-d / 2 + 1).toFixed(1) + '" stroke="#16182B" stroke-width="2"/>' : "") +
+          (w > 34 && d > 12 && !c.mural ? '<text y="3.5" font-size="' + Math.min(10, d * 0.5) + '" font-weight="700" text-anchor="middle" fill="#16182B" transform="rotate(' + (Math.abs(((m.a || 0) % 360 + 360) % 360 - 180) < 90 ? 180 : 0) + ')">' + E(abrege(m)) + "</text>" : "") +
+          "</g>";
+      });
+      return s + traitsDistances(p, X, Y);
+    } });
+    document.getElementById("plan").innerHTML = P.svg;
+  }
+  // Les distances de l'objet choisi aux murs et aux autres meubles (U16), sur le plan pendant qu'on le déplace, et dans son panneau.
+  function distances(p, m) {
+    var c = CAT[m.type] || {}, e = etage(m), autour = [p.coins].concat(p.trous || []).map(function (poly) { return poly.map(function (q) { return q.x == null ? q : [q.x, q.y]; }); });
+    p.meubles.forEach(function (o) {
+      if (o === m || o.type === "tapis" || m.type === "tapis") return;
+      var co = CAT[o.type] || {}, eo = etage(o);
+      // Un luminaire du plafond se place par rapport aux murs et aux autres luminaires ; un meuble, par rapport à ce qui est à sa hauteur.
+      if (e && eo ? e[1] <= eo[0] || eo[1] <= e[0] : !(c.plafond && co.plafond)) return;
+      autour.push(coinsDe(o));
+    });
+    return distancesAutour(coinsDe(m), autour);
+  }
+  function traitsDistances(p, X, Y) {
+    var m = p.meubles.filter(function (x) { return x.id === sel; })[0]; if (!m) return "";
+    return distances(p, m).map(function (t) {
+      if (t.d < 1) return "";
+      var x1 = X(t.x1), y1 = Y(t.y1), x2 = X(t.x2), y2 = Y(t.y2), n = String(t.d), l = n.length * 6.6 + 8;
+      return '<g pointer-events="none"><line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#B35A00" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+        '<g transform="translate(' + ((x1 + x2) / 2).toFixed(1) + "," + ((y1 + y2) / 2).toFixed(1) + ')"><rect x="' + (-l / 2) + '" y="-8" width="' + l + '" height="16" rx="4" fill="#FFFFFF" stroke="#B35A00"/><text y="4" font-size="11.5" font-weight="700" text-anchor="middle" fill="#16182B">' + n + "</text></g></g>";
+    }).join("");
+  }
+  function texteDistances(p, m) {
+    var d = {}; distances(p, m).forEach(function (t) { d[t.cote] = t.d; });
+    function dit(n) { return n < 1 ? "contre" : n + " cm"; }
+    var r = [];
+    if (d[0] != null) r.push("derrière : " + dit(d[0])); if (d[2] != null) r.push("devant : " + dit(d[2]));
+    if (d[1] != null && d[3] != null) r.push("sur les côtés : " + dit(d[3]) + " et " + dit(d[1]));
+    return r.length ? "Jusqu'au mur ou au meuble le plus proche, " + r.join(", ") + "." : "";
+  }
+  function abrege(m) { var n = m.nom || (CAT[m.type] || {}).nom || ""; return n.length > 16 ? n.split(" ")[0] : n; }
+
+  // ------------------------------------------------------------ ajouter, déplacer, coller au mur
+  function ajouter(type) {
+    var p = piece(), b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 };
+    p.coins.forEach(function (c) { b.x0 = Math.min(b.x0, c.x); b.y0 = Math.min(b.y0, c.y); b.x1 = Math.max(b.x1, c.x); b.y1 = Math.max(b.y1, c.y); });
+    retenir();
+    var m;
+    if (type.indexOf("projet:") === 0) {
+      var id = type.slice(7), x = projets()[id];
+      m = { id: Lg.id("m"), type: "sur-mesure", projet: id, x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, a: 0, w: 80, d: 40, h: 100, z: x && x.params && x.params.pose === "mur" ? 120 : 0, c: FAM.mesure.c };
+    } else {
+      var c = CAT[type];
+      m = { id: Lg.id("m"), type: type, nom: c.nom, x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, a: 0, w: c.w, d: c.d, h: c.h, z: c.z || 0 };
+      if (c.lm) m.lm = c.lm;
+      m.c = FAM[c.f].c; if (c.plafond) m.plafond = true;
+    }
+    p.meubles.push(m);
+    majSurMesure(p);
+    var c2 = CAT[m.type] || {};
+    if (!c2.plafond && !c2.sol && m.type !== "table4" && m.type !== "chaise" && m.type !== "ilot" && m.type !== "tapis") { if (!placerLibre(p, m)) collerAuMur(p, m, true); }
+    sel = m.id; sauver(); rendre();
+  }
+  // Le meuble le dos au mur le plus proche (sa face avant vers la pièce).
+  function collerAuMur(p, m, toujours) {
+    var best = null;
+    Lg.murs(p).forEach(function (mu) {
+      var t = (m.x - mu.a.x) * mu.ux + (m.y - mu.a.y) * mu.uy, dist = (m.x - mu.a.x) * mu.nx + (m.y - mu.a.y) * mu.ny;
+      if (t < 0 || t > mu.long) return;
+      var dos = Math.abs(dist - m.d / 2);
+      if (!best || dos < best.dos) best = { mu: mu, t: t, dos: dos };
+    });
+    if (!best || (!toujours && best.dos > 30)) return false;
+    var mu = best.mu, t = Math.max(m.w / 2, Math.min(mu.long - m.w / 2, best.t));
+    m.a = Math.round(Math.atan2(-mu.nx, mu.ny) * 180 / Math.PI);
+    m.x = Math.round(mu.a.x + mu.ux * t + mu.nx * (m.d / 2 + 1));
+    m.y = Math.round(mu.a.y + mu.uy * t + mu.ny * (m.d / 2 + 1));
+    // Contre un voisin du même mur, s'il est tout près : on les met bout à bout.
+    p.meubles.forEach(function (o) {
+      if (o === m || o.a !== m.a || (CAT[o.type] || {}).f === "lumiere") return;
+      var dx = (o.x - m.x) * mu.ux + (o.y - m.y) * mu.uy, dn = (o.x - m.x) * mu.nx + (o.y - m.y) * mu.ny, bout = (o.w + m.w) / 2;
+      if (Math.abs(dn) < 15 && Math.abs(Math.abs(dx) - bout) < 12) { var dec = dx - Math.sign(dx) * bout; m.x += mu.ux * dec; m.y += mu.uy * dec; }
+    });
+    return true;
+  }
+  // Hauteurs occupées (cm) : deux objets ne se gênent que s'ils sont à la même hauteur.
+  function etage(m) { var c = CAT[m.type] || {}; return c.plafond ? null : [m.z || 0, (m.z || 0) + m.h]; }
+  function gene(m, o) {
+    if (o === m || o.type === "tapis" || m.type === "tapis" || (CAT[o.type] || {}).f === "lumiere") return false;
+    var a = etage(m), b = etage(o); if (!a || !b || a[1] <= b[0] || b[1] <= a[0]) return false;
+    return seCoupent(coinsDe(m), coinsDe(o));
+  }
+  // Le premier endroit libre le long des murs : pas devant une porte, pas sur un autre meuble.
+  function placerLibre(p, m) {
+    var ms = Lg.murs(p);
+    for (var i = 0; i < ms.length; i++) {
+      var mu = ms[i], portes = Lg.ouverturesDuMur(p, mu.i).filter(function (o) { return o.type !== "fenetre" || (m.z || 0) + m.h > (o.allege || 0); });
+      for (var t = m.w / 2 + 1; t <= mu.long - m.w / 2 - 1; t += 5) {
+        if (portes.some(function (o) { return t + m.w / 2 > o.pos - 5 && t - m.w / 2 < o.pos + o.larg + 5 + (o.type === "porte" ? 0 : 0); })) continue;
+        m.a = Math.round(Math.atan2(-mu.nx, mu.ny) * 180 / Math.PI);
+        m.x = Math.round(mu.a.x + mu.ux * t + mu.nx * (m.d / 2 + 1));
+        m.y = Math.round(mu.a.y + mu.uy * t + mu.ny * (m.d / 2 + 1));
+        if (coinsDe(m).some(function (q) { return !Lg.dedans(p, q[0], q[1]); })) continue;
+        if (p.meubles.some(function (o) { return gene(m, o); })) continue;
+        // Une porte ouvre vers la pièce : on laisse son battant libre.
+        if (Lg.murs(p).some(function (mw) { return Lg.ouverturesDuMur(p, mw.i).some(function (o) {
+          if (o.type !== "porte") return false;
+          var cx = mw.a.x + mw.ux * (o.pos + o.larg / 2) + mw.nx * o.larg / 2, cy = mw.a.y + mw.uy * (o.pos + o.larg / 2) + mw.ny * o.larg / 2;
+          return seCoupent(coinsDe(m), coinsDe({ x: cx, y: cy, w: o.larg, d: o.larg, a: Math.round(Math.atan2(-mw.nx, mw.ny) * 180 / Math.PI) }));
+        }); })) continue;
+        return true;
+      }
+    }
+    return false;
+  }
+  var tire = null;   // ce qu'on glisse, et le doigt qui le tient : les autres doigts ne comptent pas
+  app.addEventListener("pointerdown", function (ev) {
+    if (tire) return;
+    var g = ev.target.closest && ev.target.closest("[data-meuble]");
+    if (!g || !document.getElementById("plan").contains(g)) { if (ev.target.closest && ev.target.closest("#plan")) { sel = null; dessinerPlan(); panneau(); } return; }
+    var m = piece().meubles.filter(function (x) { return x.id === g.getAttribute("data-meuble"); })[0];
+    if (!m) return;
+    tire = { m: m, doigt: ev.pointerId, x: ev.clientX, y: ev.clientY, ox: m.x, oy: m.y, bouge: false, avant: JSON.stringify(l) };
+    try { app.setPointerCapture(ev.pointerId); } catch (e) { }
+    ev.preventDefault();
+  });
+  app.addEventListener("pointermove", function (ev) {
+    if (!tire || ev.pointerId !== tire.doigt) return;
+    if (!tire.bouge && Math.hypot(ev.clientX - tire.x, ev.clientY - tire.y) < 5) return;
+    tire.bouge = true;
+    var svg = document.querySelector("#plan svg"), r = svg.getBoundingClientRect(), echelle = r.width / P.largeur;
+    tire.m.x = Math.round(tire.ox + (ev.clientX - tire.x) / echelle / P.k);
+    tire.m.y = Math.round(tire.oy + (ev.clientY - tire.y) / echelle / P.k);
+    sel = tire.m.id; dessinerPlan();
+  });
+  app.addEventListener("pointercancel", function (ev) {   // geste coupé par le téléphone : l'objet revient à sa place
+    if (!tire || ev.pointerId !== tire.doigt) return;
+    var t = tire; tire = null; t.m.x = t.ox; t.m.y = t.oy;
+    dessinerPlan(); panneau();
+  });
+  app.addEventListener("pointerup", function (ev) {
+    if (!tire || ev.pointerId !== tire.doigt) return;
+    var t = tire; tire = null;
+    if (t.bouge) {
+      var c = CAT[t.m.type] || {}; delete t.m.auto;   // placé à la main : une nouvelle proposition le garde
+      if (!c.plafond && !c.sol) collerAuMur(piece(), t.m, false);
+      annuler.push(t.avant); sauver();
+    }
+    sel = t.m.id; dessinerPlan(); panneau(); conseils();
+    var b = document.getElementById("annuler"); if (b) b.disabled = !annuler.length;
+  });
+
+  // ------------------------------------------------------------ meubler automatiquement (amenagement.js)
+  var AM = Amenagement(Lg, CAT, FAM, { coinsDe: coinsDe, seCoupent: seCoupent, gene: gene }), bilanAuto = null;
+  var BESOINS = { sejour: ["repas", "bureau", "rangement"], salon: ["repas", "bureau", "rangement"], "salle-manger": ["rangement"], chambre: ["couchage", "bureau", "rangement"], cuisine: ["repas"],
+    bureau: ["rangement"], garage: ["rangement"], atelier: ["rangement"], entree: ["rangement"], buanderie: ["rangement"] };
+  var NOMS_BESOINS = { repas: "Un coin repas (table et chaises)", bureau: "Un coin bureau", rangement: "Beaucoup de rangement", large: "Passages larges (90 cm, fauteuil roulant)" };
+  // Les propositions successives de la pièce : on peut revenir à une précédente (en mémoire, le temps de la page).
+  var props = {}, choixAuto = false;
+  function autoPanneau(p) {
+    var b = p.besoins || {}, liste = (BESOINS[AM.usage(p)] || []).concat(["large"]), ouvert = /[?&]auto=1/.test(location.search) && !autoPanneau.vu;
+    var h = '<details class="auto" id="auto"' + (ouvert || bilanAuto || choixAuto ? " open" : "") + '><summary><i class=pic-baguette></i> Meubler automatiquement</summary>' +
+      '<p class="note">Les meubles sont placés selon l\'usage de la pièce, ses cotes, ses portes, fenêtres et côtés ouverts, ses prises et les équipements fixes. Passages d\'au moins 60 cm, battant des portes et place devant les tiroirs sont respectés. Ensuite, tout se déplace, se tourne, se remplace ou se supprime.</p>';
+    liste.forEach(function (k) {
+      if (k === "couchage") h += '<div class="ligne"><label for="b-couchage">Lit</label><select id="b-couchage" data-besoin="couchage">' + [["", "Selon la place"], ["double", "Lit double"], ["simple", "Lit simple"]].map(function (o) { return '<option value="' + o[0] + '"' + ((b.couchage || "") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></div>";
+      else h += '<label class="case"><input type="checkbox" data-besoin="' + k + '"' + (b[k] == null ? (k === "rangement" || (k === "repas" && p.type === "cuisine") ? " checked" : "") : b[k] ? " checked" : "") + "> " + NOMS_BESOINS[k] + "</label>";
+    });
+    var places = (p.meubles || []).filter(function (m) { return !m.projet; }), aMoi = places.filter(function (m) { return !m.auto; }).length;
+    if (choixAuto && places.length) {
+      // la pièce est déjà meublée : on ne remplace rien sans le dire
+      h += '<p class="note">' + E(p.nom) + " a déjà " + places.length + " objet" + (places.length > 1 ? "s" : "") + (aMoi ? ", dont " + aMoi + " placé" + (aMoi > 1 ? "s" : "") + " ou retouché" + (aMoi > 1 ? "s" : "") + " par toi" : "") + ". Que veux-tu faire ?</p>" +
+        '<div class="actions-face" style="flex-direction:column;align-items:stretch">' +
+        '<button type="button" class="plein" data-auto="completer">Compléter : tout garder, ajouter ce qui manque</button>' +
+        '<button type="button" class="leger" data-auto="variante">Autre proposition' + (aMoi ? " (en gardant ce que tu as placé)" : "") + "</button>" +
+        '<button type="button" class="leger" data-auto="remplacer">Tout remplacer</button>' +
+        '<button type="button" class="leger" data-auto="non">Ne rien changer</button></div>';
+    } else h += '<div class="actions-face"><button type="button" id="auto-piece" class="plein">Meubler cette pièce</button><button type="button" id="auto-maison" class="leger">Toute la maison</button></div>';
+    var pr = props[p.id];
+    if (pr && pr.liste.length) h += '<div class="actions-face">' + (pr.i > 0 ? '<button type="button" class="leger" data-prop="-1"><i class=pic-retour></i> Précédente</button>' : "") +
+      '<span class="note" style="align-self:center">Proposition ' + (pr.i + 1) + " sur " + pr.liste.length + "</span>" +
+      (pr.i < pr.liste.length - 1 ? '<button type="button" class="leger" data-prop="1">Suivante <i class=pic-suivant></i></button>' : '<button type="button" class="leger" data-prop="autre"><i class=pic-tourner></i> Une autre</button>') + "</div>";
+    if (bilanAuto) h += '<div class="bilan">' + bilanAuto + "</div>";
+    if (bilanAuto && places.some(function (m) { return (CAT[m.type] || {}).f === "lumiere"; })) h += '<p class="note">' + PAS_ELECTRIQUE(p) + "</p>";
+    return h + "</details>";
+  }
+  function lireBesoins(p) {
+    var b = {};
+    app.querySelectorAll("[data-besoin]").forEach(function (el) { var k = el.getAttribute("data-besoin"); b[k] = el.type === "checkbox" ? el.checked : el.value || undefined; });
+    p.besoins = b; return b;
+  }
+  function resume(p, r) {
+    var n = r.poses.length, t = "<b>" + E(p.nom) + "</b> : " + n + " objet" + (n > 1 ? "s" : "") + " ajouté" + (n > 1 ? "s" : "") + ".";
+    if (r.gardes) t += " " + r.gardes + " gardé" + (r.gardes > 1 ? "s" : "") + " tel" + (r.gardes > 1 ? "s" : "") + " quel" + (r.gardes > 1 ? "s" : "") + ".";
+    if (r.rates.length) t += " Pas de place pour : " + E(r.rates.join(", ").toLowerCase()) + ".";
+    if (!r.circulation.ok) t += " Passage à revoir vers : " + E(r.circulation.bloques.join(", ")) + ".";
+    r.notes.forEach(function (x) { t += " " + E(x); });
+    return t;
+  }
+  // une proposition : depuis l'état de départ de la série (base), avec ce mode et cette graine
+  function proposer(p, mode, graine) {
+    var pr = props[p.id];
+    if (!pr || pr.mode !== mode) pr = props[p.id] = { base: JSON.stringify(p.meubles || []), mode: mode, liste: [], i: -1, graine: 0 };
+    p.meubles = JSON.parse(pr.base);
+    var b = lireBesoins(p), r = AM.meubler(p, b, { mode: mode, graine: graine });
+    pr.liste.push({ meubles: JSON.stringify(p.meubles), bilan: resume(p, r), graine: graine }); pr.i = pr.liste.length - 1; pr.graine = graine;
+    bilanAuto = pr.liste[pr.i].bilan;
+  }
+  function autoBrancher() {
+    autoPanneau.vu = true;
+    var d = document.getElementById("auto"); if (!d) return;
+    if (/[?&]auto=1/.test(location.search) && !autoBrancher.fait) { autoBrancher.fait = true; setTimeout(function () { d.scrollIntoView({ block: "start" }); }, 50); }
+    var bp = document.getElementById("auto-piece");
+    if (bp) bp.addEventListener("click", function () {
+      var p = piece(), places = (p.meubles || []).filter(function (m) { return !m.projet; }).length;
+      if (places) { lireBesoins(p); choixAuto = true; bilanAuto = null; rendre(); return; }
+      retenir(); delete props[p.id]; proposer(p, "remplacer", 0); sel = null; sauver(); rendre();
+    });
+    app.querySelectorAll("[data-auto]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = piece(), mode = b.getAttribute("data-auto"); choixAuto = false;
+        if (mode === "non") { rendre(); return; }
+        if (mode === "remplacer") {
+          var aMoi = (p.meubles || []).filter(function (m) { return !m.projet && !m.auto; }).length;
+          if (aMoi && !confirm("Retirer aussi les " + aMoi + " objets que tu as placés ou retouchés dans « " + p.nom + " » ? Tes meubles sur mesure restent à leur place. Tu pourras annuler.")) { rendre(); return; }
+        }
+        retenir(); delete props[p.id]; proposer(p, mode, mode === "variante" ? 1 + Math.floor(Math.random() * 1e6) : 0); sel = null; sauver(); rendre();
+      });
+    });
+    app.querySelectorAll("[data-prop]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = piece(), pr = props[p.id], k = b.getAttribute("data-prop"); if (!pr) return;
+        retenir();
+        if (k === "autre") proposer(p, pr.mode, pr.graine + 7919);
+        else { pr.i = Math.max(0, Math.min(pr.liste.length - 1, pr.i + (+k))); p.meubles = JSON.parse(pr.liste[pr.i].meubles); bilanAuto = pr.liste[pr.i].bilan; }
+        sel = null; sauver(); rendre();
+      });
+    });
+    var bm = document.getElementById("auto-maison");
+    if (bm) bm.addEventListener("click", function () {
+      var ps = l.pieces.filter(function (q) { return q.type !== "exterieur"; }), style = piece().style || "scandinave", b0 = lireBesoins(piece());
+      var vides = ps.filter(function (q) { return !(q.meubles || []).some(function (m) { return !m.projet; }); }).length;
+      if (!confirm("Meubler la maison dans le style « " + style + " » ? " + vides + " pièce" + (vides > 1 ? "s" : "") + " vide" + (vides > 1 ? "s" : "") + " meublée" + (vides > 1 ? "s" : "") + ", les autres seulement complétées : rien de ce qui est déjà placé ne bouge. Tu pourras annuler.")) return;
+      retenir(); props = {};
+      bilanAuto = ps.map(function (q) {
+        q.style = style;
+        var deja = (q.meubles || []).some(function (m) { return !m.projet; });
+        var r = AM.meubler(q, q === piece() ? b0 : q.besoins || {}, { mode: deja ? "completer" : "remplacer" });
+        return resume(q, r);
+      }).join("<br>");
+      sel = null; sauver(); rendre();
+    });
+  }
+
+  // ------------------------------------------------------------ l'objet choisi
+  function panneau() {
+    var bloc = document.getElementById("selection"), p = piece(), m = p.meubles.filter(function (x) { return x.id === sel; })[0];
+    if (!m) { bloc.innerHTML = '<p class="note">Touche un objet pour le régler. Fais-le glisser : près d\'un mur, il s\'y colle, le dos contre le mur.</p>'; return; }
+    var c = CAT[m.type] || {}, pr = m.projet && projets()[m.projet];
+    var h = '<div class="panneau"><h3>' + E(m.nom || c.nom || "Meuble") + "</h3>";
+    if (!m.projet) {
+      [["w", "Largeur"], ["d", "Profondeur"], ["h", "Hauteur"]].forEach(function (f) { h += '<div class="ligne"><label>' + f[1] + '</label><input type="number" data-k="' + f[0] + '" value="' + m[f[0]] + '"><span class="unite">cm</span></div>'; });
+    } else h += '<p class="note">' + m.w + " × " + m.d + " × " + m.h + " cm : ses cotes viennent de son projet.</p>";
+    if (c.mural || c.plafond || m.z) h += '<div class="ligne"><label>' + (c.plafond ? "Sous le plafond" : "Hauteur au sol") + '</label><input type="number" data-k="z" value="' + (c.plafond ? -m.z : m.z) + '"><span class="unite">cm</span></div>';
+    if (c.lm) h += '<div class="ligne"><label>Flux lumineux</label><input type="number" data-k="lm" value="' + m.lm + '"><span class="unite">lm</span></div>';
+    if (!m.projet && c.f) {
+      var memes = Object.keys(CAT).filter(function (k) { return CAT[k].f === c.f && k !== m.type && !CAT[k].plafond === !c.plafond; });
+      if (memes.length) h += '<div class="ligne"><label for="remplacer">Remplacer par</label><select id="remplacer"><option value="">—</option>' + memes.map(function (k) { return '<option value="' + k + '">' + E(CAT[k].nom) + "</option>"; }).join("") + "</select></div>";
+    }
+    h += '<div class="actions-face"><button type="button" data-a="tourner" class="leger"><i class=pic-tourner></i> Tourner</button><button type="button" data-a="mur" class="leger"><i class=pic-contre-mur></i> Contre le mur</button><button type="button" data-a="copie" class="leger">Dupliquer</button><button type="button" data-a="suppr" class="danger">Supprimer</button></div>';
+    if (pr) h += '<p><a class="bouton plein" href="projet.html?id=' + encodeURIComponent(pr.id) + '">Ouvrir son projet sur mesure</a></p>';
+    else if (c.sm) h += '<p><button type="button" data-a="fabriquer" class="plein">Le fabriquer sur mesure à ces cotes</button></p>';
+    var td = texteDistances(p, m); if (td) h += '<p class="note">' + td + "</p>";
+    if (c.f === "lumiere") h += '<p class="note">' + PAS_ELECTRIQUE(p) + "</p>";
+    if (m.type === "ruban") h += '<p class="note">Guide : <a href="ruban-led.html">poser un ruban LED</a>.</p>';
+    if (c.plafond) h += '<p class="note">Guide : <a href="luminaire-dcl.html">poser un luminaire (DCL)</a>.</p>';
+    if (c.mural && !c.lm) h += '<p class="note">Guides : <a href="etagere-placo.html">fixer sur du placo</a> ou <a href="charge-mur-plein.html">sur un mur plein</a>.</p>';
+    bloc.innerHTML = h + "</div>";
+    bloc.querySelectorAll("[data-k]").forEach(function (el) {
+      el.addEventListener("change", function () {
+        var v = parseFloat(String(el.value).replace(",", ".")), k = el.getAttribute("data-k"); if (isNaN(v)) return;
+        retenir(); delete m.auto; m[k] = k === "z" && c.plafond ? -Math.abs(v) : Math.max(k === "z" ? 0 : 1, Math.round(v));
+        sauver(); dessinerPlan(); conseils();
+      });
+    });
+    var rp = document.getElementById("remplacer");
+    if (rp) rp.addEventListener("change", function () {
+      var k = rp.value, n = CAT[k]; if (!n) return;
+      retenir();
+      var auMur = !c.plafond && !c.sol && m.type !== "table4" && m.type !== "chaise" && m.type !== "ilot";
+      m.type = k; m.nom = n.nom; m.w = n.w; m.d = n.d; m.h = n.h; m.z = n.z || 0; m.c = FAM[n.f].c; delete m.auto;
+      if (n.lm) m.lm = n.lm; else delete m.lm;
+      if (auMur && !n.plafond && !n.sol) collerAuMur(p, m, false);
+      sauver(); rendre();
+    });
+    bloc.querySelectorAll("[data-a]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var a = b.getAttribute("data-a");
+        retenir();
+        if (a !== "suppr") delete m.auto;
+        if (a === "tourner") m.a = ((m.a || 0) + 90) % 360;
+        else if (a === "mur") collerAuMur(p, m, true);
+        else if (a === "copie") { var n = JSON.parse(JSON.stringify(m)); n.id = Lg.id("m"); delete n.auto; var r = (m.a || 0) * Math.PI / 180; n.x += Math.cos(r) * m.w; n.y += Math.sin(r) * m.w; p.meubles.push(n); sel = n.id; }
+        else if (a === "suppr") { p.meubles = p.meubles.filter(function (x) { return x !== m; }); sel = null; }
+        else if (a === "fabriquer") {
+          var pr2 = A.depuisModele(c.sm); pr2.id = A.nouvelId(); pr2.nom = c.nom + " (" + p.nom + ")"; delete pr2.modele;
+          var pp = pr2.params, bornees = [];
+          [["L", m.w], ["P", m.d], ["H", m.h]].forEach(function (x) {   // les mêmes limites que si la cote était tapée dans le projet
+            var f = A.CHAMPS[pr2.gen].filter(function (y) { return y.k === x[0]; })[0], v = x[1] * 10, dit = f ? A.limite(f, v) : "";
+            pp[x[0]] = f ? Math.max(f.min, Math.min(f.max, v)) : v; if (dit) bornees.push(dit);
+          });
+          if (bornees.length) alert("Pour pouvoir le fabriquer, j'ajuste ses cotes. " + bornees.map(function (t) { return t.charAt(0).toUpperCase() + t.slice(1); }).join(". ") + ".");
+          var base = A.charger(); pr2.maj = Date.now(); base.projets[pr2.id] = pr2;
+          if (!A.enregistrer(base)) { A.pasEnregistre(); return; }
+          m.projet = pr2.id; m.type = "sur-mesure"; sauver();
+          location.href = "projet.html?id=" + encodeURIComponent(pr2.id);
+          return;
+        }
+        sauver(); rendre();
+      });
+    });
+  }
+
+  // ------------------------------------------------------------ les vérifications
+  function coinsDe(m, avant) {   // le rectangle de l'objet (ou la zone à laisser libre devant)
+    var r = (m.a || 0) * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r), vx = -Math.sin(r), vy = Math.cos(r);
+    var d0 = avant ? m.d / 2 : -m.d / 2, d1 = avant ? m.d / 2 + avant : m.d / 2;
+    return [[-m.w / 2, d0], [m.w / 2, d0], [m.w / 2, d1], [-m.w / 2, d1]].map(function (q) { return [m.x + ux * q[0] + vx * q[1], m.y + uy * q[0] + vy * q[1]]; });
+  }
+  function seCoupent(A1, B1) {   // deux rectangles tournés (axes séparateurs)
+    var polys = [A1, B1];
+    for (var i = 0; i < 2; i++) for (var j = 0; j < 4; j++) {
+      var p1 = polys[i][j], p2 = polys[i][(j + 1) % 4], nx = p2[1] - p1[1], ny = p1[0] - p2[0];
+      var pa = A1.map(function (q) { return q[0] * nx + q[1] * ny; }), pb = B1.map(function (q) { return q[0] * nx + q[1] * ny; });
+      if (Math.max.apply(null, pa) <= Math.min.apply(null, pb) + 0.5 || Math.max.apply(null, pb) <= Math.min.apply(null, pa) + 0.5) return false;
+    }
+    return true;
+  }
+  function conseils() {
+    var p = piece(), ul = document.getElementById("conseils"); if (!ul) return;
+    var li = [], ms = p.meubles, surf = Lg.surfaceSol(p), auSol = ms.filter(function (m) { var c = CAT[m.type] || {}; return !c.plafond && !c.mural && !c.sol && c.f !== "lumiere" && !(m.projet && m.z > 0); });
+    var occ = auSol.reduce(function (s, m) { return s + m.w * m.d / 1e4; }, 0);
+    li.push(["ok", "Surface : " + Lg.fmt(surf, 1) + " m², dont " + Lg.fmt(occ, 1) + " m² de meubles au sol (" + Math.round(occ / Math.max(surf, 0.1) * 100) + " %)."]);
+    // Sortis de la pièce, chevauchements.
+    auSol.forEach(function (m) { if (coinsDe(m).some(function (q) { return !Lg.dedans(p, q[0], q[1]); })) li.push(["ko", nom(m) + " dépasse des murs."]); });
+    var tous = ms.filter(function (m) { return (CAT[m.type] || {}).f !== "lumiere"; });
+    for (var i = 0; i < tous.length; i++) for (var j = i + 1; j < tous.length; j++)
+      if (gene(tous[i], tous[j]) && !(tous[i].type === "chaise" || tous[j].type === "chaise" || tous[i].type === "plaque" || tous[j].type === "plaque")) li.push(["ko", nom(tous[i]) + " et " + nom(tous[j]) + " se chevauchent."]);
+    // Place devant les meubles (portes, tiroirs, passage).
+    var manque = 0;
+    auSol.forEach(function (m) {
+      var c = CAT[m.type] || {}, devant = c.devant || (m.projet ? 70 : 0); if (!devant) return;
+      var z = coinsDe(m, devant), dehors = z.some(function (q) { return !Lg.dedans(p, q[0], q[1]); });
+      var gene = auSol.filter(function (o) { return o !== m && o.type !== "chaise" && seCoupent(z, coinsDe(o)); });
+      if (dehors || gene.length) { manque++; li.push(["ko", "Devant " + nom(m).toLowerCase() + " : il faut " + devant + " cm libres" + (gene.length ? " (gêné par " + gene.map(nom).join(", ").toLowerCase() + ")" : "") + "."]); }
+    });
+    if (!manque && auSol.length) li.push(["ok", "La place devant les meubles est suffisante pour ouvrir portes et tiroirs."]);
+    // Circulation : un passage d'au moins 60 cm depuis la porte jusqu'aux autres portes et à l'avant de chaque meuble.
+    if (auSol.length) {
+      var large = !!(p.besoins && p.besoins.large), cm = large ? 90 : 60, ci = AM.circulation(p, large);
+      if (ci.sansPorte) li.push(["ko", "Ajoute la porte de la pièce (« Murs ») : sans elle, on ne peut pas vérifier les passages."]);
+      else if (ci.ok) li.push(["ok", "On circule partout : au moins " + cm + " cm de passage depuis la porte jusqu'à chaque meuble."]);
+      else li.push(["ko", "Passage de moins de " + cm + " cm pour atteindre : " + ci.bloques.join(", ") + ". Décale un meuble."]);
+    }
+    // Éclairage.
+    var lm = ms.reduce(function (s, m) { return s + (m.lm || 0); }, 0), besoin = LUX[p.type] == null ? 200 : LUX[p.type];
+    if (besoin) {
+      var lux = Math.round(lm * 0.5 / Math.max(surf, 0.1));
+      if (lux >= besoin * 0.85) li.push(["ok", "Éclairage : environ " + lux + " lux, conseillé " + besoin + " lux pour cette pièce."]);
+      else { var manqueLm = Math.ceil((besoin * surf / 0.5 - lm) / 100) * 100; li.push(["ko", "Éclairage : environ " + lux + " lux, conseillé " + besoin + " lux. Ajoute environ " + manqueLm + " lm (par exemple " + Math.ceil(manqueLm / 1500) + " plafonnier" + (manqueLm > 1500 ? "s" : "") + " de 1 500 lm ou des réglettes LED)."]); }
+    }
+    if (ms.some(function (m) { return (CAT[m.type] || {}).f === "lumiere"; })) li.push(["", PAS_ELECTRIQUE(p)]);
+    if (ms.some(function (m) { return m.type === "bas60" || m.type === "bas120" || m.type === "etabli"; }) && !ms.some(function (m) { return m.type === "ruban" || m.type === "spot" || m.type === "reglette" || m.type === "applique"; }))
+      li.push(["ko", "Un plan de travail mérite sa propre lumière (ruban LED sous les meubles hauts, réglette ou spots) : sinon tu travailles dans ton ombre."]);
+    // Prises (minimum de la norme NF C 15-100 pour un logement neuf ou rénové).
+    var prises = p.equipements.filter(function (e) { return e.type === "prise"; }).length;
+    var mini = p.type === "cuisine" ? 6 : p.type === "sejour" ? Math.max(5, Math.ceil(surf / 4)) : p.type === "chambre" ? 3 : p.type === "bureau" ? 3 : 0;
+    if (mini) li.push([prises >= mini ? "ok" : "ko", "Prises : " + prises + " placée" + (prises > 1 ? "s" : "") + " sur ton plan, la norme en demande au moins " + mini + (p.type === "cuisine" ? " (dont 4 au-dessus du plan de travail, plus les circuits du four, de la plaque et du lave-vaisselle)" : "") + ". Place-les dans « Murs »."]);
+    ul.innerHTML = li.map(function (x) { return '<li class="' + x[0] + '">' + E(x[1]) + "</li>"; }).join("");
+  }
+  function nom(m) { return m.nom || (CAT[m.type] || {}).nom || "Un meuble"; }
+
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) { l = Lg.charger(); rendre(); } });
+  window.addEventListener("resize", function () { if (piece()) dessinerPlan(); });
+  rendre();
+})();
+</script>
+<script src="mise-en-page.js"></script></body>
+</html>

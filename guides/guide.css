@@ -1,0 +1,230 @@
+@import url(polices.css);
+@import url(couleurs.css);
+/*
+ * Guides illustrés, style « Carnet de chantier » (0.47) : les mêmes jetons que l'appli (Theme.kt, Couleurs).
+ * Une seule police (Manrope), traits fins plutôt que cartes, coins de 8 à 10, jaune réservé à l'action et au surlignage.
+ * Le téléphone en mode sombre passe les pages en sombre ; dessins et rendus 3D restent sur un papier clair.
+ */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 640px; padding: 0 20px 56px; background: var(--fond); color: var(--texte);
+  font: 500 16px/1.55 Manrope, system-ui, sans-serif; }
+h1, h2, h3, .ct-titre { font-family: Manrope, system-ui, sans-serif; color: var(--texte); }
+a { color: inherit; }
+b, strong { font-weight: 700; }
+
+header { padding: 20px 0 4px; }
+h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; margin: 0 0 6px; }
+header p { margin: 0; color: var(--texte2); }
+img.couverture { width: 100%; height: auto; display: block; margin: 16px 0 4px; border-radius: 8px; border: 0; background: var(--doux); }
+
+/* Rubriques : un titre net, sans soulignement ; une étape porte son numéro au-dessus du titre. */
+h2 { font-size: 21px; line-height: 1.3; font-weight: 700; margin: 40px 0 12px; padding: 0; border: 0; }
+h2 span { display: block; background: none; color: var(--texte2); border-radius: 0; font-size: 14px; font-weight: 700;
+  padding: 0; margin: 0 0 2px; letter-spacing: 0; }
+h2[id^="etape"] { padding-top: 20px; border-top: 1px solid var(--trait); }
+h3 { font-size: 17px; font-weight: 700; margin: 24px 0 8px; }
+p { margin: 8px 0; }
+.duree { color: var(--texte2); margin: 0; font-size: 14px; }
+.duree::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: .35em; vertical-align: -.22em; background: currentColor;
+  -webkit-mask: var(--pic-horloge) center / contain no-repeat; mask: var(--pic-horloge) center / contain no-repeat; }
+.objectif { font-style: normal; font-weight: 600; color: var(--texte); }
+.avec { background: transparent; border: 1px solid var(--trait); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+
+/* Les gestes : numéros cerclés, sans couleur ; le jaune reste pour l'action. */
+ol { list-style: none; counter-reset: g; padding: 0; }
+ol li { counter-increment: g; position: relative; padding-left: 38px; margin: 12px 0; }
+ol li::before { content: counter(g); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+  background: transparent; color: var(--texte); border: 1.5px solid var(--texte2); font-size: 13px; font-weight: 700;
+  text-align: center; line-height: 23px; }
+ul { padding-left: 20px; }
+ul li::marker { color: var(--texte2); }
+ul.cases { list-style: none; padding-left: 0; }
+ul.cases li { position: relative; margin: 0; padding: 10px 0 10px 32px; border-bottom: 1px solid var(--trait); }
+ul.cases li::before { content: ""; position: absolute; left: 0; top: 12px; width: 18px; height: 18px; border: 1.5px solid var(--texte2); border-radius: 4px; }
+ul.points { padding-left: 20px; }
+ul.points li { margin: 6px 0; }
+
+/* Dessins et rendus : tels quels en clair ; sur papier clair en sombre. */
+figure { margin: 18px 0; }
+figure svg { width: 100%; height: auto; display: block; font-family: system-ui, Roboto, sans-serif; background: var(--papier); border-radius: 8px; }
+figure.photo img { width: 100%; height: auto; display: block; border-radius: 8px; }
+figcaption { color: var(--texte2); font-size: 14px; text-align: left; margin-top: 8px; font-style: normal; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+th { background: transparent; color: var(--texte2); text-align: left; padding: 8px; font-size: 13px; font-weight: 700; border-bottom: 1px solid var(--texte2); }
+td { padding: 9px 8px; border-bottom: 1px solid var(--trait); vertical-align: top; }
+/* Aucun mot coupé en deux (demande de Nico, 25/12) : les colonnes suivent le mot le plus long. Quand le tableau ne tient pas
+   dans l'écran, mise-en-page.js le resserre, puis empile ses lignes (ou le fait défiler de côté, au-delà de quatre colonnes). */
+html { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal; }
+table.serre { font-size: 13px; }
+table.serre th, table.serre td { padding-left: 4px; padding-right: 4px; }
+table.empile, table.empile tbody, table.empile tr, table.empile td { display: block; width: auto; }
+table.empile tr { padding: 10px 0; border-bottom: 1px solid var(--trait); }
+table.empile tr:first-child:has(th) { display: none; }
+table.empile td { padding: 3px 0; border: 0; font-size: 14px; }
+table.empile td[data-colonne]:not([data-colonne=""])::before { content: attr(data-colonne); display: block; color: var(--texte2); font-size: 13px; font-weight: 700; }
+table.glisse { display: block; overflow-x: auto; }
+tr:nth-child(even) td { background: transparent; }
+
+/* Encadrés : sans barre de couleur sur le côté ; un fond doux, un intitulé en clair. */
+aside { border-radius: 8px; border: 0; padding: 12px 14px; margin: 16px 0; background: var(--doux); }
+aside b { font-size: 14px; text-transform: none; letter-spacing: 0; display: block; }
+aside p { margin: 4px 0 0; font-size: 15px; }
+aside.astuce { background: var(--doux); }
+aside.attention { background: var(--alerte-fond); }
+aside.attention b { color: var(--alerte); }
+aside.savoir { background: transparent; border: 1px solid var(--trait); }
+aside.savoir b { color: var(--texte2); }
+aside.ok { background: transparent; border: 1px solid var(--trait); }
+aside.ok b { color: var(--valide-texte); }
+.detail { border: 0; background: var(--doux); border-radius: 8px; padding: 12px 14px; margin: 16px 0; }
+.detail b { display: block; color: var(--texte2); font-size: 14px; text-transform: none; letter-spacing: 0; }
+.detail p { margin: 4px 0 0; }
+
+/* Le formateur ou la formatrice qui mène le guide (charte éditoriale) : portrait, prénom, puis son introduction. */
+.formateur { display: flex; align-items: center; gap: 12px; margin: 22px 0 6px; }
+.formateur img, aside.autre img, .fin img { width: 44px; height: 44px; border-radius: 50%; flex: none; background: var(--surface); object-fit: cover; }
+.formateur small { display: block; color: var(--texte2); font-size: 13px; line-height: 1.3; }
+.formateur b { font-size: 17px; line-height: 1.3; }
+p.intro { font-size: 17px; line-height: 1.6; margin: 10px 0; }
+p.cas { color: var(--texte2); font-size: 14px; margin: 6px 0 0; }
+.voix { margin: 10px 0; }
+/* L'autre artisan, quand il intervient : son portrait et son prénom, sans bulle. */
+aside.autre { display: flex; gap: 12px; align-items: flex-start; background: transparent; border: 1px solid var(--trait); }
+aside.autre img { width: 36px; height: 36px; }
+aside.autre div { flex: 1; }
+aside.ok b.sinon { color: var(--texte2); margin-top: 10px; }
+.fin { display: flex; gap: 12px; align-items: flex-start; margin: 32px 0 8px; padding-top: 18px; border-top: 1px solid var(--trait); }
+.fin div { flex: 1; }
+.fin b { display: block; font-size: 15px; }
+.fin p { margin: 4px 0 0; }
+
+/* Les chiffres du guide, en colonnes entre deux traits fins. */
+.chiffres { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; padding: 12px 0;
+  border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+.chiffres div { flex: 1 1 28%; min-width: min-content; background: transparent; border-radius: 0; padding: 0; text-align: left; font-size: 12px; line-height: 1.35; color: var(--texte2); }
+.chiffres.quatre div { flex-basis: 40%; }
+.chiffres b { display: block; font-size: 16px; font-weight: 700; color: var(--texte); margin-bottom: 1px; }
+
+/* La feuille de route : une liste à traits fins, chaque étape mène plus bas. */
+.route { border: 0; margin: 8px 0 14px; }
+.route a { display: flex; flex-direction: column; justify-content: center; position: relative; min-height: 52px; padding: 8px 24px 8px 0;
+  border-bottom: 1px solid var(--trait); color: inherit; text-decoration: none; }
+.route a::before { content: none; }
+.route a::after { content: ""; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--pic-suivant) center / contain no-repeat; mask: var(--pic-suivant) center / contain no-repeat; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: var(--texte2); font-size: 18px; }
+.route b { font-weight: 600; }
+.route small { display: block; color: var(--texte2); font-size: 13px; }
+
+.materiel > div { display: flex; gap: 14px; align-items: flex-start; border-bottom: 1px solid var(--trait); padding: 12px 0; }
+.materiel svg { width: 88px; flex: none; background: var(--vignette); border-radius: 6px; }
+.materiel img { width: 92px; height: 69px; flex: none; object-fit: contain; background: var(--vignette); border-radius: 6px; display: block; }
+.materiel section b { display: block; line-height: 1.3; font-weight: 600; }
+.materiel section i { font-style: normal; font-weight: 700; color: var(--texte); font-size: 14px; }
+.materiel section p { margin: 2px 0 0; font-size: 14px; color: var(--texte2); }
+
+/* Deux onglets côte à côte, « Le matériel à acheter » et « Les outils » (mise-en-page.js) : ils restent en haut de l'écran
+   tant que leur liste défile, puis partent avec elle. */
+.onglets-listes { margin: 40px 0 16px; }
+.barre-onglets { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; margin: 0 -20px; padding: 10px 20px; background: var(--fond); }
+.barre-onglets button { flex: 1 1 0; min-width: min-content; min-height: 48px; padding: 6px 12px; border: 1px solid var(--trait); border-radius: 24px;
+  background: var(--surface); color: var(--texte); font: 700 15px/1.25 Manrope, system-ui, sans-serif; cursor: pointer; }
+.barre-onglets button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+
+.zoomer { color: var(--texte2); margin: 14px 0 6px; font-size: 14px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.boutons a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 14px 4px 6px; border: 1px solid var(--trait);
+  border-radius: 8px; background: var(--surface); color: var(--texte); text-decoration: none; font-size: 14px; font-weight: 600; }
+.boutons b { width: 26px; height: 26px; border-radius: 6px; background: var(--doux); color: var(--texte); text-align: center; line-height: 26px; font-size: 13px; }
+.zoom { display: none; position: fixed; inset: 0; z-index: 9; overflow: auto; background: var(--fond); padding: 12px 20px 32px; }
+.zoom:target { display: block; }
+.zoom > * { max-width: 600px; margin-left: auto; margin-right: auto; }
+.fermer { display: flex; align-items: center; width: fit-content; min-height: 48px; margin-right: 0; padding: 0 16px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--trait); color: var(--texte); text-decoration: none; font-size: 14px; font-weight: 600; }
+.pieces { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.pieces figure { margin: 0; padding: 4px; border-radius: 8px; background: var(--vignette); }
+.pieces img { width: 100%; height: auto; display: block; }
+.pieces figcaption { font-size: 12px; margin: 2px 0 0; color: #5E6058; }
+.voir3d { margin: 10px 0 4px; }
+.voir3d a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 16px 6px 8px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--trait); color: var(--texte); text-decoration: none; font-size: 15px; font-weight: 600; }
+.voir3d b { width: 32px; height: 32px; border-radius: 8px; background: var(--doux); color: var(--texte); text-align: center; line-height: 32px; font-size: 12px; }
+.pieces img[src*="/3d/"] { border-radius: 6px; background: var(--vignette); }
+figure.avec3d { position: relative; }
+.tourner3d { position: absolute; top: 8px; right: 8px; z-index: 1; pointer-events: none; display: inline-flex; align-items: center; min-height: 30px;
+  padding: 2px 10px; border-radius: 6px; background: rgba(255, 255, 255, .94); color: #222420; text-decoration: none; font-size: 13px; font-weight: 700; box-shadow: none; }
+.aide3d { margin: 4px 0 0; font-size: 13px; color: var(--texte2); }
+
+/* Légende numérotée sous un rendu 3D : les pastilles jaunes reprennent celles de l'image. */
+ol.legende3d { columns: 2; column-gap: 14px; margin: -4px 0 14px; padding: 0; list-style: none; counter-reset: n; font-size: 14px; }
+ol.legende3d li { counter-increment: n; margin: 0 0 6px; padding: 0; break-inside: avoid; display: flex; gap: 6px; align-items: baseline; }
+ol.legende3d li::before { content: counter(n); position: static; flex: none; width: 20px; height: 20px; border-radius: 50%; background: #FFC93C;
+  border: 1.4px solid #222420; color: #222420; font-weight: 700; font-size: 12px; line-height: normal; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Ouvrir en 3D (vue3d.js) : tout ce qui porte data-3d s'ouvre dans une fenêtre par-dessus le guide. */
+[data-3d] { cursor: pointer; -webkit-tap-highlight-color: rgba(255, 201, 60, .35); }
+figure.avec3d > svg { display: block; }
+.ouvrir3d { position: relative; display: block; flex: none; }
+.pieces figure[data-3d] { position: relative; }
+.badge3d { position: absolute; right: 4px; top: 4px; padding: 0 5px; border-radius: 4px; background: rgba(34, 36, 32, .82); color: #fff;
+  font-size: 10.5px; font-weight: 700; line-height: 16px; pointer-events: none; }
+.fenetre3d { position: fixed; inset: 0; z-index: 1000; background: var(--voile); padding: 14px 10px; display: flex; animation: apparait3d .15s ease-out; }
+.cadre3d { flex: 1; display: flex; flex-direction: column; background: var(--fond); border-radius: 10px; overflow: hidden; box-shadow: none; }
+.tete3d { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--trait); background: var(--surface); }
+.tete3d b { flex: 1; font-size: 15px; line-height: 1.25; }
+.tete3d button { font: inherit; font-size: 14px; font-weight: 600; min-height: 48px; padding: 4px 14px; border-radius: 8px; border: 1px solid var(--trait);
+  background: var(--surface); color: var(--texte); }
+.cadre3d iframe { flex: 1; width: 100%; border: 0; display: block; background: #F5F3EE; }
+html.avec-fenetre3d, html.avec-fenetre3d body { overflow: hidden; }
+@keyframes apparait3d { from { opacity: 0; } to { opacity: 1; } }
+
+/* La roue crantée du site : régler le guide à son chantier (chez-toi.js). Dans l'appli, elle est dans la barre du haut. */
+header { position: relative; }
+.ct-roue { position: absolute; top: 14px; right: 0; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; font-size: 18px;
+  border: 1px solid var(--trait); border-radius: 10px; background: var(--surface); color: var(--texte); cursor: pointer; }
+.ct-roue[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+header:has(.ct-roue) h1 { padding-right: 60px; }
+
+/* « Chez toi » : le guide recalculé avec le logement saisi (chez-toi.js, logement.js). */
+.chez-toi { background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 14px 14px 12px; margin: 20px 0; }
+.chez-toi p { margin: 6px 0; }
+.ct-tete { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ct-titre { font-weight: 700; font-size: 17px; }
+.ct-tete .ct-titre { flex: 1; }
+.ct-tete select { font: inherit; color: var(--texte); border: 1px solid var(--champ); border-radius: 8px; padding: 6px 8px; background: var(--surface); max-width: 60%; min-height: 48px; }
+.ct-sous { font-size: 13px; color: var(--texte2); }
+.ct-murs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 2px; font-size: 13px; color: var(--texte2); }
+.ct-murs button { font: inherit; font-weight: 700; border: 1px solid var(--champ); background: var(--surface); border-radius: 8px; padding: 4px 10px; min-height: 48px; color: var(--texte); }
+.ct-murs button.oui { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+.ct-murs small { font-weight: 500; color: var(--texte2); }
+.ct-plan { margin: 8px 0; }
+.ct-plan svg { display: block; background: var(--papier); border-radius: 8px; }
+.ct-notes { padding-left: 18px; margin: 8px 0; font-size: 15px; }
+.ct-notes li { margin: 5px 0; }
+.ct-notes table { font-size: 13px; }
+.ct-ordre { padding-left: 20px; margin: 4px 0; list-style: decimal; }
+.ct-ordre li { padding: 0; margin: 2px 0; }
+.ct-ordre li::before { display: none; }
+.ct-danger { color: var(--alerte); font-weight: 700; }
+.ct-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.ct-bouton { display: inline-flex; align-items: center; min-height: 48px; font: inherit; font-weight: 700; font-size: 15px; background: var(--accent);
+  color: var(--sur-accent); border: 1px solid var(--accent); border-radius: 10px; padding: 0 18px; text-decoration: none; }
+.ct-bouton.leger { background: var(--surface); color: var(--texte); border-color: var(--trait); font-weight: 600; }
+.ct-maj section > i { background: var(--surligne); border-radius: 2px; padding: 0 3px; font-weight: 700; font-style: normal; }
+td.ct-col, th.ct-col { background: var(--surligne); color: var(--texte); font-weight: 700; }
+
+/* Guides à choix : le cas qu'on choisit. */
+.choix-cas .cas-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.choix-cas button { font: inherit; text-align: left; color: var(--texte); background: transparent; border: 1.5px solid var(--trait);
+  border-radius: 10px; padding: 10px 12px; min-height: 56px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.choix-cas button b { font-size: 15px; }
+.choix-cas button small { color: var(--texte2); font-size: 12.5px; line-height: 1.35; }
+.choix-cas button.actif { border-color: var(--texte); background: var(--doux); box-shadow: inset 4px 0 0 var(--accent); }
+.choix-cas .cas-choisi { color: var(--texte2); font-size: 14px; margin: 4px 0 0; }
+.choix-cas figure { margin: 8px 0 4px; }
+[hidden] { display: none !important; }
+
+/* Lien vers le calculateur sur mesure de l'atelier. */
+a.bouton-projet { display: flex; flex-direction: column; gap: 2px; margin: 16px 0; padding: 12px 14px; border-radius: 10px;
+  background: var(--accent); color: var(--sur-accent); text-decoration: none; }
+a.bouton-projet small { font-size: 13px; opacity: .85; }

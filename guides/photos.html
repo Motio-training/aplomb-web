@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiner avec des photos</title>
+<link rel="stylesheet" href="polices.css">
+<link rel="stylesheet" href="couleurs.css">
+<style>
+  /* « Carnet de chantier », comme Mon plan : papier, traits fins, le jaune pour l'action principale et la sélection. */
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0 auto; max-width: 720px; padding: 0 14px 110px; background: var(--fond); color: var(--texte); font: 500 15px/1.45 Manrope, system-ui, sans-serif; }
+  h1, h2, h3 { font-weight: 700; }
+  h2 { font-size: 17px; margin: 18px 0 6px; }
+  h3 { font-size: 14.5px; margin: 14px 0 6px; }
+  .barre { position: sticky; top: 0; z-index: 6; background: var(--fond); display: flex; align-items: center; gap: 6px; padding: 10px 0 8px; }
+  .barre h1 { flex: 1; font-size: 19px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button, select, input { font: inherit; color: inherit; }
+  button { border: 1px solid var(--champ); background: var(--surface); color: var(--texte); border-radius: 8px; padding: 6px 12px; min-width: 48px; min-height: 48px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  button.plein { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: 700; }
+  button.leger { border-color: var(--trait); }
+  button.danger { border-color: var(--alerte); color: var(--alerte); }
+  button:disabled { opacity: .35; }
+  a.bouton { display: inline-flex; align-items: center; border: 1px solid var(--trait); background: var(--surface); color: var(--texte); border-radius: 8px; padding: 6px 12px; min-height: 48px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  a.bouton.plein { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+  .note { font-size: 14px; color: var(--texte2); margin: 6px 0; }
+  .note.alerte { color: var(--alerte); background: var(--alerte-fond); border-radius: 8px; padding: 8px 10px; font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .choix { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .choix button { text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 12px; }
+  .choix button small { font-weight: 500; color: var(--texte2); font-size: 12.5px; }
+  .choix button.actif { border-color: #E3B230; background: var(--surligne); }
+  .case { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; }
+  .case input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--texte); }
+  .case small { display: block; color: var(--texte2); font-size: 12.5px; }
+  .conseil { display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); padding: 10px 0; margin: 8px 0; }
+  .conseil img { width: 38px; height: 38px; border-radius: 50%; flex: none; object-fit: cover; object-position: top; background: var(--doux); }
+  .conseil div { flex: 1; font-size: 14px; }
+  .conseil b { font-size: 13px; display: block; }
+  .conseil ul { margin: 4px 0 0; padding-left: 18px; }
+  .photo { display: flex; gap: 10px; border-top: 1px solid var(--trait); padding: 10px 0; }
+  .photo img { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; flex: none; background: var(--doux); }
+  .photo .corps { flex: 1; min-width: 0; }
+  .photo select, .bilan select { min-height: 48px; border: 1px solid var(--champ); border-radius: 8px; padding: 4px 8px; background: var(--surface); max-width: 100%; }
+  .photo .etat { font-size: 12.5px; color: var(--texte2); margin: 4px 0; }
+  .photo .defaut { font-size: 12.5px; color: var(--alerte); margin: 2px 0; }
+  .photo .actions button { min-height: 48px; padding: 4px 10px; font-size: 13px; }
+  .mini { display: block; margin: 6px auto; max-width: 100%; }
+  /* une photo prise en hauteur ne doit pas remplir l'écran : sinon on ne peut plus faire défiler la page (le doigt pointe) */
+  #toile { position: relative; background: #111; border-radius: 8px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; width: fit-content; max-width: 100%; margin: 0 auto; }
+  #toile img { display: block; max-width: 100%; max-height: 62vh; width: auto; height: auto; pointer-events: none; }
+  #toile svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .puces { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 4px; scrollbar-width: none; }
+  .puces button { flex: none; border-color: var(--trait); padding: 4px 10px; min-height: 48px; font-size: 13px; }
+  .puces button.actif { background: var(--surligne); border-color: #E3B230; }
+  .famille { font-size: 12px; font-weight: 700; color: var(--texte2); margin: 8px 0 0; text-transform: none; }
+  .objets { margin: 6px 0 0; padding: 0; list-style: none; }
+  .objets li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--trait); padding: 6px 0; font-size: 14px; }
+  .objets li span { flex: 1; }
+  .objets li button { min-height: 48px; padding: 2px 10px; font-size: 13px; }
+  .objets li small { display: block; color: var(--texte2); font-size: 12px; }
+  .objets li.avoir span { font-style: normal; }
+  .prop { display: flex; gap: 10px; border-top: 1px solid var(--trait); padding: 9px 0; align-items: flex-start; }
+  .prop input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--texte); }
+  .prop .corps { flex: 1; }
+  .prop .titre { font-weight: 700; }
+  .prop .av { font-size: 14px; }
+  .prop .av s { color: var(--texte2); }
+  .prop .nt { font-size: 12.5px; color: var(--texte2); }
+  .prop.impossible { opacity: .55; }
+  .marque { font-size: 11.5px; font-weight: 700; color: var(--texte2); border: 1px solid var(--trait); border-radius: 6px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+  .marque.incertaine { color: var(--alerte); border-color: var(--alerte); }
+  .teinte { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--trait); vertical-align: -2px; margin: 0 3px; }
+  .pied { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--barre, var(--fond)); border-top: 1px solid var(--trait); padding: 10px 14px; display: flex; justify-content: center; gap: 8px; }
+  .pied:empty { display: none; }
+  .pied button { min-height: 48px; padding: 10px 20px; font-size: 15px; }
+  .vignettes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 8px 0; }
+  .vignettes img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; background: var(--doux); display: block; }
+  .reflexion { border: 1px solid var(--trait); border-radius: 8px; padding: 14px; margin: 10px 0; text-align: center; }
+  .reflexion b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; margin: 4px 0; }
+  .bilan { margin: 8px 0; padding: 0; list-style: none; }
+  .bilan li { border-top: 1px solid var(--trait); padding: 7px 0; font-size: 14px; display: flex; gap: 8px; }
+  .bilan li > span:first-child { flex: 1; }
+  .bilan li .marque { flex: none; align-self: center; }
+  #vue { position: relative; width: fit-content; max-width: 100%; margin: 6px auto; background: #111; border-radius: 8px; overflow: hidden; }
+  #vue img { display: block; max-width: 100%; max-height: 62vh; width: auto; height: auto; }
+  #vue svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  /* la vue 3D ouverte par-dessus (la pièce en l'état) */
+  .fenetre3d { position: fixed; inset: 0; z-index: 1000; background: var(--voile); padding: 14px 10px; display: flex; }
+  .cadre3d { flex: 1; display: flex; flex-direction: column; background: var(--fond); border-radius: 10px; overflow: hidden; }
+  .tete3d { display: flex; align-items: center; padding: 8px 10px 8px 16px; gap: 8px; border-bottom: 1px solid var(--trait); background: var(--surface); }
+  .tete3d b { flex: 1; }
+  .cadre3d iframe { flex: 1; width: 100%; border: 0; background: #F5F3EE; }
+  .attente { position: fixed; inset: 0; z-index: 1000; background: var(--voile); display: none; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="barre">
+  <button type="button" class="leger" id="retour" aria-label="Retour"><i class=pic-retour></i></button>
+  <h1 id="titre">Affiner avec des photos</h1>
+</div>
+<div id="app"></div>
+<div class="pied" id="pied"></div>
+<div class="attente" id="attente">Je prépare la photo…</div>
+<input type="file" id="prise" accept="image/*" capture="environment" hidden>
+<input type="file" id="galerie" accept="image/*" multiple hidden>
+<script src="logement.js"></script>
+<script src="maison.js"></script>
+<script src="releve.js"></script>
+<script src="catalogue-meubles.js"></script>
+<script src="photos.js"></script>
+<script src="scan.js"></script>
+<script src="batir.js"></script>
+<script src="marche.js"></script><script src="contour.js"></script>
+<script src="objets-scan.js"></script>
+<script src="etat.js"></script>
+<script>
+"use strict";
+(function () {
+  var Lg = Logement, M = Maison, Rl = Releve, P = AffinagePhotos, E = Lg.echapper;
+  var app = document.getElementById("app"), pied = document.getElementById("pied");
+  var params = new URLSearchParams(location.search), pid = params.get("piece");
+  var l = Lg.charger();
+  function piece() { return l.pieces.filter(function (q) { return q.id === pid; })[0]; }
+
+  // ------------------------------------------------------------ les photos : espace privé de l'appli (pont Android), sinon la session du navigateur
+  // le pont de l'appli ; dans une page d'essai (outils/essais-maison/vrai.html), celui de la page qui nous contient
+  var PontPhotos = window.AplombPhotos || null;
+  try { if (!PontPhotos && window.parent !== window && window.parent.AplombPhotos) PontPhotos = window.parent.AplombPhotos; } catch (e) { }
+  var Photos = PontPhotos ? {
+    garder: function (n, d) { return PontPhotos.garder(n, d); },
+    lire: function (n) { return PontPhotos.lire(n); },
+    supprimer: function (n) { PontPhotos.supprimer(n); },
+    texte: function (n) { return PontPhotos.texte ? PontPhotos.texte(n) : ""; },
+    garderTexte: function (n, t) { return PontPhotos.garderTexte ? PontPhotos.garderTexte(n, t) : false; }
+  } : (function () {
+    var m = {}; try { m = JSON.parse(sessionStorage.getItem("aplomb-photos-session") || "{}"); } catch (e) { }
+    function ec() { try { sessionStorage.setItem("aplomb-photos-session", JSON.stringify(m)); } catch (e) { } }
+    return { garder: function (n, d) { m[n] = d; ec(); return true; }, lire: function (n) { return m[n] || ""; }, supprimer: function (n) { delete m[n]; ec(); } };
+  })();
+  var cache = {};
+  function image(ph) { return cache[ph.nom] || (cache[ph.nom] = Photos.lire(ph.nom)); }
+
+  // ------------------------------------------------------------ l'état : gardé par pièce, pour reprendre plus tard
+  var S = null;
+  function nouvelEtat() { return { v: 1, piece: pid, etape: "accueil", mode: "structure", quoi: P.MODES.structure.quoi, photos: [], refus: {}, applique: [] }; }
+  function charger() { try { var x = JSON.parse(Lg.lireCarnet(pid) || "null"); return x && x.v === 1 ? x : null; } catch (e) { return null; } }
+  // Les scans remplacés (remplaces) et la copie de secours de l'appli (ScanRendu.kt) ne partent qu'une fois le nouveau écrit.
+  var remplaces = [], aRanger = false;
+  function garder() {
+    try { Lg.garderCarnet(pid, JSON.stringify(S)); } catch (e) { alert("Le relevé n'a pas pu être enregistré (place sur le téléphone ?)."); return false; }
+    remplaces.forEach(function (v) { window.Scan.jeterFichiers(v, S.scan, Photos); }); remplaces = [];
+    if (aRanger) { aRanger = false; scanRange(); }
+    return true;
+  }
+  S = charger() || nouvelEtat();
+  if (S.etape === "applique") S.etape = "photos";
+
+  var actions = [];
+  function bouton(lib, f, classe, attr) { actions.push(f); return '<button type="button" class="' + (classe || "leger") + '" data-a="' + (actions.length - 1) + '"' + (attr || "") + ">" + lib + "</button>"; }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-a]"); if (b && actions[+b.getAttribute("data-a")]) actions[+b.getAttribute("data-a")](b); });
+  function aller(etape, o) { S.etape = etape; if (o) for (var k in o) S[k] = o[k]; garder(); rendre(); window.scrollTo(0, 0); }
+  function nico(texte, attention) {
+    return '<div class="conseil"><img src="../art/' + (attention ? "julia_tete.webp" : "julien_tete.webp") + '" alt=""><div><b>' + (attention ? "Julia" : "Nico") + "</b>" + texte + "</div></div>";
+  }
+  function lettre(i) { return Lg.lettre(i); }
+
+  // ------------------------------------------------------------ la pièce, en petit, avec ses murs : ceux qui ont une photo en trait plein
+  function miniPlan(p, choisi) {
+    var ms = Lg.murs(p), xs = p.coins.map(function (c) { return c.x; }), ys = p.coins.map(function (c) { return c.y; });
+    var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys), W = Math.max.apply(null, xs) - x0 || 1, H = Math.max.apply(null, ys) - y0 || 1;
+    var k = Math.min(240 / W, 150 / H), ox = 30, oy = 22, X = function (x) { return ox + (x - x0) * k; }, Y = function (y) { return oy + (y - y0) * k; };
+    var vus = {}; S.photos.forEach(function (ph) { if (ph.mur != null) vus[ph.mur] = (vus[ph.mur] || 0) + (ph.coins ? 2 : 1); });
+    var h = '<svg class="mini" role="img" aria-label="' + E(Lg.decrire(p)) + '" width="' + Math.round(W * k + 60) + '" height="' + Math.round(H * k + 44) + '" viewBox="0 0 ' + Math.round(W * k + 60) + " " + Math.round(H * k + 44) + '">';
+    h += '<polygon points="' + p.coins.map(function (c) { return X(c.x) + "," + Y(c.y); }).join(" ") + '" fill="var(--surface)" stroke="none"/>';
+    ms.forEach(function (mu) {
+      var a = { x: X(mu.a.x), y: Y(mu.a.y) }, b = { x: X(mu.b.x), y: Y(mu.b.y) }, ouv = p.ouverts && p.ouverts[mu.i];
+      var c = mu.i === choisi ? "#E3A600" : vus[mu.i] >= 2 ? "var(--texte)" : "var(--texte2)";
+      h += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + c + '" stroke-width="' + (mu.i === choisi ? 5 : vus[mu.i] ? 3.5 : 1.5) + '"' + (vus[mu.i] || ouv ? "" : ' stroke-dasharray="5 4"') + (ouv ? ' stroke-dasharray="2 5"' : "") + "/>";
+      var mx = (a.x + b.x) / 2 - mu.nx * 13, my = (a.y + b.y) / 2 - mu.ny * 13;
+      h += '<text x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--texte)">' + mu.lettre + "</text>";
+    });
+    return h + "</svg>";
+  }
+
+  // ------------------------------------------------------------ 1. ce qu'on veut retrouver
+  function ecranAccueil(p) {
+    var h = nico("Tes photos complètent la fiche de « " + E(p.nom) + " » : elles ne refont pas la pièce, elles l'enrichissent. Rien n'est changé sans que tu le valides, et ce que tu as mesuré toi-même passe toujours avant.");
+    h += "<h2>Que veux-tu retrouver ?</h2><div class=\"choix\">";
+    Object.keys(P.MODES).forEach(function (k) {
+      var m = P.MODES[k];
+      h += bouton("<span>" + E(m.nom) + "</span><small>" + E(m.aide) + "</small>", function () { S.mode = k; if (m.quoi) S.quoi = JSON.parse(JSON.stringify(m.quoi)); garder(); rendre(); }, S.mode === k ? "actif" : "leger");
+    });
+    h += "</div>";
+    if (S.mode === "perso") {
+      P.QUOI.forEach(function (q) { h += '<label class="case"><input type="checkbox" data-quoi="' + q[0] + '"' + (S.quoi[q[0]] ? " checked" : "") + "><span>" + E(q[1]) + "<small>" + E(q[2]) + "</small></span></label>"; });
+    }
+    h += "<h3>Tes photos restent chez toi</h3><p class=\"note\">Elles restent sur le téléphone, sauf si tu actives leur copie dans Profil > Confidentialité et données. Elles sont rangées dans l'espace privé d'Aplomb, et tu les supprimes quand tu veux.</p>" + (window.AplombVision ? "<p class=\"note\">Seule exception, si tu la choisis : « Reconnaître les objets avec Claude » envoie la photo d'un mur chez Anthropic, et « Générer » envoie toutes les photos d'un scan, 20 au plus (essai, réglé dans Profil > Espace d'essai).</p>" : "");
+    h += "<h3>Ce que les photos savent faire</h3><p class=\"note\">Une photo ne donne pas des mètres : l'échelle vient de ton plan (la longueur du mur, la hauteur sous plafond). Tu montres sur la photo les coins du mur, puis ce qu'il y a dessus. Je ne devine pas les objets tout seul : seul ce que tu pointes est proposé, et rien de caché (tuyaux, câbles) n'est inventé.</p>";
+    pied.innerHTML = bouton(S.photos.length ? "Reprendre mes photos (" + S.photos.length + ")" : "Continuer", function () { aller("photos"); }, "plein");
+    return h;
+  }
+
+  // ------------------------------------------------------------ 2. les photos
+  function ecranPhotos(p) {
+    var ms = Lg.murs(p).filter(function (mu) { return !(p.ouverts && p.ouverts[mu.i]); });
+    var h = nico("Une photo par mur, prise de face, du sol au plafond, le mur entier dans l'image (recule, passe dans l'embrasure de la porte). Lumière allumée. Ajoute des photos de détail si un objet est mal visible.<ul><li>Trait plein : mur photographié et coins pointés.</li><li>Pointillés : pas encore de photo.</li></ul>");
+    h += miniPlan(p, null);
+    h += '<div class="actions">' + bouton("<i class=pic-photo></i> Prendre une photo", function () { choisir(true); }, "plein") + bouton("Choisir dans la galerie", function () { choisir(false); }) + "</div>";
+    if (scanPossible() || S.scan || S.scanRate) h += '<h3>Ou bien : scanner toute la pièce</h3><p class="note">' + (arEtat() !== "non" || (S.scan && S.scan.ar) ? "En marchant : le téléphone suit tes déplacements et mesure la pièce en vrais mètres. Ou sur place : tu tournes sur toi au milieu, il prend 12 photos. Avec ces photos, je te montre la pièce en 3D telle qu'elle est aujourd'hui. Ensuite, Claude peut les regarder pour repérer les objets." : "Tu tournes sur toi au milieu de la pièce, le téléphone prend 12 photos ; Claude les regarde ensemble et en tire les murs et les objets. Tu retrouves ensuite la pièce en 3D, telle qu'elle est aujourd'hui.") +
+      (S.scan && S.scan.ar ? (S.scan.resultat && S.scan.resultat.lu ? " Mesure faite, photos regardées." : " Mesure faite.") : S.scan && S.scan.resultat ? " Scan déjà généré." : S.scan ? " Scan fait, pas encore généré." : "") + "</p>" +
+      '<div class="actions">' + bouton(S.scan ? (S.scan.ar ? "Ma mesure en marchant" : "Mon scan à 360°") : "Scanner la pièce", function () { aller("scan"); }, S.scan ? "plein" : "leger") + "</div>";
+    if (!S.photos.length) h += '<p class="note">Pas encore de photo.</p>';
+    S.photos.forEach(function (ph, i) {
+      var d = P.defauts(ph, S.photos), nObj = (ph.objets || []).length;
+      h += '<div class="photo"><img alt="" data-img="' + E(ph.nom) + '"><div class="corps"><b>Photo ' + (i + 1) + "</b> ";
+      h += '<select data-mur="' + i + '"><option value="">Quel mur ?</option>' + ms.map(function (mu) { return '<option value="' + mu.i + '"' + (ph.mur === mu.i ? " selected" : "") + ">Mur " + mu.lettre + " (" + Lg.fmt(mu.long / 100, 2) + " m)</option>"; }).join("") +
+        '<option value="-1"' + (ph.mur === -1 ? " selected" : "") + ">Vue d'ensemble, détail</option></select>";
+      h += '<div class="etat">' + (ph.mur == null ? "À ranger : dis quel mur elle montre." : ph.mur === -1 ? "Gardée pour mémoire (rien n'y est mesuré)." : (ph.coins ? "Coins du mur pointés" : "Coins du mur à pointer") + " · " + nObj + " objet" + (nObj > 1 ? "s" : "") + " pointé" + (nObj > 1 ? "s" : "")) + "</div>";
+      d.forEach(function (x) { h += '<div class="defaut">' + E(x.texte) + "</div>"; });
+      h += '<div class="actions">' + (ph.mur != null && ph.mur >= 0 ? bouton("Pointer", function () { aller("pointer", { courante: ph.id }); }, ph.coins ? "leger" : "plein") : "") +
+        bouton("Supprimer", function () { if (!confirm("Supprimer cette photo et ce que tu y as pointé ?")) return; Photos.supprimer(ph.nom); S.photos = S.photos.filter(function (x) { return x !== ph; }); garder(); rendre(); }, "danger") + "</div></div></div>";
+    });
+    if (S.photos.length) h += '<div class="actions">' + bouton("Changer ce que je veux retrouver", function () { aller("accueil"); }) + "</div>";
+    var pret = S.photos.some(function (ph) { return ph.mur != null && ph.mur >= 0; }) || !!(S.scan && S.scan.resultat);
+    pied.innerHTML = pret ? bouton("Analyser les photos", function () { aller("analyse"); }, "plein") : "";
+    return h;
+  }
+  function apresRendrePhotos() {
+    app.querySelectorAll("[data-img]").forEach(function (im) { var d = image({ nom: im.getAttribute("data-img") }); if (d) im.src = d; });
+    app.querySelectorAll("[data-mur]").forEach(function (s) {
+      s.addEventListener("change", function () {
+        var ph = S.photos[+s.getAttribute("data-mur")]; var v = s.value === "" ? null : +s.value;
+        if (ph.mur !== v) { ph.mur = v; ph.coins = null; ph.couleurs = null; }
+        ph.ancre = null; P.rattacher(piece(), S);
+        garder(); rendre();
+      });
+    });
+  }
+
+  // Prendre ou choisir : chaque photo est réduite (1 600 px), rangée, et sa qualité mesurée (netteté, lumière, doublon).
+  function choisir(appareil) {
+    var input = document.getElementById(appareil ? "prise" : "galerie");
+    input.value = "";
+    input.onchange = function () {
+      var fs = Array.prototype.slice.call(input.files || []); if (!fs.length) return;
+      var attente = document.getElementById("attente"); attente.style.display = "flex";
+      var suivante = function (i) {
+        if (i >= fs.length) { attente.style.display = "none"; garder(); rendre(); return; }
+        attente.textContent = fs.length > 1 ? "Je prépare la photo " + (i + 1) + " sur " + fs.length + "…" : "Je prépare la photo…";
+        importer(fs[i], function () { suivante(i + 1); });
+      };
+      suivante(0);
+    };
+    input.click();
+  }
+  function importer(f, fini) {
+    var lecteur = new FileReader();
+    lecteur.onload = function () {
+      var f35 = Rl.focale35(lecteur.result), url = URL.createObjectURL(new Blob([lecteur.result], { type: f.type || "image/jpeg" })), im = new Image();
+      im.onload = function () {
+        var W = im.naturalWidth, H = im.naturalHeight, s = Math.min(1, 1600 / Math.max(W, H)), c = document.createElement("canvas");
+        c.width = Math.round(W * s); c.height = Math.round(H * s); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        var d = c.toDataURL("image/jpeg", 0.85), id = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+        var nom = ("ph-" + String(pid).toLowerCase().replace(/[^a-z0-9]/g, "") + "-" + id).slice(0, 80);
+        if (!Photos.garder(nom, d)) { alert("La photo n'a pas pu être gardée (place sur le téléphone ?)."); fini(); return; }
+        cache[nom] = d;
+        // qualité : sur une copie grise de 256 px de large
+        var w = 256, h = Math.max(2, Math.round(256 * c.height / c.width)), g = document.createElement("canvas"); g.width = w; g.height = h;
+        var x = g.getContext("2d"); x.drawImage(c, 0, 0, w, h);
+        var px = x.getImageData(0, 0, w, h).data, gris = new Float32Array(w * h);
+        for (var k = 0; k < w * h; k++) gris[k] = (0.2126 * px[4 * k] + 0.7152 * px[4 * k + 1] + 0.0722 * px[4 * k + 2]) / 255;
+        S.photos.push({ id: id, nom: nom, w: c.width, h: c.height, focale: f35 ? f35 / 43.27 * Math.hypot(c.width, c.height) : 0, q: P.qualite(gris, w, h), mur: null, coins: null, objets: [], date: Date.now() });
+        fini();
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); alert("Cette image n'a pas pu être ouverte."); fini(); };
+      im.src = url;
+    };
+    lecteur.onerror = function () { alert("Cette image n'a pas pu être lue."); fini(); };
+    lecteur.readAsArrayBuffer(f);
+  }
+
+  // ------------------------------------------------------------ 3. pointer sur une photo : les coins du mur, puis les objets
+  var outil = null, trace = null, poignee = null;
+  // Reconnaissance par Claude : seulement dans l'appli Android (pont AplombVision), et seulement si l'utilisateur l'a réglée.
+  var visionEnCours = null;
+  // La clé personnelle est rangée dans l'espace d'essai : sans elle, on ne propose pas ce qui ne marcherait pas.
+  function visionPrete() { var v = etatVision(); return !!(v && v.pret); }
+  function etatVision() { try { return window.AplombVision ? JSON.parse(AplombVision.etat()) : null; } catch (e) { return null; } }
+  function centimes(micro) { var c = micro / 10000; return (c < 0.01 ? "moins de 0,01" : c.toFixed(c < 1 ? 2 : 1).replace(".", ",")) + " centime" + (c >= 2 ? "s" : ""); }
+  function reconnaitre(p, mu, ph) {
+    var v = etatVision(); if (!v) return;
+    if (!v.pret) { alert("Pour l'essayer : Profil > Espace d'essai, avec ta clé Claude."); return; }
+    if (!v.accord) {
+      if (!confirm("La photo de ce mur va partir chez Anthropic pour que Claude la regarde, avec le nom de la pièce et les mesures du mur. Anthropic ne s'en sert pas pour entraîner ses modèles. Le reste de ton plan reste sur le téléphone. D'accord ?")) return;
+      AplombVision.accepter();
+    }
+    visionEnCours = ph.id; ph.iaMessage = null; rendre();
+    AplombVision.analyser(ph.id, ph.nom, P.consignesVision(p, mu, ph, S.quoi), JSON.stringify(P.schemaVision(S.quoi)));
+  }
+  window.aplombVisionFin = function (id, r) {
+    if (visionEnCours === id) visionEnCours = null;
+    var ph = S.photos.filter(function (x) { return x.id === id; })[0]; if (!ph) return;
+    if (!r || !r.ok) { ph.iaMessage = { alerte: true, texte: (r && r.erreur) || "Ça n'a pas marché." }; garder(); rendre(); return; }
+    var lu = P.lireVision(r.reponse, ph, S.quoi);
+    if (!lu.ok) { ph.iaMessage = { alerte: true, texte: lu.erreur }; garder(); rendre(); return; }
+    ph.objets = (ph.objets || []).concat(lu.objets);
+    if (lu.matieres.sol || lu.matieres.murs) ph.iaMatieres = lu.matieres;
+    var t = lu.objets.length ? "Claude propose " + lu.objets.length + " objet" + (lu.objets.length > 1 ? "s" : "") + " (en pointillés) : garde ou retire chacun." : "Claude n'a rien repéré de plus sur ce mur.";
+    if (lu.doublons) t += " " + lu.doublons + " déjà pointé" + (lu.doublons > 1 ? "s" : "") + ".";
+    if (lu.ecartes) t += " " + lu.ecartes + " écarté" + (lu.ecartes > 1 ? "s" : "") + " (pas sur ce mur, ou réponse inutilisable).";
+    if (lu.matieres.sol || lu.matieres.murs) t += " Matières vues : " + [lu.matieres.sol && "sol " + Rl.SOLS[lu.matieres.sol].toLowerCase(), lu.matieres.murs && "mur " + Rl.MURS[lu.matieres.murs].toLowerCase()].filter(Boolean).join(", ") + " (à confirmer dans l'analyse).";
+    if (lu.remarque) t += " Claude : « " + lu.remarque + " »";
+    t += " Coût : " + centimes(r.cout || 0) + " de dollar.";
+    ph.iaMessage = { texte: t };
+    garder(); rendre();
+  };
+  function ecranPointer(p) {
+    var ph = S.photos.filter(function (x) { return x.id === S.courante; })[0];
+    if (!ph || ph.mur == null || ph.mur < 0) { S.etape = "photos"; return ecranPhotos(p); }
+    var mu = Lg.murs(p)[ph.mur]; if (!mu) { ph.mur = null; S.etape = "photos"; return ecranPhotos(p); }   // le plan a changé : « À ranger »
+    if (!ph.coins) ph.coins = [[ph.w * 0.12, ph.h * 0.82], [ph.w * 0.88, ph.h * 0.82], [ph.w * 0.88, ph.h * 0.18], [ph.w * 0.12, ph.h * 0.18]], ph.coinsProvisoires = true;
+    var h = "<h2>Mur " + mu.lettre + " · " + Lg.fmt(mu.long / 100, 2) + " m</h2>";
+    if (ph.coinsProvisoires) h += nico("Fais glisser les 4 ronds jaunes sur les coins du mur : en bas à gauche et à droite au ras du sol, en haut au ras du plafond. Si un coin est caché par un meuble, mets le rond là où il serait.");
+    else h += '<p class="note">Choisis ce que tu montres, puis trace un cadre autour (ou touche l\'endroit, pour une prise ou un interrupteur).</p>';
+    h += '<div id="toile"><img id="img" alt=""><svg id="calque"></svg></div>';
+    if (ph.coinsProvisoires) h += '<div class="actions">' + bouton("Les coins sont en place", function () { delete ph.coinsProvisoires; outil = null; garder(); rendre(); }, "plein") + "</div>";
+    else {
+      // Claude d'abord (s'il est réglé) : il repère, tu vérifies ; sinon, tu pointes toi-même
+      if (visionPrete()) {
+        if (visionEnCours === ph.id) h += '<p class="note">Claude regarde la photo… (quelques secondes)</p>';
+        else h += '<div class="actions">' + bouton("Reconnaître les objets avec Claude", function () { reconnaitre(p, mu, ph); }) + "</div>";
+        if (ph.iaMessage) h += '<p class="note' + (ph.iaMessage.alerte ? " alerte" : "") + '">' + E(ph.iaMessage.texte) + "</p>";
+      }
+      var fams = [["ouvertures", "Portes et fenêtres"], ["equipements", "Équipements fixes"], ["meubles", "Meubles"]];
+      fams.forEach(function (f) {
+        if (!S.quoi[f[0]]) return;
+        h += '<p class="famille">' + f[1] + '</p><div class="puces">' + P.objets().filter(function (o) { return o.quoi === f[0]; }).map(function (o) {
+          return bouton(E(o.nom), function () { outil = outil === o.k ? null : o.k; rendre(); }, outil === o.k ? "actif" : "leger");
+        }).join("") + "</div>";
+      });
+      if (!S.quoi.ouvertures && !S.quoi.equipements && !S.quoi.meubles) h += '<p class="note">Tu as choisi de ne retrouver que les longueurs ou les couleurs : les coins suffisent.</p>';
+      h += '<ul class="objets">' + (ph.objets || []).map(function (o, i) {
+        var d = P.objet(o.type), nom = (i + 1) + ". " + E(d ? d.nom : o.type);
+        var retirer = bouton("Retirer", function () { ph.objets = ph.objets.filter(function (x) { return x !== o; }); garder(); rendre(); });
+        if (!o.aVoir) return "<li><span>" + nom + (o.ia ? "<small>repéré par Claude, gardé</small>" : "") + "</span>" + retirer + "</li>";
+        return '<li class="avoir"><span>' + nom + "<small>proposé par Claude, confiance " + E(o.confiance || "basse") + (o.detail ? " · " + E(o.detail) : "") + "</small></span>" +
+          bouton("Garder", function () { delete o.aVoir; garder(); rendre(); }, "plein") + retirer + "</li>";
+      }).join("") + "</ul>";
+      var aVoir = (ph.objets || []).filter(function (o) { return o.aVoir; });
+      if (aVoir.length) h += '<p class="note">Ce que tu n\'as pas gardé ne compte pas dans l\'analyse. Mal placé ? Retire-le et trace-le toi-même.</p>' +
+        (aVoir.length > 1 ? '<div class="actions">' + bouton("Garder les " + aVoir.length + " propositions", function () { aVoir.forEach(function (o) { delete o.aVoir; }); garder(); rendre(); }) + "</div>" : "");
+      h += '<div class="actions">' + bouton("Replacer les coins du mur", function () { ph.coinsProvisoires = true; garder(); rendre(); }) + "</div>";
+    }
+    pied.innerHTML = bouton("<i class=pic-retour></i> Mes photos", function () { finirPhoto(ph); aller("photos"); }, "leger") + (ph.coinsProvisoires ? "" : bouton("Analyser", function () { finirPhoto(ph); aller("analyse"); }, "plein"));
+    return h;
+  }
+  function finirPhoto(ph) {
+    outil = null;
+    // couleurs et matières : lues sur le mur redressé (hors de ce qui est pointé dessus)
+    if (S.quoi.matieres && ph.coins && !ph.coinsProvisoires) {
+      try {
+        var im = document.getElementById("img");
+        if (im && im.complete && im.naturalWidth) {
+          var r = Rl.analyser(im, { coins: ph.coins, elements: (ph.objets || []).filter(function (o) { return o.pts.length === 4; }) });
+          ph.couleurs = r;
+        }
+      } catch (e) { ph.couleurs = null; }
+    }
+    garder();
+  }
+  function apresRendrePointer() {
+    var ph = S.photos.filter(function (x) { return x.id === S.courante; })[0]; if (!ph) return;
+    var im = document.getElementById("img"), svg = document.getElementById("calque"), toile = document.getElementById("toile");
+    im.src = image(ph);
+    svg.setAttribute("viewBox", "0 0 " + ph.w + " " + ph.h); svg.setAttribute("preserveAspectRatio", "none");
+    var k = function () { return ph.w / toile.clientWidth; };
+    function dessiner() {
+      var e = ph.w / 300, s = "";
+      if (ph.coins) {
+        s += '<polygon points="' + ph.coins.map(function (c) { return c[0] + "," + c[1]; }).join(" ") + '" fill="rgba(255,201,60,.10)" stroke="#FFC93C" stroke-width="' + (1.5 * e) + '"/>';
+        (ph.objets || []).forEach(function (o, i) {
+          var d = P.objet(o.type), c = d && d.quoi === "meubles" ? "#8FB3FF" : d && d.quoi === "equipements" ? "#FF8A65" : "#FFFFFF";
+          var tir = o.aVoir ? ' stroke-dasharray="' + (6 * e) + " " + (4 * e) + '"' : "";
+          if (o.pts.length === 1) s += '<circle cx="' + o.pts[0][0] + '" cy="' + o.pts[0][1] + '" r="' + (5 * e) + '" fill="' + (o.aVoir ? "none" : c) + '" stroke="' + (o.aVoir ? c : "#000") + '" stroke-width="' + (o.aVoir ? 2 * e : e) + '"' + tir + "/>";
+          else s += '<polygon points="' + o.pts.map(function (q) { return q[0] + "," + q[1]; }).join(" ") + '" fill="none" stroke="' + c + '" stroke-width="' + (2 * e) + '"' + tir + "/>";
+          s += '<text x="' + (o.pts[0][0] + 4 * e) + '" y="' + (o.pts[0][1] - 4 * e) + '" font-size="' + (12 * e) + '" font-weight="700" fill="' + c + '" stroke="#000" stroke-width="' + (0.4 * e) + '">' + (i + 1) + "</text>";
+        });
+        if (ph.coinsProvisoires) ph.coins.forEach(function (c, i) {
+          s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + (9 * e) + '" fill="rgba(255,201,60,.35)" stroke="#FFC93C" stroke-width="' + (2 * e) + '"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + (1.6 * e) + '" fill="#FFC93C"/>';
+          s += '<text x="' + (c[0] + 11 * e) + '" y="' + (c[1] + (i < 2 ? 14 : -8) * e) + '" font-size="' + (11 * e) + '" font-weight="700" fill="#FFC93C">' + ["sol gauche", "sol droit", "plafond droit", "plafond gauche"][i] + "</text>";
+        });
+      }
+      if (trace) s += '<rect x="' + Math.min(trace.a[0], trace.b[0]) + '" y="' + Math.min(trace.a[1], trace.b[1]) + '" width="' + Math.abs(trace.b[0] - trace.a[0]) + '" height="' + Math.abs(trace.b[1] - trace.a[1]) + '" fill="rgba(255,255,255,.15)" stroke="#FFFFFF" stroke-width="' + (2 * e) + '" stroke-dasharray="' + (6 * e) + " " + (4 * e) + '"/>';
+      svg.innerHTML = s;
+    }
+    function pos(ev) { var r = toile.getBoundingClientRect(); return [(ev.clientX - r.left) * ph.w / r.width, (ev.clientY - r.top) * ph.h / r.height]; }
+    toile.addEventListener("pointerdown", function (ev) {
+      var q = pos(ev);
+      try { toile.setPointerCapture(ev.pointerId); } catch (e) { }
+      if (ph.coinsProvisoires) {
+        var best = -1, bd = 1e9; ph.coins.forEach(function (c, i) { var d = Math.hypot(c[0] - q[0], c[1] - q[1]); if (d < bd) { bd = d; best = i; } });
+        if (bd < 40 * k()) { poignee = best; ev.preventDefault(); }
+        return;
+      }
+      if (!outil) return;
+      ev.preventDefault();
+      trace = { a: q, b: q };
+      dessiner();
+    });
+    toile.addEventListener("pointermove", function (ev) {
+      if (poignee != null) { var q = pos(ev); ph.coins[poignee] = [Math.max(0, Math.min(ph.w, q[0])), Math.max(0, Math.min(ph.h, q[1]))]; dessiner(); ev.preventDefault(); return; }
+      if (trace) { trace.b = pos(ev); dessiner(); ev.preventDefault(); }
+    });
+    function lacher(ev) {
+      // la position du lâcher compte : sur téléphone, les derniers mouvements du doigt arrivent parfois groupés avec lui
+      if (poignee != null) { if (ev) { var q0 = pos(ev); ph.coins[poignee] = [Math.max(0, Math.min(ph.w, q0[0])), Math.max(0, Math.min(ph.h, q0[1]))]; } poignee = null; garder(); dessiner(); return; }
+      if (!trace) return;
+      if (ev) trace.b = pos(ev);
+      var d = P.objet(outil), t = trace; trace = null;
+      var petit = Math.hypot(t.b[0] - t.a[0], t.b[1] - t.a[1]) < 12 * k();
+      var o = { id: Date.now().toString(36), type: outil };
+      if (d.forme === "point" || petit) {
+        if (d.forme !== "point") { dessiner(); alert("Trace un cadre autour de « " + d.nom.toLowerCase() + " » : du coin en haut à gauche au coin en bas à droite."); return; }
+        o.pts = [t.a];
+      } else {
+        var x0 = Math.min(t.a[0], t.b[0]), x1 = Math.max(t.a[0], t.b[0]), y0 = Math.min(t.a[1], t.b[1]), y1 = Math.max(t.a[1], t.b[1]);
+        o.pts = [[x0, y1], [x1, y1], [x1, y0], [x0, y0]];
+      }
+      ph.objets = (ph.objets || []).concat([o]); garder(); rendre();
+    }
+    toile.addEventListener("pointerup", lacher); toile.addEventListener("pointercancel", function () { trace = null; poignee = null; dessiner(); });
+    if (im.complete) dessiner(); else im.addEventListener("load", dessiner);
+    dessiner();
+  }
+
+  // ------------------------------------------------------------ 2 bis. le scan à 360° (Scan.kt pour les photos, scan.js pour les calculs)
+  var Sc = window.Scan;
+  function scanPossible() { try { return !!(window.AplombScan && AplombScan.possible()); } catch (e) { return false; } }
+  // La mesure en marchant (ARCore) : "oui", "installer" (les Services Google Play pour la RA seront proposés), "non".
+  var arConnu = null, arEssais = 0;
+  function arEtat() {
+    if (arConnu) return arConnu;
+    var e = "non"; try { if (window.AplombScan && AplombScan.ar && scanPossible()) e = String(AplombScan.ar()); } catch (x) { e = "non"; }
+    if (e === "attente") {   // Google vérifie le téléphone : on redemande un peu plus tard
+      if (arEssais++ < 12) setTimeout(function () { arConnu = null; var avant = arEtat(); if (avant !== "attente" && avant !== "non" && (S.etape === "scan" || S.etape === "photos")) rendre(); }, 500);
+      return "non";
+    }
+    if (window.AplombScan) arConnu = e;
+    return e;
+  }
+  var choixMur = 0, minuteur = null;
+  // toutes les photos d'un scan : celles des murs, celle du sol, et celles en plus (sol, plafond : pour la 3D, jamais envoyées)
+  function nomsScan(sc) { return Sc.nomsScan(sc); }
+  // Quelques photos du scan (toutes seraient trop : une marche en prend jusqu'à soixante par pièce).
+  function vignettes(sc) {
+    var ph = sc.photos.concat(sc.sol ? [sc.sol] : [], sc.plus || []), n = Math.min(12, ph.length);
+    return '<div class="vignettes">' + ph.slice(0, n).map(function (x) { return '<img alt="" data-img="' + E(x.nom) + '">'; }).join("") + "</div>" + (ph.length > n ? '<p class="note">Et ' + (ph.length - n) + " autres.</p>" : "");
+  }
+  // quoi : « scan », ou « scanRate » (celui qui n'a pas donné de pièce). Ses fichiers partent une fois le carnet écrit, sauf
+  // ceux qu'une autre pièce cite aussi (garder, scan.js).
+  function oublierScan(quoi) {
+    quoi = quoi || "scan"; if (!S[quoi]) return;
+    remplaces.push(S[quoi]); S[quoi] = null;
+  }
+  window.aplombScanFin = function (json) {
+    if (!json) return;   // annulé
+    var sc; try { sc = JSON.parse(json); } catch (e) { alert("Le scan n'a pas pu être lu."); return; }
+    if (sc.marche) {   // en marchant sans rien marquer : la pièce est retrouvée dans les mesures
+      var brut = sc; sc = Marche.pieceSeule(brut, Photos);
+      if (sc.erreur) {   // rien ne se perd : le scan reste dans le carnet, on peut réessayer
+        if (S.scanRate && S.scanRate !== brut) remplaces.push(S.scanRate);
+        brut.erreur = sc.erreur; S.scanRate = brut; aRanger = true; S.etape = "scan"; garder(); rendre(); window.scrollTo(0, 0); return;
+      }
+    }
+    if (S.scanRate) oublierScan("scanRate");   // celui-ci le remplace, ou c'est lui qui a fini par donner la pièce
+    var vieux = S.scan;
+    sc.mur0 = choixMur; S.scan = sc;
+    // mesure en marchant : les longueurs sont là tout de suite, sans Claude
+    if (sc.ar) sc.resultat = { lu: null, pose: Sc.poserAR(piece(), sc) };
+    if (vieux) remplaces.push(vieux);
+    aRanger = true; S.etape = "scan"; garder();
+    rendre(); window.scrollTo(0, 0);
+  };
+  function blocRate() {
+    var r = S.scanRate; if (!r) return "";
+    var touches = r.murs || r.touches || [];   // mises de côté le temps d'un essai sans elles
+    var essai = function (avec) { var b = JSON.parse(JSON.stringify(r)); delete b.erreur; delete b.murs; delete b.touches; if (touches.length) b[avec ? "murs" : "touches"] = touches; window.aplombScanFin(JSON.stringify(b)); };
+    return nico("Je n'ai pas retrouvé la pièce dans ta mesure du " + new Date(r.date).toLocaleDateString("fr-FR") + ". " + E(r.erreur || "") + " Elle est gardée." + (S.scan ? " Celle d'avant aussi." : ""), true) +
+      (touches.length ? Contour.dessin(touches[0]) : "") +
+      '<div class="actions">' + bouton("Réessayer", function () { essai(true); }) + (touches.length ? bouton("Réessayer sans les touches", function () { essai(false); }) : "") +
+      bouton("Jeter cette mesure", function () { if (!confirm("Supprimer cette mesure et ses photos ?")) return; oublierScan("scanRate"); garder(); rendre(); }, "danger") + "</div>";
+  }
+  function scanRange() { try { if (window.AplombScan && AplombScan.range) AplombScan.range(); } catch (e) { } }
+  // Android a fermé l'appli pendant le scan de cette pièce : on le reprend.
+  function reprendreScan() {
+    var x = null; try { x = JSON.parse(window.AplombScan && AplombScan.enAttente ? AplombScan.enAttente() || "null" : "null"); } catch (e) { }
+    if (!x || !x.scan) return;
+    var e = String(x.entree || "").split("|"), seule = /^(ar|marche|toucher)$/.test(e[0]);
+    if ((seule ? e[1] : e[0]) !== pid) return;
+    if (!seule) for (var i = 0; i < 26; i++) if (lettre(i) === e[1]) choixMur = i;
+    if (Sc.reprendre(x, Photos)) window.aplombScanFin(x.scan);
+  }
+  function lancerScan() {
+    if (!scanPossible()) { alert("Le scan se fait dans l'appli Aplomb, sur un téléphone avec un appareil photo."); return; }
+    if (S.scan ? S.scan.ar : methode() === "ar") { choixMur = 0; AplombScan.marcher(pid); }
+    else AplombScan.lancer(pid, lettre(choixMur));
+  }
+  // Marquer les coins soi-même : le secours quand la marche ne retrouve pas les murs (vitres, miroirs, pièce encombrée).
+  function lancerCoins() { if (!scanPossible()) { alert("Le scan se fait dans l'appli Aplomb, sur un téléphone avec un appareil photo."); return; } choixMur = 0; AplombScan.coins(pid); }
+  function methode() { return arEtat() === "non" ? "tour" : (S.methode || "ar"); }
+  function estimation(sc) {   // dollars : images (~2 500 jetons chacune en 1200 × 1600), consignes, puis la réflexion et la réponse
+    var n = sc.photos.length + (sc.sol ? 1 : 0), entree = n * 2600 + 4000;
+    return [entree * 4 / 1e6 + 8000 * 20 / 1e6, entree * 4 / 1e6 + 30000 * 20 / 1e6];
+  }
+  function euros(d) { return d.toFixed(2).replace(".", ",") + " $"; }
+  function generer(p) {
+    var sc = S.scan, v = etatVision();
+    if (!v) { alert("« Générer » se fait dans l'appli Aplomb."); return; }
+    if (!v.pret) { alert("Il faut ta clé Claude : Profil > Espace d'essai."); return; }
+    if (AplombVision.occupe()) { alert("Claude regarde déjà d'autres photos. Attends sa réponse, puis réessaie."); return; }
+    var e = estimation(sc);
+    if (!confirm("Les " + (sc.photos.length + (sc.sol ? 1 : 0)) + " photos " + (sc.ar ? "de la mesure" : "du scan") + " vont partir chez Anthropic pour que Claude (Opus 5.5) les regarde, avec le nom de la pièce et les mesures de ses murs. Anthropic ne s'en sert pas pour entraîner ses modèles. Le reste de ton plan reste sur le téléphone.\n\nClaude réfléchit longtemps : compte 2 à 6 minutes, entre " + euros(e[0]) + " et " + euros(e[1]) + " environ, payés par tes crédits API.\n\nD'accord ?")) return;
+    if (!v.accord) AplombVision.accepter();
+    var id = "scan" + Date.now().toString(36);
+    var liste = sc.photos.map(function (ph, i) { return { nom: ph.nom, etiquette: "Photo " + (i + 1) + (sc.ar ? "" : i ? " (environ " + i * (sc.pas || 30) + "° plus à droite que la photo 1)" : " (face au mur " + lettre(sc.mur0 || 0) + ")") + " :" }; });
+    if (sc.sol) liste.push({ nom: sc.sol.nom, etiquette: sc.ar ? "Photo " + (sc.photos.length + 1) + " (le sol) :" : "Photo du sol, à part (ne la numérote pas) :" });
+    sc.attente = { id: id, t: Date.now() }; sc.erreur = null; garder();
+    AplombVision.generer(id, JSON.stringify(liste), Sc.consignes(p, sc, S.quoi), JSON.stringify(Sc.schema(p, sc, S.quoi)));
+    rendre();
+  }
+  window.aplombGenererFin = function (id, r) {
+    var sc = S.scan; if (!sc || !sc.attente || sc.attente.id !== id) return;
+    sc.attente = null;
+    var p = piece();
+    if (!r || !r.ok) { sc.erreur = (r && r.erreur) || "Ça n'a pas marché."; garder(); rendre(); return; }
+    var lu = Sc.lire(r.reponse, p, sc, S.quoi);
+    if (!lu.ok) { sc.erreur = lu.erreur; garder(); rendre(); return; }
+    var pose = sc.ar ? Sc.poserAR(p, sc) : Sc.poser(p, sc, lu);
+    // (versions 0.85 à 0.90 : des carrés de texture tirés du scan, tex-…, répétés sur les murs. Ils ne servent plus : ils partent.)
+    if (sc.resultat && sc.resultat.textures) remplaces.push({ resultat: { textures: sc.resultat.textures } });
+    sc.resultat = { lu: lu, pose: pose, cout: r.cout || 0, entree: r.entree, sortie: r.sortie, modele: r.modele };
+    garder();
+    aller("scan");
+  };
+  // La pièce en l'état : ses murs, son sol et son plafond reconstruits d'après les photos du scan (etat.js), sans IA,
+  // à voir en 3D. Le calcul se fait à l'ouverture de la vue (une vingtaine de secondes), puis reste gardé dans la pièce.
+  function blocEtat(p) {
+    var Et = window.EtatDesLieux; if (!Et || !Et.possible(p, S)) return "";
+    var E0 = p.etat && Et.aJour(p, S) ? p.etat : null, h = "<h3>La pièce en l'état, en 3D</h3>";
+    if (E0) {
+      var sans = Object.keys(E0.murs).filter(function (i) { return !E0.murs[i].nom; }).map(function (i) { return lettre(+i); });
+      var manque = [].concat(sans.length ? ["mur" + (sans.length > 1 ? "s " : " ") + sans.join(", ")] : [], E0.sol && E0.sol.nom ? [] : ["sol"], E0.plafond && E0.plafond.nom ? [] : ["plafond"]);
+      h += '<p class="note">Les murs, le sol et le plafond sont reconstruits d\'après ces photos, tels qu\'ils étaient ce jour-là.' + (manque.length ? " Pas assez photographié : " + E(manque.join(", ")) + ". Pour les voir, refais le scan en les prenant en photo." : "") + "</p>";
+    } else h += '<p class="note">Je reconstruis les murs, le sol et le plafond d\'après ces photos, tels qu\'ils étaient ce jour-là : rien n\'est inventé, rien n\'est envoyé. Compte une vingtaine de secondes la première fois.</p>';
+    h += '<div class="actions">' + bouton("Voir la pièce en l'état", function () { voir3d("etat"); }) + "</div>";
+    return h + (E0 ? blocObjets(p, E0) : "");
+  }
+  // Les objets placés dans la vue « En l'état » : leur nom, à corriger ou à enlever. La correction reste, même si la vue
+  // est recalculée (etat.js garde ceux qui portent « main »).
+  function blocObjets(p, E0) {
+    var Os = window.ObjetsScan; if (!Os || !S.scan.ar || !E0.forme) return "";
+    var l0 = (E0.objets || []).filter(function (o) { return o.type; }), nomme = l0.some(function (o) { return o.src === "claude"; }), h = "<h3>Les objets dans la pièce</h3>";
+    if (!l0.length) h += '<p class="note">Aucun objet repéré dans les mesures.</p>';
+    else h += '<p class="note">' + (nomme ? "Claude les a nommés, le téléphone les a mesurés." : "Le téléphone a mesuré leur place et leur taille ; leur nom est une supposition.") + " La 3D ne pose que les objets reconnus : confirme ou choisis le nom des autres.</p>";
+    if (!nomme && visionPrete() && !(S.scan.resultat && S.scan.resultat.lu)) h += '<p class="note">Avec « Générer (objets) », Claude les reconnaît sur les photos et en trouve bien plus.</p>';
+    var cles = Object.keys(Os.CATALOGUE);
+    h += '<ul class="bilan">' + l0.map(function (o) {
+      var liste = cles.indexOf(o.type) >= 0 ? cles : [o.type].concat(cles);
+      return '<li><span><select data-objet="' + E(o.id) + '" aria-label="Quel objet ?">' + liste.map(function (k) { var F = Os.fiche(k); return '<option value="' + k + '"' + (k === o.type ? " selected" : "") + ">" + E(k === o.type ? o.nom || F.nom : F.nom) + "</option>"; }).join("") + '</select><br><small class="note">' + [o.w, o.d, o.h].map(function (v) { return Math.round(v); }).join(" × ") + " cm</small></span>" +
+        (o.conf === "basse" || o.estime ? '<span class="marque incertaine">à vérifier</span>' : "") + (o.src === "mesure" ? bouton("C'est bien ça", function () { objetCorrige(o.id, o.type); }) : "") + bouton("Enlever", function () { objetCorrige(o.id, null); }) + "</li>";
+    }).join("") + "</ul>";
+    return h;
+  }
+  function objetCorrige(id, type) {
+    var E1 = piece().etat; if (!E1) return;
+    E1.objets = E1.objets.map(function (o) { return o.id !== id ? o : type ? window.ObjetsScan.changer(o, type) : { id: o.id, main: true, type: null, x: o.x, y: o.y, w: o.w }; });
+    garder(); Lg.enregistrer(l); rendre();
+  }
+  app.addEventListener("change", function (ev) { var s0 = ev.target; if (s0 && s0.dataset && s0.dataset.objet) objetCorrige(s0.dataset.objet, s0.value); });
+  var fenetre = null;
+  function voir3d(mode) {
+    garder();
+    fenetre = document.createElement("div"); fenetre.className = "fenetre3d";
+    fenetre.innerHTML = '<div class="cadre3d"><div class="tete3d"><b></b><button type="button"><i class=pic-fermer></i> Fermer</button></div><iframe title="Vue 3D"></iframe></div>';
+    fenetre.querySelector("b").textContent = piece().nom;
+    fenetre.querySelector("iframe").src = "3d/logement.html?hote=photos" + (mode === "etat" ? "&mode=etat" : "") + "#" + encodeURIComponent(pid);
+    fenetre.querySelector("button").addEventListener("click", function () { window.fermer3d(); });
+    document.body.appendChild(fenetre);
+  }
+  window.fermer3d = function () { if (!fenetre) return false; fenetre.remove(); fenetre = null; l = Lg.charger(); rendre(); return true; };
+  // la vue 3D range ses changements dans le plan par ici (l'état des lieux de la pièce, les réglages de « Conception »)
+  Lg.ecouter3d(function () { return fenetre && fenetre.querySelector("iframe"); }, {
+    regler: function (id, r) {
+      l = Lg.charger();
+      var q = l.pieces.filter(function (x) { return x.id === id; })[0];
+      if (q && Lg.reglerPiece(q, r)) Lg.enregistrer(l);
+    },
+    meubler: function (id, auto) { garder(); location.href = Lg.pageMeubler(id, auto); }
+  });
+  function ecranScan(p) {
+    var sc = S.scan, ms = Lg.murs(p), h = "";
+    if (minuteur) { clearInterval(minuteur); minuteur = null; }
+    // une réponse arrivée pendant qu'on était ailleurs
+    if (sc && sc.attente && window.AplombVision) {
+      var r0 = ""; try { r0 = AplombVision.resultat(sc.attente.id); } catch (e) { }
+      if (r0) { setTimeout(function () { window.aplombGenererFin(sc.attente.id, JSON.parse(r0)); }, 0); }
+      else if (AplombVision.enCours ? AplombVision.enCours() !== sc.attente.id : !AplombVision.occupe()) { sc.attente = null; sc.erreur = "La demande a été interrompue (appli fermée ?). Relance « Générer »."; garder(); }
+    }
+    if (!sc && arEtat() !== "non") {
+      h += '<div class="choix">' + bouton("<span>En marchant</span><small>le téléphone mesure la pièce en vrais mètres</small>", function () { S.methode = "ar"; garder(); rendre(); }, methode() === "ar" ? "actif" : "leger") +
+        bouton("<span>Sur place, à 360°</span><small>12 photos en tournant sur toi ; mesures estimées</small>", function () { S.methode = "tour"; garder(); rendre(); }, methode() === "tour" ? "actif" : "leger") + "</div>";
+    }
+    if (!sc && methode() === "ar") {
+      h += nico("Marche dans « " + E(p.nom) + " », téléphone en main, et filme les murs du sol au plafond, puis le sol et le plafond. Rien à marquer, aucun mur à nommer : je retrouve les coins, les portes et les fenêtres tout seul. La carte te montre ce qui reste à filmer. Allume la lumière et ouvre les volets.");
+      h += "<h3>Ce que la mesure sait faire</h3><p class=\"note\">Les longueurs sont justes à 5 cm près environ, moins si la pièce est sombre, encombrée, ou s'il y a de grandes vitres ou des miroirs. Ce n'est pas un relevé au mètre ruban : tes mesures passent toujours avant, et rien n'est changé sans que tu le coches.</p>";
+      h += '<div class="actions">' + bouton("Toucher les murs, puis filmer", function () { if (!scanPossible()) return lancerCoins(); choixMur = 0; AplombScan.toucher(pid); }) + '</div><p class="note">Plaque l\'écran contre chaque mur (bouton de volume, ou « Point dans 4 s » à l\'écran dans les coins), dans l\'ordre, puis filme : le contour vient de tes touches.</p>';
+      h += '<div class="actions">' + bouton("Marquer les coins moi-même", lancerCoins) + '</div><p class="note">Plus long, mais juste à 2 ou 3 cm près : tu vises chaque coin au sol, en commençant par celui que tu veux.</p>';
+      h += "<p class=\"note\">La mesure se fait dans le téléphone, avec les Services Google Play pour la RA (ARCore), fournis par Google et soumis à ses règles de confidentialité : aucune photo ne part. Les photos des murs ne partent chez Anthropic que si tu touches ensuite « Générer ».</p>";
+      if (arEtat() === "installer") h += '<p class="note alerte">Au lancement, le téléphone te proposera d\'installer ou de mettre à jour « Services Google Play pour la RA » (gratuit, Play Store).</p>';
+      pied.innerHTML = bouton("<i class=pic-retour></i> Mes photos", function () { aller("photos"); }) + bouton("Lancer la mesure", lancerScan, "plein");
+      return h;
+    }
+    if (sc && sc.ar) return ecranMesure(p, sc);
+    if (!sc) {
+      h += nico("Mets-toi au milieu de « " + E(p.nom) + " », téléphone droit, à hauteur de poitrine. Vise d'abord le mur choisi ci-dessous, puis tourne sur toi vers la droite, sans bouger les pieds : une photo se prend toute seule tous les 30°. Allume la lumière, ouvre les volets, range ce qui traîne par terre.");
+      h += "<h3>Par quel mur commencer ?</h3>" + miniPlan(p, choixMur) + '<div class="puces">' + ms.filter(function (mu) { return !(p.ouverts && p.ouverts[mu.i]); }).map(function (mu) { return bouton("Mur " + mu.lettre, function () { choixMur = mu.i; rendre(); }, choixMur === mu.i ? "actif" : "leger"); }).join("") + "</div>";
+      h += "<h3>Ce que le scan sait faire</h3><p class=\"note\">Les photos restent sur le téléphone tant que tu ne touches pas « Générer ». Ensuite, Claude repère sur les photos les coins de la pièce et les objets ; le téléphone en tire leur place en centimètres, à partir de ta hauteur sous plafond" + (p.hsp || (p.cotes && p.cotes.hauteur === "mesuree") ? " (mesurée)" : " (supposée à " + Math.round(p.hauteur || 250) + " cm : mesure-la pour plus de justesse)") + ". C'est une estimation à quelques centimètres près, pas un relevé au mètre : tes mesures passent toujours avant, et rien n'est changé sans que tu le coches.</p>";
+      pied.innerHTML = bouton("<i class=pic-retour></i> Mes photos", function () { aller("photos"); }) + (scanPossible() ? bouton("Lancer le scan", lancerScan, "plein") : "");
+      if (scanPossible() && !visionPrete()) h += '<p class="note alerte">Lire ce scan est une fonction d\'essai : elle demande une clé Claude personnelle (Profil > Espace d\'essai).</p>';
+      if (!scanPossible()) h += '<p class="note alerte">Le scan se fait dans l\'appli Aplomb, sur un téléphone avec un appareil photo.</p>';
+      return h;
+    }
+    var n = sc.photos.length + (sc.sol ? 1 : 0);
+    h += vignettes(sc);
+    h += '<p class="note">' + sc.photos.length + " photos du tour" + (sc.sol ? " et une du sol" : "") + ", en commençant face au mur " + lettre(sc.mur0 || 0) + " · " + new Date(sc.date).toLocaleDateString("fr-FR") + "</p>";
+    if (sc.attente) {
+      h += '<div class="reflexion">Claude regarde les ' + n + ' photos et réfléchit<b id="chrono">0:00</b><span class="note">Compte 2 à 6 minutes. Tu peux aller ailleurs dans l\'appli : la réponse sera là en revenant.</span></div>';
+      pied.innerHTML = bouton("<i class=pic-retour></i> Mes photos", function () { aller("photos"); });
+      minuteur = setInterval(function () {
+        var el = document.getElementById("chrono"); if (!el || !S.scan || !S.scan.attente) { clearInterval(minuteur); minuteur = null; return; }
+        var s2 = Math.floor((Date.now() - S.scan.attente.t) / 1000); el.textContent = Math.floor(s2 / 60) + ":" + ("0" + s2 % 60).slice(-2);
+      }, 1000);
+      return h;
+    }
+    if (sc.erreur) h += '<p class="note alerte">' + E(sc.erreur) + "</p>";
+    var R = sc.resultat;
+    if (!R) {
+      var e = estimation(sc);
+      h += nico("Le scan est prêt. « Générer » envoie ces photos à Claude (Opus 5.5) qui les regarde ensemble, longuement : coins de la pièce, portes, fenêtres, prises, meubles, matières. Compte quelques minutes et entre " + euros(e[0]) + " et " + euros(e[1]) + " environ.");
+      h += '<div class="actions">' + bouton("Refaire le scan", function () { lancerScan(); }) + bouton("Supprimer le scan", function () { if (!confirm("Supprimer les " + n + " photos du scan ?")) return; oublierScan(); aller("photos"); }, "danger") + "</div>";
+      pied.innerHTML = bouton("<i class=pic-retour></i> Mes photos", function () { aller("photos"); }) + (visionPrete() ? bouton("Générer", function () { generer(p); }, "plein") : "");
+      if (!visionPrete()) h += '<p class="note alerte">Cette analyse est une fonction d\'essai : elle demande une clé Claude personnelle (Profil > Espace d\'essai). Sans clé, place les objets toi-même sur tes photos.</p>';
+      return h;
+    }
+    // le bilan
+    var P0 = R.pose, nObj = R.lu.photos.reduce(function (s3, x) { return s3 + x.objets.length; }, 0);
+    h += "<h3>Ce que Claude a vu</h3><ul class=\"bilan\">";
+    h += "<li><span>Position du téléphone</span>" + (P0.ok ? (P0.sur ? "trouvée" : "approximative") + " <span class=\"marque" + (P0.sur ? "" : " incertaine") + "\">écart " + (Math.round(P0.ecart * 10) / 10).toString().replace(".", ",") + "°</span>" : "non trouvée") + "</li>";
+    h += "<li><span>Coins de la pièce</span>" + P0.coinsVus + " sur " + ms.length + "</li>";
+    h += "<li><span>Objets repérés (toutes photos)</span>" + nObj + "</li>";
+    h += "<li><span>Coût</span>" + centimes(R.cout) + " de dollar</li></ul>";
+    if (P0.erreur) h += '<p class="note alerte">' + E(P0.erreur) + "</p>";
+    if (R.lu.remarque) h += nico("Claude dit : « " + E(R.lu.remarque) + " »");
+    h += "<h3>Vérifier sur les photos</h3><p class=\"note\">En jaune, la pièce telle que je l'ai recalculée ; en blanc, les objets que Claude a repérés. Si le jaune ne tombe pas sur les arêtes des murs, les mesures du scan sont fausses : refais-le.</p>";
+    var i0 = Math.max(0, Math.min(sc.photos.length - 1, S.scanVue || 0));
+    h += '<div id="vue"><img alt="" data-img="' + E(sc.photos[i0].nom) + '" data-scan="' + i0 + '"><svg viewBox="0 0 ' + sc.photos[i0].w + " " + sc.photos[i0].h + '" preserveAspectRatio="none">' + dessinScan(p, sc, i0) + "</svg></div>";
+    h += '<div class="actions" style="justify-content:center">' + bouton("<i class=pic-retour></i>", function () { S.scanVue = (i0 + sc.photos.length - 1) % sc.photos.length; rendre(); }) + '<span class="note" style="align-self:center">Photo ' + (i0 + 1) + " / " + sc.photos.length + "</span>" + bouton("<i class=pic-suivant></i>", function () { S.scanVue = (i0 + 1) % sc.photos.length; rendre(); }) + "</div>";
+    h += blocEtat(p);
+    h += '<div class="actions">' + bouton("Générer à nouveau", function () { generer(p); }) + bouton("Refaire le scan", function () { lancerScan(); }) + bouton("Supprimer le scan", function () { if (!confirm("Supprimer les " + n + " photos du scan et ce que Claude y a vu ? Ce qui a été appliqué au plan reste, la vue « En l'état » déjà reconstruite aussi.")) return; oublierScan(); aller("photos"); }, "danger") + "</div>";
+    pied.innerHTML = bouton("<i class=pic-retour></i> Mes photos", function () { aller("photos"); }) + bouton("Voir les propositions", function () { aller("analyse"); }, "plein");
+    return h;
+  }
+  // Une mesure en marchant (ARCore) : les longueurs sont là sans Claude ; « Générer » ajoute les objets.
+  function ecranMesure(p, sc) {
+    var ms = Lg.murs(p), h = "", R = sc.resultat || (sc.resultat = { lu: null, pose: null });
+    R.pose = Sc.poserAR(p, sc);   // recalée sur le plan d'aujourd'hui (il a pu être corrigé)
+    var P0 = R.pose, n = sc.photos.length + (sc.sol ? 1 : 0), m2 = function (v) { return Lg.fmt(v / 100, 2) + " m"; };
+    if (n) h += vignettes(sc);
+    h += '<p class="note">Mesure en marchant du ' + new Date(sc.date).toLocaleDateString("fr-FR") + " · " + (n ? sc.photos.length + " photo" + (sc.photos.length > 1 ? "s" : "") + " des murs" + (sc.sol ? " et une du sol" : "") : "sans photo") + (sc.plus && sc.plus.length ? " · " + sc.plus.length + " en plus pour la 3D (elles restent sur le téléphone)" : "") + "</p>";
+    if (sc.attente) {
+      h += '<div class="reflexion">Claude regarde les ' + n + ' photos et réfléchit<b id="chrono">0:00</b><span class="note">Compte 2 à 6 minutes. Tu peux aller ailleurs dans l\'appli : la réponse sera là en revenant.</span></div>';
+      pied.innerHTML = bouton("<i class=pic-retour></i> Mes photos", function () { aller("photos"); });
+      minuteur = setInterval(function () {
+        var el = document.getElementById("chrono"); if (!el || !S.scan || !S.scan.attente) { clearInterval(minuteur); minuteur = null; return; }
+        var s2 = Math.floor((Date.now() - S.scan.attente.t) / 1000); el.textContent = Math.floor(s2 / 60) + ":" + ("0" + s2 % 60).slice(-2);
+      }, 1000);
+      return h;
+    }
+    if (sc.erreur) h += '<p class="note alerte">' + E(sc.erreur) + "</p>";
+    h += "<h3>Ce que le téléphone a mesuré</h3>";
+    if (P0.erreur) h += '<p class="note alerte">' + E(P0.erreur) + "</p>";
+    if (P0.ok) {
+      h += dessinMesure(p, P0, sc) + '<p class="note">En jaune, la pièce mesurée' + (sc.ouvertures && sc.ouvertures.length ? " (en bleu, ses portes et ses fenêtres)" : "") + " ; en pointillés, celle du plan.</p>";
+      if (sc.marche && P0.poses > 1) {
+        if (P0.ambigu) h += nico("La pièce pourrait aussi être posée dans l'autre sens. Regarde les portes sur le dessin : est-ce que tout est à sa place ?");
+        h += '<div class="actions">' + (P0.ambigu ? bouton("Oui, c'est le bon sens", function () { sc.tourOk = true; garder(); rendre(); }) : "") + bouton("Tourner la pièce mesurée", function () { sc.tour = ((sc.tour || 0) + 1) % P0.poses; delete sc.cale; garder(); rendre(); }) + "</div>";
+      }
+      if (P0.autreForme && !P0.horsPlan) h += '<p class="note alerte">La pièce mesurée a ' + sc.coins.length + " coins, celle du plan " + p.coins.length + " : je ne corrige pas ses longueurs. « En l'état » la montre telle que mesurée. Pour refaire le plan d'après la mesure : Mon plan, Scanner, Le logement (même pour une seule pièce).</p>";
+      h += '<ul class="bilan">';
+      ms.forEach(function (mu) {
+        var x = P0.longueurs[mu.i]; if (!x) return;
+        var pareil = Math.abs(x.L - mu.long) < Math.max(sc.marche ? 6 : 3, mu.long * 0.01);
+        h += "<li><span>Mur " + mu.lettre + "</span>" + m2(x.L) + ' <span class="marque' + (pareil ? "" : " incertaine") + '">' + (pareil ? "comme le plan" : "plan : " + m2(mu.long)) + "</span></li>";
+      });
+      if (P0.hauteur) h += "<li><span>Hauteur sous plafond</span>" + m2(P0.hauteur) + ' <span class="marque">plan : ' + m2(p.hauteur || 250) + "</span></li>";
+      if (sc.marche) h += "<li><span>Surface</span>" + Lg.fmt(P0.aire / 1e4, 1) + ' m² <span class="marque">plan : ' + Lg.fmt(Lg.surfaceSol(p), 1) + " m²</span></li></ul>";
+      else h += "<li><span>Vérification</span>" + (P0.fermeture != null ? "premier coin retrouvé à " + (P0.fermeture < 1 ? "moins de 1" : Math.round(P0.fermeture)) + " cm" : "premier coin pas revisé") + "</li></ul>";
+    }
+    var vision = etatVision();
+    if (!sc.photos.length) h += '<p class="note">Cette mesure n\'a pas de photos des murs : pour les portes, les fenêtres, les prises et la vue 3D « En l\'état », refais-la en prenant les photos, ou pointe-les sur tes propres photos.</p>';
+    else if (!R.lu) {
+      var e = estimation(sc);
+      h += nico("Les mesures sont prêtes : « Voir les propositions ». Pour les prises, les fenêtres, les meubles et les objets posés dans la pièce (outils, matériaux), « Générer » envoie les " + n + " photos à Claude (Opus 5.5), qui les regarde ensemble. Compte quelques minutes et entre " + euros(e[0]) + " et " + euros(e[1]) + " environ." + (vision ? "" : " « Générer » se fait dans l'appli Aplomb, avec ta clé Claude."));
+    } else {
+      var nObj = R.lu.photos.reduce(function (s3, x) { return s3 + x.objets.length; }, 0) + (R.lu.poses || []).reduce(function (s3, x) { return s3 + x.length; }, 0);
+      h += "<h3>Ce que Claude a vu</h3><ul class=\"bilan\"><li><span>Objets repérés (toutes photos)</span>" + nObj + "</li>";
+      h += "<li><span>Coût</span>" + centimes(R.cout || 0) + " de dollar</li></ul>";
+      if (R.lu.remarque) h += nico("Claude dit : « " + E(R.lu.remarque) + " »");
+    }
+    if (P0.ok && sc.photos.length) {
+      h += "<h3>Vérifier sur les photos</h3><p class=\"note\">En jaune, les arêtes de la pièce mesurée" + (R.lu ? " ; en blanc, les objets que Claude a repérés" : "") + ". Si le jaune ne tombe pas sur les arêtes des murs, la mesure a bougé : refais-la.</p>";
+      var i0 = Math.max(0, Math.min(sc.photos.length - 1, S.scanVue || 0));
+      h += '<div id="vue"><img alt="" data-img="' + E(sc.photos[i0].nom) + '" data-scan="' + i0 + '"><svg viewBox="0 0 ' + sc.photos[i0].w + " " + sc.photos[i0].h + '" preserveAspectRatio="none">' + dessinScan(p, sc, i0) + "</svg></div>";
+      h += '<div class="actions" style="justify-content:center">' + bouton("<i class=pic-retour></i>", function () { S.scanVue = (i0 + sc.photos.length - 1) % sc.photos.length; rendre(); }) + '<span class="note" style="align-self:center">Photo ' + (i0 + 1) + " / " + sc.photos.length + "</span>" + bouton("<i class=pic-suivant></i>", function () { S.scanVue = (i0 + 1) % sc.photos.length; rendre(); }) + "</div>";
+    }
+    if (P0.ok) h += blocEtat(p);
+    h += '<div class="actions">' + (sc.photos.length && vision ? bouton(R.lu ? "Générer à nouveau" : "Générer (objets)", function () { generer(p); }) : "") + bouton("Refaire la mesure", function () { lancerScan(); }) +
+      bouton("Supprimer la mesure", function () { if (!confirm("Supprimer cette mesure" + (n ? " et ses " + n + " photos" : "") + " ? Ce qui a été appliqué au plan reste, la vue « En l'état » déjà reconstruite aussi.")) return; oublierScan(); aller("photos"); }, "danger") + "</div>";
+    pied.innerHTML = bouton("<i class=pic-retour></i> Mes photos", function () { aller("photos"); }) + (P0.ok ? bouton("Voir les propositions", function () { aller("analyse"); }, "plein") : "");
+    return h;
+  }
+  // La pièce mesurée (jaune) sur celle du plan (pointillés), avec la longueur mesurée de chaque mur.
+  function dessinMesure(p, P0, sc) {
+    var ms = Lg.murs(p), mes = (P0.forme || P0.coins).map(function (c) { return [c.x, c.y]; }), plan = p.coins.map(function (c) { return [c.x, c.y]; }), tous = mes.concat(plan);
+    var xs = tous.map(function (c) { return c[0]; }), ys = tous.map(function (c) { return c[1]; });
+    var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys), W = Math.max.apply(null, xs) - x0 || 1, H = Math.max.apply(null, ys) - y0 || 1;
+    var k = Math.min(250 / W, 170 / H), ox = 34, oy = 26, X = function (x) { return (ox + (x - x0) * k).toFixed(1); }, Y = function (y) { return (oy + (y - y0) * k).toFixed(1); };
+    var pts = function (l) { return l.map(function (c) { return X(c[0]) + "," + Y(c[1]); }).join(" "); };
+    var h = '<svg class="mini" role="img" aria-label="' + E("La pièce mesurée, posée sur le plan. " + Lg.decrire(p)) + '" width="' + Math.round(W * k + 68) + '" height="' + Math.round(H * k + 52) + '" viewBox="0 0 ' + Math.round(W * k + 68) + " " + Math.round(H * k + 52) + '">';
+    h += '<polygon points="' + pts(mes) + '" fill="var(--surface)" stroke="#E3A600" stroke-width="3" stroke-linejoin="round"/>';
+    h += '<polygon points="' + pts(plan) + '" fill="none" stroke="var(--texte2)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    if (P0.forme) ((sc && sc.ouvertures) || []).forEach(function (o) {
+      var a = mes[o.cote], b = mes[(o.cote + 1) % mes.length]; if (!a || !b) return;
+      var c = Sc.versPlan(P0.pose.c, [o.c[0] * 100, o.c[1] * 100, 0]).map(function (v, k) { return v + (k ? P0.pose.ty : P0.pose.tx); }), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / L * o.larg / 2, uy = (b[1] - a[1]) / L * o.larg / 2;
+      h += '<line x1="' + X(c[0] - ux) + '" y1="' + Y(c[1] - uy) + '" x2="' + X(c[0] + ux) + '" y2="' + Y(c[1] + uy) + '" stroke="#2F6FB5" stroke-width="' + (o.type === "fenetre" ? 4 : 7) + '"/>';
+    });
+    ms.forEach(function (mu) {
+      var a = plan[mu.i], b = plan[(mu.i + 1) % plan.length], x = P0.longueurs[mu.i];
+      var mx = +X((a[0] + b[0]) / 2) + mu.nx * 22, my = +Y((a[1] + b[1]) / 2) + mu.ny * 16;
+      h += '<text x="' + mx.toFixed(1) + '" y="' + (my + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--texte)">' + mu.lettre + (x ? " · " + Lg.fmt(x.L / 100, 2) : "") + "</text>";
+    });
+    return h + "</svg>";
+  }
+  // Une photo du scan : la pièce recalculée (arêtes au sol, au plafond, coins) et les cadres des objets.
+  function dessinScan(p, sc, i) {
+    var R = sc.resultat, ph = sc.photos[i], cam = Sc.camera(ph, R.pose.pose), H = R.pose.hauteur || p.hauteur || 250, h = "";
+    var n = p.coins.length, s = R.pose.pose.s || 1, G = { x: 0, y: 0 };
+    p.coins.forEach(function (c) { G.x += c.x / n; G.y += c.y / n; });
+    var cs = R.pose.forme ? R.pose.forme.map(function (c) { return [c.x, c.y]; }) : p.coins.map(function (c, k) { var m = R.pose.coins && R.pose.coins[k]; return m ? [m.x, m.y] : [G.x + s * (c.x - G.x), G.y + s * (c.y - G.y)]; });
+    var ligne = function (A, B) {   // découpée en morceaux : une ligne droite en 3D reste droite, mais un bout peut être derrière
+      var pts = [];
+      for (var t = 0; t <= 1.0001; t += 0.05) { var q = Sc.projeter(cam, [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t]); pts.push(q ? q[0].toFixed(1) + "," + q[1].toFixed(1) : null); }
+      var out = "", cur = [];
+      pts.concat([null]).forEach(function (q) { if (q) cur.push(q); else { if (cur.length > 1) out += '<polyline points="' + cur.join(" ") + '" fill="none" stroke="#FFC93C" stroke-width="' + ph.w / 300 + '"/>'; cur = []; } });
+      return out;
+    };
+    for (var k = 0; k < cs.length; k++) {
+      var a = cs[k], b = cs[(k + 1) % cs.length];
+      if (!R.pose.forme && p.ouverts && p.ouverts[k]) continue;
+      h += ligne([a[0], a[1], 0], [b[0], b[1], 0]) + ligne([a[0], a[1], H], [b[0], b[1], H]) + ligne([a[0], a[1], 0], [a[0], a[1], H]);
+    }
+    (R.lu && R.lu.photos[i] ? R.lu.photos[i].objets : []).forEach(function (o) {
+      var b = o.box, w = ph.w / 400;
+      h += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + (b[2] - b[0]) + '" height="' + Math.max(1, b[3] - b[1]) + '" fill="none" stroke="#fff" stroke-width="' + w + '"' + (o.coupe || o.coupeBas || o.coupeHaut ? ' stroke-dasharray="' + 4 * w + " " + 3 * w + '"' : "") + "/>";
+      h += '<text x="' + (b[0] + 2 * w) + '" y="' + (b[1] - 3 * w) + '" fill="#fff" font-size="' + ph.w / 34 + '" font-weight="700" stroke="#000" stroke-width="' + w / 2 + '" paint-order="stroke">' + E(o.def.nom) + "</text>";
+    });
+    return h;
+  }
+
+  // ------------------------------------------------------------ 4. l'analyse : des propositions, avant → après
+  var analyse = null;
+  var GROUPES = [["geometrie", "Corrections du plan"], ["ajout", "À ajouter"], ["modif", "À modifier"], ["suppr", "À supprimer ?"], ["matiere", "Couleurs et matières"]];
+  var CONF = { observee: "observé", estimee: "estimé", incertaine: "incertain" };
+  function ecranAnalyse(p) {
+    l = Lg.charger(); p = piece();
+    analyse = P.analyser(l, p, S);
+    var A = analyse, h = "";
+    if (A.alertes.length) h += nico("Certaines photos posent problème :<ul>" + A.alertes.map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + "</ul>", true);
+    if (A.manques.length) h += nico("Pour aller plus loin, il me faudrait :<ul>" + A.manques.map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + "</ul>");
+    if (!A.propositions.length) {
+      h += '<p class="note">Rien à changer : ce que montrent les photos correspond à ton plan.</p>';
+      pied.innerHTML = bouton("<i class=pic-retour></i> Mes photos", function () { aller("photos"); }, "plein");
+      return h;
+    }
+    h += '<p class="note">Coche ce que tu acceptes. <b>Observé</b> : pointé sur une photo nette, mur redressé. <b>Estimé</b> : déduit d\'une échelle ou d\'une couleur sous un éclairage inconnu. <b>Incertain</b> : à vérifier (décoché).</p>';
+    h += '<div class="actions">' + bouton("Tout cocher", function () { A.propositions.forEach(function (x) { if (x.possible) x.coche = true; }); dessinerProps(); }) + bouton("Tout décocher", function () { A.propositions.forEach(function (x) { x.coche = false; }); dessinerProps(); }) + "</div>";
+    h += '<div id="props"></div>';
+    pied.innerHTML = bouton("<i class=pic-retour></i> Mes photos", function () { aller("photos"); }) + bouton("Appliquer", function () { appliquer(); }, "plein", ' id="appliquer"');
+    return h;
+  }
+  function dessinerProps() {
+    var el = document.getElementById("props"); if (!el || !analyse) return;
+    var h = "";
+    GROUPES.forEach(function (g) {
+      var ps = analyse.propositions.filter(function (x) { return x.groupe === g[0]; }); if (!ps.length) return;
+      h += "<h3>" + g[1] + "</h3>";
+      ps.forEach(function (x) {
+        var i = analyse.propositions.indexOf(x), teinte = function (c) { return c ? '<i class="teinte" style="background:' + E(c) + '"></i>' : ""; };
+        h += '<label class="prop' + (x.possible ? "" : " impossible") + '"><input type="checkbox" data-p="' + i + '"' + (x.coche ? " checked" : "") + (x.possible ? "" : " disabled") + '><span class="corps"><span class="titre">' + E(x.titre) + '</span><span class="marque ' + x.conf + '">' + CONF[x.conf] + "</span>" +
+          '<div class="av">' + (x.avant && x.avant !== "—" ? "<s>" + teinte(x.couleur && x.couleur[0]) + E(x.avant) + "</s> → " : "") + teinte(x.couleur && x.couleur[1]) + E(x.apres) + "</div>" +
+          (x.note ? '<div class="nt">' + E(x.note) + (x.dejaRefusee ? " · refusée la dernière fois" : "") + "</div>" : "") +
+          (x.apercu ? '<div class="actions">' + x.apercu.map(function (n) { var d = image({ nom: n }); return d ? '<img alt="" src="' + d + '" style="width:56px;height:56px;border-radius:4px;border:1px solid var(--trait)">' : ""; }).join("") + "</div>" : "") + "</span></label>";
+      });
+    });
+    el.innerHTML = h;
+    el.querySelectorAll("[data-p]").forEach(function (c) { c.addEventListener("change", function () { analyse.propositions[+c.getAttribute("data-p")].coche = c.checked; compter(); }); });
+    compter();
+  }
+  function compter() { var b = document.getElementById("appliquer"); if (!b || !analyse) return; var n = analyse.propositions.filter(function (x) { return x.coche && x.possible; }).length; b.textContent = n ? "Appliquer (" + n + ")" : "Tout refuser"; }
+  function appliquer() {
+    var A = analyse; if (!A) return;
+    l = Lg.charger();
+    A.propositions.forEach(function (x) { if (!x.coche) S.refus[x.cle] = true; else delete S.refus[x.cle]; });
+    var r;
+    try { r = P.appliquer(l, pid, A.propositions); }
+    catch (e) { alert("Les changements n'ont pas pu être appliqués : rien n'a été modifié. (" + (e && e.message) + ")"); l = Lg.charger(); return; }
+    if (!r.ok) { alert(r.erreur || "Rien n'a pu être appliqué."); return; }
+    Lg.enregistrer(l);
+    S.applique.push({ t: Date.now(), faits: r.faits });
+    S.dernier = r.faits; S.laisses = r.laisses || []; aller("applique");
+  }
+  function ecranApplique(p) {
+    var f = S.dernier || [];
+    var h = nico(f.length ? "C'est fait : " + f.length + " changement" + (f.length > 1 ? "s" : "") + " sur « " + E(p.nom) + " ». L'état d'avant est gardé dans l'historique de Mon plan si tu veux revenir en arrière." : "Rien n'a été changé. Je ne te reproposerai pas ce que tu as refusé, sauf si de nouvelles photos disent autre chose.");
+    if (f.length) h += '<ul class="note">' + f.map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + "</ul>";
+    if ((S.laisses || []).length) h += '<p class="note"><b>Pas appliqué</b> : ' + S.laisses.map(E).join(". ") + ". Remesure au mètre si tu as un doute.</p>";
+    h += '<div class="actions"><a class="bouton plein" href="maison.html?piece=' + encodeURIComponent(pid) + '">Voir dans Mon plan</a><a class="bouton" href="agencement.html?piece=' + encodeURIComponent(pid) + '">Aménager la pièce</a></div>';
+    h += "<h3>Tes photos</h3><p class=\"note\">Garde-les pour compléter plus tard (une nouvelle analyse ne repropose que ce qui a changé), ou supprime-les.</p>";
+    h += '<div class="actions">' + bouton("Ajouter des photos", function () { aller("photos"); }) + bouton("Supprimer les photos de cette pièce", function () {
+      if (!confirm("Supprimer les " + S.photos.length + " photos de « " + p.nom + " » et ce que tu y as pointé ? Ce qui a été appliqué au plan reste.")) return;
+      S.photos.forEach(function (ph) { Photos.supprimer(ph.nom); }); S.photos = []; aller("photos");
+    }, "danger") + "</div>";
+    pied.innerHTML = "";
+    return h;
+  }
+
+  // ------------------------------------------------------------ l'écran
+  function rendre() {
+    actions = [];
+    var p = piece();
+    if (!p) { app.innerHTML = '<p class="note">Cette pièce n\'existe plus.</p><p><a class="bouton" href="maison.html">Mon plan</a></p>'; pied.innerHTML = ""; return; }
+    if (!p.derive) {
+      app.innerHTML = nico("Pour affiner une pièce avec des photos, ton plan doit d'abord être assemblé dans « Mon plan » (les murs partagés entre les pièces).") + '<p><a class="bouton plein" href="maison.html">Ouvrir Mon plan</a></p>'; pied.innerHTML = ""; return;
+    }
+    document.getElementById("titre").textContent = "Photos · " + p.nom;
+    if (P.rattacher(p, S)) garder();   // le plan a pu changer depuis : chaque photo retrouve son mur
+    var h = S.etape === "photos" ? ecranPhotos(p) : S.etape === "scan" ? blocRate() + ecranScan(p) : S.etape === "pointer" ? ecranPointer(p) : S.etape === "analyse" ? ecranAnalyse(p) : S.etape === "applique" ? ecranApplique(p) : ecranAccueil(p);
+    app.innerHTML = h;
+    app.querySelectorAll("[data-quoi]").forEach(function (c) { c.addEventListener("change", function () { S.quoi[c.getAttribute("data-quoi")] = c.checked; garder(); }); });
+    if (S.etape === "photos") apresRendrePhotos();
+    if (S.etape === "scan") app.querySelectorAll("[data-img]").forEach(function (im) { var d = image({ nom: im.getAttribute("data-img") }); if (d) im.src = d; });
+    if (S.etape === "pointer") apresRendrePointer();
+    if (S.etape === "analyse") dessinerProps();
+  }
+  // Retour : d'abord l'étape précédente, puis la page d'avant (bouton de l'appli comme bouton de la page)
+  window.aplombRetour = function () {
+    if (window.fermer3d()) return true;
+    if (S.etape === "pointer") { var ph = S.photos.filter(function (x) { return x.id === S.courante; })[0]; if (ph) finirPhoto(ph); aller("photos"); return true; }
+    if (S.etape === "analyse" || S.etape === "applique" || S.etape === "scan") { aller("photos"); return true; }
+    if (S.etape === "photos") { aller("accueil"); return true; }
+    return false;
+  };
+  document.getElementById("retour").addEventListener("click", function () { if (!window.aplombRetour()) { if (history.length > 1) history.back(); else location.href = "maison.html?piece=" + encodeURIComponent(pid); } });
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) { l = Lg.charger(); rendre(); } });
+  window.PhotosPage = { etat: function () { return S; }, rendre: rendre, analyse: function () { return analyse; }, appliquer: appliquer, garder: garder };
+  rendre();
+  reprendreScan();
+})();
+</script>
+</body>
+</html>

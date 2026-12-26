@@ -1,0 +1,2 @@
+// Fabriqué par 3d/schemas (Blender) : ne pas modifier à la main.
+Aplomb3D.definir("../schemas/plafond_vis", {"id":"plafond_vis","legende":"La vis TTPC.","vue":{"az":-108.4,"el":25.4,"cible":[-0.0004,-0.0007,0.0034],"l":0.048,"h":0.036,"fov":20.4},"taille_image":[600,450],"ombre":true,"pieces":[{"id":"vis_longue","m":[0.0680151,-0.9976842,0.0,-0.0026869,0.9976841,0.0680151,-0.0,0.0002834,0.0,0.0,0.9999999,0.0],"o":[1]}],"centre":[0.0,-0.0,0.0043],"taille":0.0365});

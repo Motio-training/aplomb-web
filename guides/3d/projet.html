@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ton projet à tes mesures</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #F5F3EE; color: #222420; font-family: Manrope, system-ui, Roboto, sans-serif; overflow: hidden; }
+  canvas { position: fixed; left: 0; right: 0; top: 0; width: 100%; touch-action: none; display: block; }
+  #toile { height: calc(100% - 150px); }
+  #plan { display: none; background: #fff; height: calc(100% - 150px); }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; height: 134px; padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; background: #F5F3EE; border-top: 1px solid #E2DFD2; }
+  .ligne { display: flex; gap: 6px; overflow-x: auto; }
+  button { font: inherit; font-size: 14px; font-weight: 600; min-height: 48px; padding: 4px 14px; border-radius: 8px; border: 1px solid #E2DFD2; background: #fff; color: #222420; white-space: nowrap; }
+  button.actif { background: #FFC93C; border-color: #FFC93C; }
+  #dit { margin: 0; font-size: 13px; color: #5E6058; min-height: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .msg { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 32px; text-align: center; font-size: 15px; pointer-events: none; }
+  body.photo #toile { height: 100%; } body.photo nav { display: none; }
+</style>
+</head>
+<body>
+<!-- Le projet d'un tutoriel sur mesure (TutosSurMesure.kt). L'appli donne la scène par AplombScene.lire() ; projet.html?essai prend
+     l'étagère d'exemple. ?photos : la page prend ses images une par une et les rend par AplombScene.image(nom, jpeg). -->
+<canvas id="toile"></canvas><canvas id="plan"></canvas>
+<nav><div class="ligne" id="vues"></div><div class="ligne" id="etapes"></div><p id="dit"></p></nav>
+<p class="msg" id="msg">Je dessine ton projet…</p>
+<script src="moteur/three.js"></script>
+<script src="moteur/aplomb3d.js"></script>
+<script src="projet.js"></script>
+</body>
+</html>

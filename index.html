@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aplomb</title>
+<meta name="description" content="Aplomb : les bons gestes, pas à pas. Tutoriels illustrés de bricolage et de rénovation, suivi de chantier, meubles sur mesure. Gratuit.">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12131F" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aplomb">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="guides/polices.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="appli">
+  <nav id="cote" aria-label="Menu"></nav>
+  <main id="ecran" tabindex="-1"></main>
+</div>
+<nav id="onglets" aria-label="Onglets"></nav>
+<div id="annonce" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="donnees.js"></script>
+<script src="compte.js"></script>
+<!-- Le calcul « Chez toi » des guides, sans affichage : quantités du tutoriel, du chantier et des étapes. -->
+<script>window.CHEZTOI_SEUL = true;</script>
+<script src="guides/logement.js"></script>
+<script src="guides/calepin.js"></script>
+<script src="guides/chez-toi-renovation.js"></script>
+<script src="guides/chez-toi.js"></script>
+<script src="corrections.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

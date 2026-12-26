@@ -1,0 +1,2 @@
+// Fabriqué par 3d/schemas (Blender) : ne pas modifier à la main.
+Aplomb3D.definir("../schemas/plafond_suspente", {"id":"plafond_suspente","legende":"La suspente.","vue":{"az":-70,"el":59.7,"cible":[-0.0016,-0.0001,0.0053],"l":0.262,"h":0.1965,"fov":48.5},"taille_image":[600,450],"ombre":true,"pieces":[{"id":"suspente_plate","m":[-0.4415058,-0.8972583,0.0,0.0,0.8972583,-0.4415058,0.0,0.0,0.0,0.0,1.0,0.0],"o":[0]}],"centre":[0.0,0.0,0.0011],"taille":0.22737});

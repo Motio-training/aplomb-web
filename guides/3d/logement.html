@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Mon logement en 3D</title>
+<link rel="stylesheet" href="../pictos.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #F5F3EE; color: #222420; font-family: system-ui, Roboto, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  .legende { position: fixed; left: 8px; right: 8px; top: 8px; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; font-size: 11.5px; color: #5E6058; pointer-events: none; }
+  .legende i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  /* le bas de l'écran : les vues, puis les options ; chaque rangée défile de côté si elle est trop longue (jamais l'une sur l'autre) */
+  .bas { position: fixed; left: 0; right: 0; bottom: 10px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+  .vues, .options { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; padding: 0 8px; scrollbar-width: none; pointer-events: auto; -webkit-overflow-scrolling: touch; }
+  .vues::-webkit-scrollbar, .options::-webkit-scrollbar { display: none; }
+  /* centrées quand elles tiennent ; sinon, la rangée défile depuis le premier bouton */
+  .vues::before, .vues::after, .options::before, .options::after { content: ""; flex: 1 0 0px; }
+  .vues button, .options button { flex: none; white-space: nowrap; }
+  .options:not(:has(button:not([hidden]))) { display: none; }
+  .ou { position: fixed; left: 50%; top: 8px; transform: translateX(-50%); display: none; margin: 0; padding: 4px 12px; border-radius: 8px; background: rgba(255, 255, 255, .92); border: 1px solid #D8D4CA; font: 600 12.5px system-ui, Roboto, sans-serif; white-space: nowrap; pointer-events: none; }
+  .vues button, .marche button { font: 600 12px system-ui, Roboto, sans-serif; min-width: 48px; min-height: 48px; padding: 4px 10px; border-radius: 8px; border: 1px solid #D8D4CA; background: rgba(255, 255, 255, .9); color: #222420; }
+  .vues button.actif { background: #FFC93C; border-color: #FFC93C; color: #222420; }
+  .marche { position: fixed; right: 10px; top: 40%; display: none; flex-direction: column; gap: 8px; }
+  .marche button { min-width: 64px; min-height: 48px; font-size: 13px; }
+  /* le joystick de la visite : un rond en bas à gauche ; le doigt pousse la pastille, on marche dans ce sens */
+  .manette { position: fixed; left: 14px; bottom: 110px; width: 84px; height: 84px; border-radius: 50%; display: none;
+    background: rgba(255, 255, 255, .14); border: 1.5px solid rgba(255, 255, 255, .6); touch-action: none; }
+  .manette i { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+    background: rgba(255, 255, 255, .7); box-shadow: 0 1px 4px rgba(0, 0, 0, .18); pointer-events: none; }
+  .options button { font: 600 12px system-ui, Roboto, sans-serif; min-width: 48px; min-height: 48px; padding: 4px 10px; border-radius: 8px; border: 1px solid #D8D4CA; background: rgba(255, 255, 255, .9); color: #222420; }
+  .options button.actif { background: #FFC93C; border-color: #FFC93C; }
+  .attente { color: #5E6058; font-size: 14px; pointer-events: none; }
+  .sans { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 32px; text-align: center; }
+  /* ce qu'on vient de toucher : une pièce, un mur */
+  .fiche { position: fixed; left: 8px; right: 8px; top: 30px; display: none; gap: 8px; align-items: center; background: rgba(255, 255, 255, .96); border: 1px solid #D8D4CA; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+  .fiche span { flex: 1; }
+  .fiche button { font: 600 12px system-ui, Roboto, sans-serif; min-width: 48px; min-height: 48px; padding: 4px 10px; border-radius: 8px; border: 1px solid #D8D4CA; background: #fff; color: #222420; }
+  .fiche button.plein { background: #FFC93C; border-color: #FFC93C; }
+  /* les deux vues : « En l'état » (la pièce telle que photographiée) et « Conception » (ce qu'on veut en faire) */
+  :root { --trait: #D8D4CA; --surface: #FFFFFF; --texte: #222420; --texte2: #5E6058; --accent: #FFC93C; --sur-accent: #222420; --fond: #F5F3EE; }
+  .modes { position: fixed; left: 50%; top: 8px; transform: translateX(-50%); display: flex; border: 1px solid #D8D4CA; border-radius: 8px; overflow: hidden; background: rgba(255, 255, 255, .94); z-index: 2; }
+  .modes[hidden] { display: none; }
+  .modes button { font: 600 12.5px system-ui, Roboto, sans-serif; min-width: 48px; min-height: 48px; padding: 4px 14px; border: 0; background: none; color: #222420; white-space: nowrap; }
+  .modes button + button { border-left: 1px solid #D8D4CA; }
+  .modes button.actif { background: #FFC93C; }
+  body.avec-modes .legende, body.avec-modes .ou { top: 52px; }
+  body.avec-modes .fiche { top: 74px; }
+  .mention { position: fixed; left: 8px; right: 8px; top: 52px; margin: 0; display: none; text-align: center; font-size: 11.5px; line-height: 1.35; color: #3F413B; pointer-events: none; }
+  .mention span { background: rgba(255, 255, 255, .86); border-radius: 6px; padding: 2px 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .reglages { position: fixed; left: 0; right: 0; bottom: 0; max-height: 58%; overflow: auto; display: none; z-index: 3; background: #F5F3EE; color: #222420; border-top: 1px solid #D8D4CA; border-radius: 12px 12px 0 0; padding: 10px 14px 16px; box-shadow: 0 -6px 24px rgba(0, 0, 0, .16); font-size: 14px; }
+  .reglages .tete { display: flex; align-items: center; gap: 8px; }
+  .reglages .tete b { flex: 1; font-size: 15px; }
+  .reglages h3 { margin: 12px 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5E6058; }
+  .reglages .ligne { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+  .reglages .ligne label { flex: 1; }
+  .reglages select, .reglages button.simple { font: 600 14px system-ui, Roboto, sans-serif; min-height: 48px; padding: 4px 10px; border: 1px solid #D8D4CA; border-radius: 8px; background: #fff; color: #222420; max-width: 60%; }
+  .reglages .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .reglages .actions button.simple { flex: 1 1 auto; max-width: none; }
+  .reglages .note { margin: 6px 0 0; font-size: 12.5px; color: #5E6058; }
+</style>
+</head>
+<body>
+<!-- Le logement saisi par l'utilisateur, construit dans la page : logement.html#<id de la pièce> ou #maison. -->
+<canvas id="toile"></canvas>
+<div class="modes" id="modes" hidden><button type="button" data-m="etat">En l'état</button><button type="button" data-m="conception">Conception</button></div>
+<p class="legende" id="legende"></p>
+<p class="mention" id="mention"></p>
+<p class="ou" id="ou"></p>
+<div class="marche" id="marche"><button type="button" id="autre" hidden><i class=pic-fleche-droite></i> Pièce suivante</button></div>
+<div class="manette" id="manette" aria-label="Marcher : pousser la pastille dans le sens voulu"><i id="pastille"></i></div>
+<div class="fiche" id="fiche"></div>
+<div class="bas" id="bas"><div class="vues" id="vues"></div><div class="options"><button type="button" id="meubles" class="actif" hidden>Meubles</button><button type="button" id="ouvrir" hidden>Ouvrir les portes</button><button type="button" id="objets" class="actif" hidden>Objets</button><button type="button" id="reglages" hidden>Réglages</button><button type="button" id="qualite" hidden>Qualité</button></div></div>
+<div class="reglages" id="panneau"></div>
+<p class="sans" id="sans">Ce téléphone n'affiche pas la 3D (WebGL).</p>
+<p class="sans attente" id="attente" style="display:flex">Je prépare la 3D…</p>
+<script src="moteur/three.js"></script>
+<script src="moteur/aplomb3d.js"></script>
+<script src="moteur/modeles.js"></script>
+<script src="moteur/meubles.js"></script>
+<script src="moteur/rebonds.js"></script>
+<script src="moteur/piece.js"></script>
+<script src="mobilier.js"></script>
+<script src="../logement.js"></script>
+<script src="../teinte.js"></script>
+<script src="../releve.js"></script>
+<script src="../photos.js"></script>
+<script src="../scan.js"></script>
+<script src="../catalogue-meubles.js"></script>
+<script src="../batir.js"></script>
+<script src="../objets-scan.js"></script>
+<script src="../etat.js"></script><script src="../contour.js"></script>
+<script src="biblio/biblio.js"></script>
+<script src="../maison.js"></script>
+<script src="moteur/atelier3d.js"></script>
+<script src="../atelier.js"></script>
+<script>
+  (function () {
+    var quoi = decodeURIComponent(location.hash.slice(1)) || "maison";
+    var sans = document.getElementById("sans"), toile = document.getElementById("toile");
+    function finAttente() { document.getElementById("attente").style.display = "none"; }
+    // Deux vues de la même pièce. « En l'état » : telle qu'elle a été photographiée (p.etat, fabriqué par etat.js à
+    // partir d'un scan) : ses murs, son sol et son plafond en photos, rien d'inventé. « Conception » : ce qu'on veut en
+    // faire, d'après les réglages choisis (peinture, sol, plafond, meubles). On passe de l'une à l'autre sans bouger.
+    // Une pièce regardée seule, scannée mais pas encore reconstruite (ou reconstruite d'après un scan plus ancien) : on la
+    // reconstruit ici, au moment où l'on demande « En l'état », à partir des photos gardées sur le téléphone (sans IA).
+    // La page qui nous a ouverts par-dessus elle (Mon plan, Photos…) tient le plan : c'est elle qui range nos changements.
+    // Dans l'appli, deux pages locales sont étrangères l'une à l'autre : lire window.parent.quoiQueCeSoit est refusé.
+    // La page hôte dit donc qu'elle écoute dans l'adresse (?hote=…), et on lui parle par message (Logement.ecouter3d).
+    var seulePage = window.parent === window, nomHote = seulePage ? "" : ((/[?&]hote=([a-z]+)/.exec(location.search) || [])[1] || ""), hote = !!nomHote;
+    function dire(m) { try { window.parent.postMessage(m, "*"); } catch (e) { } }
+    var Et = window.EtatDesLieux || null, carnets = {};
+    function carnet(p) { if (!(p.id in carnets)) carnets[p.id] = Et ? Et.carnet(p) : null; return carnets[p.id]; }
+    function aRefaire(p) { var S = carnet(p); return !!(Et && S && (seulePage || hote) && Et.pont() && Et.possible(p, S) && !Et.aJour(p, S)); }
+    var enCalcul = false;
+    // Range un changement de la pièce : la page qui a ouvert la 3D l'enregistre dans sa copie du plan ; seule, on l'enregistre ici.
+    function ranger(l, p, r) {
+      if (!Logement.reglerPiece(p, r)) return false;
+      if (seulePage) Logement.enregistrer(l); else dire({ aplomb: "regler", piece: p.id, reglage: r });
+      return true;
+    }
+    function reconstruire(l, p, fini) {
+      var att = document.getElementById("attente"), P = Et.pont();
+      enCalcul = true; att.textContent = "Je reconstruis la pièce d'après tes photos…"; att.style.background = "rgba(245, 243, 238, .88)"; att.style.display = "flex";
+      setTimeout(function () {
+        Et.preparer(p, carnet(p), P, { pas: function (a, b) { att.textContent = "Je reconstruis la pièce d'après tes photos : " + a + " sur " + b + "…"; } }, function (E) {
+          enCalcul = false; att.style.display = "none"; att.style.background = "";
+          if (E) {
+            var anciens = Et.noms(p.etat);
+            ranger(l, p, { etat: E });
+            anciens.forEach(function (n) { try { P.supprimer(n); } catch (e) { } });
+          }
+          fini(!!E);
+        });
+      }, 60);
+    }
+    // Ouverte pour voir une pièce « En l'état » qui n'est pas encore reconstruite : on la reconstruit d'abord, pour ne
+    // dessiner la 3D qu'une fois (sur un téléphone, dessiner la vue « Conception » pour rien coûte plusieurs secondes).
+    var demandeEtat = /[?&]mode=etat\b/.test(location.search), l0 = Logement.charger();
+    var p0 = demandeEtat && window.THREE && window.Aplomb3D ? l0.pieces.filter(function (p) { return p.id === quoi; })[0] : null;
+    if (p0 && aRefaire(p0)) {
+      reconstruire(l0, p0, function (ok) {
+        delete carnets[p0.id]; if (!ok) carnets[p0.id] = null;   // relu une fois : on ne réessaie pas en boucle
+        var att = document.getElementById("attente"); att.textContent = "Je prépare la 3D…"; att.style.display = "flex";
+        setTimeout(function () { page(l0, !ok); }, 30);
+      });
+    } else page(l0, false);
+    function page(l, rate) {
+    if (!l.pieces.length) { sans.textContent = "Ajoute d'abord une pièce."; sans.style.display = "flex"; finAttente(); return; }
+    // La légende : seulement ce qui est dans la pièce.
+    var vus = {}, ps = quoi === "maison" ? l.pieces : /^niveau:/.test(quoi) ? l.pieces.filter(function (p) { return p.n === quoi.slice(7); }) : l.pieces.filter(function (p) { return p.id === quoi; });
+    ps.forEach(function (p) {
+      p.equipements.forEach(function (e) { var t = Logement.EQUIPEMENTS[e.type]; if (t && t.famille !== "sanitaire" && !/^(prise|interrupteur|point-lumineux|bouche-vmc)$/.test(e.type)) vus[t.nom] = t.c; });
+      p.conduites.forEach(function (c) { var t = Logement.CONDUITES[c.type]; if (t) vus["Conduite : " + t.nom.toLowerCase()] = t.c; });
+    });
+    document.getElementById("legende").innerHTML = Object.keys(vus).map(function (n) {
+      return '<span><i style="background:' + vus[n] + '"></i>' + Logement.echapper(n) + "</span>";
+    }).join("");
+    var V = window.THREE && window.Aplomb3D ? Aplomb3D.creer(toile, { mesurer: /mesure/.test(location.search) }) : null;
+    if (!V) { sans.style.display = "flex"; finAttente(); return; }
+    var aEtat = ps.some(Aplomb3D.Logement.aUnEtat) || (ps.length === 1 && aRefaire(ps[0]));
+    var mode = demandeEtat && ps.some(Aplomb3D.Logement.aUnEtat) && !(ps.length === 1 && aRefaire(ps[0])) ? "etat" : "conception";
+    // la maquette est refaite pour la vue éclatée (niveaux écartés), sans les meubles, ou pour l'autre vue
+    var options = { etat: mode === "etat" }, info = Aplomb3D.Logement.construire(V, l, quoi, options);
+    function refaire(o) { o.etat = mode === "etat"; options = o; info = Aplomb3D.Logement.construire(V, l, quoi, options); V.info = info; maj(); }
+    if (!info) { sans.textContent = "Ajoute d'abord une pièce."; sans.style.display = "flex"; finAttente(); return; }
+    window.V3D = V; V.info = info;   // pour les mesures et les captures
+    // Ouverte pour voir la pièce « En l'état » : on arrive dedans, là où les photos ont été prises (la vue la plus juste).
+    V.premiere(function () {
+      finAttente();
+      if (rate && !aEtat) return sansEtat();
+      if (!demandeEtat || !aEtat) return;
+      if (mode === "etat") vue("visite"); else choisirMode("etat", true);
+    });
+    // Portes qui s'ouvrent, objets de décor qu'on enlève, qualité de l'image.
+    var bM = document.getElementById("meubles");
+    bM.addEventListener("click", function () { var sans = bM.classList.contains("actif"); bM.classList.toggle("actif", !sans); refaire({ eclate: options.eclate, sansMeubles: sans }); vue(vueCourante); });
+    var bO = document.getElementById("ouvrir"), bJ = document.getElementById("objets"), bQ = document.getElementById("qualite"), ouv = false;
+    var bR = document.getElementById("reglages"), panneau = document.getElementById("panneau"), mention = document.getElementById("mention");
+    function maj() {
+      var etat = mode === "etat";
+      bM.hidden = etat || !ps.some(function (p) { return (p.meubles || []).length; });
+      bO.hidden = etat || !V.aDesPortes(); bO.textContent = ouv ? "Fermer les portes" : "Ouvrir les portes"; bO.classList.toggle("actif", ouv);
+      bJ.hidden = etat || !V.aDesObjets(); bQ.hidden = etat; bQ.textContent = "Qualité : " + V.niveaux()[V.qualite()];
+      bR.hidden = etat || !reglable();
+      if (etat) panneau.style.display = "none";
+      majModes();
+    }
+    bO.addEventListener("click", function () { ouv = !ouv; V.portes(ouv); maj(); });
+    bJ.addEventListener("click", function () { var oui = !bJ.classList.contains("actif"); bJ.classList.toggle("actif", oui); V.objets(oui); });
+    bQ.addEventListener("click", function () { V.qualite((V.qualite() + 1) % 3); maj(); });
+    V.quandQualite(maj);
+    // Les vues : 3D libre, de dessus, en coupe (un niveau à la fois), visite à hauteur d'yeux.
+    var NOMS = { "-1": "Sous-sol", "0": "Rez-de-chaussée", "1": "1er étage", "2": "2e étage", "3": "3e étage", "9": "Combles" };
+    var niv = info.niveaux, vues = [["libre", "3D"], ["iso", "Iso"], ["dessus", "Dessus"]];
+    function cle(n) { return String(n.n || n.etage); }
+    if (niv.length > 1) { niv.forEach(function (n) { vues.push(["coupe:" + cle(n), "Coupe " + (n.nom || NOMS[n.etage] || "niveau").toLowerCase()]); }); vues.push(["eclate", "Éclaté"]); }
+    else if (niv.length) vues.push(["coupe:" + cle(niv[0]), "Coupe"]);
+    // la visite : à hauteur d'yeux, d'une pièce à l'autre (toute la maison, un niveau ou une pièce)
+    if (info.pieces.length) vues.push(["visite", "Visite"]);
+    var ou = document.getElementById("ou"), legende = document.getElementById("legende");
+    var marche = document.getElementById("marche"), manette = document.getElementById("manette"), bv = document.getElementById("vues"), vueCourante = "libre", iVisite = 0;
+    function vue(k) {
+      vueCourante = k; marche.style.display = k === "visite" ? "flex" : "none"; manette.style.display = k === "visite" ? "block" : "none";
+      ou.style.display = k === "visite" ? "block" : "none"; legende.style.visibility = k === "visite" ? "hidden" : "";
+      manette.style.bottom = (document.getElementById("bas").offsetHeight + 24) + "px";
+      // l'éclaté écarte les niveaux : on refait la maquette en entrant et en sortant
+      if ((k === "eclate") !== !!options.eclate) refaire({ eclate: k === "eclate" ? 1.8 : 0, sansMeubles: options.sansMeubles });
+      var b = info.boite, c;
+      majModes();
+      if (k === "libre" || k === "eclate") { V.coupe(null); V.aller(info.vue()); }
+      else if (k === "iso") { V.coupe(null); V.aller(info.vue(-2.36, 0.62)); }
+      else if (k === "dessus") { V.coupe(null); V.aller(V.cadrer(b, -Math.PI / 2, 1.5)); }
+      else if (k.indexOf("coupe:") === 0) {
+        var n = info.niveaux.filter(function (x) { return cle(x) === k.slice(6); })[0], zc = n.z + Math.min(1.3, n.H * 0.55);
+        var bc = b.clone(); bc.min.z = n.z; bc.max.z = zc;
+        V.coupe(zc); V.aller(V.cadrer(bc, -2.15, 0.85));
+      } else if (k === "visite") {
+        var p = info.pieces[iVisite % info.pieces.length]; c = V.camera();
+        // « En l'état » : on se met là où les photos ont été prises, tourné comme pour la première (la vue la plus juste)
+        V.coupe(null); V.aller({ cible: p.oeil || [p.c[0], p.c[1], p.z + 1.6], az: p.cap ? Math.atan2(-p.cap[1], -p.cap[0]) : c.az, el: 0.02, d: 0.05, pres: 0.05, fov: 1.35 });
+        ou.textContent = "Visite · " + p.nom + (niv.length > 1 && p.niveau ? " · " + p.niveau : "");
+      }
+      bv.querySelectorAll("button").forEach(function (x) { x.classList.toggle("actif", x.getAttribute("data-v") === k); });
+    }
+    bv.innerHTML = vues.map(function (v) { return '<button type="button" data-v="' + Logement.echapper(v[0]) + '">' + Logement.echapper(v[1]) + "</button>"; }).join("");   // un niveau porte le nom que la personne lui a donné
+    bv.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { vue(b.getAttribute("data-v")); }); });
+    bv.querySelector("button").classList.add("actif");
+    // --- les deux vues
+    var bModes = document.getElementById("modes");
+    function jour(t) { var d = new Date(t); return isNaN(d) ? "" : d.toLocaleDateString("fr-FR"); }
+    function majModes() {
+      bModes.hidden = !aEtat; document.body.classList.toggle("avec-modes", aEtat);
+      bModes.querySelectorAll("button").forEach(function (x) { x.classList.toggle("actif", x.getAttribute("data-m") === mode); });
+      var etat = mode === "etat";
+      // la coupe et l'éclaté n'ont pas de sens sur des photos
+      bv.querySelectorAll("button").forEach(function (x) { x.hidden = etat && /^(coupe|eclate)/.test(x.getAttribute("data-v")); });
+      legende.style.display = etat ? "none" : "";
+      var t = "";
+      if (etat) {
+        var avec = ps.filter(Aplomb3D.Logement.aUnEtat);
+        t = avec.map(function (p) {
+          var E = p.etat, sans = Object.keys(E.murs).filter(function (i) { return !E.murs[i].nom; }).map(function (i) { return Logement.lettre(+i); });
+          var manques = [].concat(sans.length ? ["mur" + (sans.length > 1 ? "s " : " ") + sans.join(", ")] : [], E.sol && E.sol.nom ? [] : ["sol"], E.plafond && E.plafond.nom ? [] : ["plafond"]);
+          return (avec.length > 1 ? Logement.echapper(p.nom) + " : " : "") + "photographié le " + jour(E.date) + (manques.length ? " · sans photo : " + manques.join(", ") : "");
+        }).join(" — ");
+        // avec la profondeur mesurée (0.93), les objets sont en volume et les murs ont leur relief ; sinon, ils sont peints sur le mur
+        var plats = avec.filter(function (p) { return !p.etat.forme; }).length, reliefs = 0, objets = 0, doutes = 0, portes = 0;
+        avec.forEach(function (p) { (p.etat.objets || []).forEach(function (o) { if (!o.type) return; objets++; if (o.conf === "basse") doutes++; }); Object.keys(p.etat.murs).forEach(function (i) { var R = p.etat.murs[i].relief; if (R && R.zones) reliefs += R.zones.length; portes += (p.etat.murs[i].trous || []).length; }); });
+        var sansCapteur = avec.some(function (p) { return p.etat.forme && p.etat.forme.sorte === "points"; });
+        var forme = avec.length > plats ? (sansCapteur ? " Relief tiré des points suivis (pas de capteur de profondeur, moins précis) : " : " Profondeur mesurée : ") + (objets ? objets + " objet" + (objets > 1 ? "s" : "") + " placé" + (objets > 1 ? "s" : "") + " en 3D" + (doutes ? " (" + doutes + " à vérifier)" : "") : "aucun objet repéré") + ", " + (portes ? portes + " ouverture" + (portes > 1 ? "s" : "") + " percée" + (portes > 1 ? "s" : "") + ", " : "") + (reliefs ? reliefs + " relief" + (reliefs > 1 ? "s" : "") + " sur les murs" : "murs plans") + "." : "";
+        t = t.charAt(0).toUpperCase() + t.slice(1) + "." + forme + (plats ? (avec.length > 1 ? " Dans les pièces scannées sans profondeur, l" : " L") + "es objets posés devant un mur y paraissent à plat." : "") + (avec.length < ps.length ? " Les pièces sans scan ne sont pas montrées." : "");
+      }
+      mention.innerHTML = t ? "<span>" + t + "</span>" : ""; mention.style.display = etat && vueCourante !== "visite" ? "block" : "none";
+    }
+    function sansEtat() {
+      aEtat = false; majModes();
+      mention.innerHTML = "<span>Les photos du scan n'ont pas pu être relues : la vue « En l'état » n'est pas disponible. Refais le scan depuis « Affiner avec des photos ».</span>"; mention.style.display = "block";
+    }
+    function choisirMode(m, dedans) {
+      if (m === mode || !aEtat || enCalcul) return;
+      if (m === "etat" && ps.length === 1 && aRefaire(ps[0])) {
+        reconstruire(l, ps[0], function (ok) {
+          delete carnets[ps[0].id];
+          if (!ok && !Aplomb3D.Logement.aUnEtat(ps[0])) return sansEtat();
+          if (ok || Aplomb3D.Logement.aUnEtat(ps[0])) { if (!ok) carnets[ps[0].id] = null; choisirMode(m, dedans); }
+        });
+        return;
+      }
+      var c = V.camera(), perdue = /^(coupe|eclate)/.test(vueCourante);
+      mode = m; refaire({ eclate: 0, sansMeubles: options.sansMeubles });
+      if (dedans) vue("visite"); else if (perdue) vue("libre"); else { V.coupe(null); V.aller(c); }   // on reste où on était : on compare les deux vues du même endroit
+    }
+    bModes.querySelectorAll("button").forEach(function (x) { x.addEventListener("click", function () { choisirMode(x.getAttribute("data-m")); }); });
+    // --- les réglages de la vue « Conception » (une pièce à la fois) : peinture, sol, plafond, meubles
+    function reglable() { return !!(info && info.seule && ps.length === 1 && ps[0].type !== "exterieur" && window.Teinte && (seulePage || hote)); }
+    // un réglage : la page qui a ouvert la 3D l'enregistre dans sa copie du plan (elle garde de quoi annuler) ; seule, on l'enregistre ici
+    function regler(r) {
+      if (!ranger(l, ps[0], r)) return;
+      var c = V.camera(); refaire({ eclate: options.eclate, sansMeubles: options.sansMeubles }); V.aller(c);
+    }
+    function ouvrirReglages() {
+      var p = ps[0], E = Aplomb3D.Logement.aUnEtat(p) ? p.etat : null, e = Logement.echapper, h = "";
+      var luMur = null; if (E) Object.keys(E.murs).some(function (i) { if (E.murs[i].nom) { luMur = E.murs[i].couleur; return true; } return false; });
+      function choix(id, options, valeur) { return '<select id="' + id + '">' + options.map(function (o) { return '<option value="' + e(o[0]) + '"' + (String(o[0]) === String(valeur) ? " selected" : "") + ">" + e(o[1]) + "</option>"; }).join("") + "</select>"; }
+      function ligne(lib, champ, pour) { return '<div class="ligne"><label for="' + pour + '">' + lib + "</label>" + champ + "</div>"; }
+      var sol = Logement.solDe(p);
+      h += '<div class="tete"><b>Réglages · ' + e(p.nom) + '</b><button type="button" class="simple" id="rg-x">Fermer</button></div>';
+      h += "<h3>Murs</h3>" + ligne("Peinture", Teinte.champ({ id: "rg-mur", valeur: p.couleurMurs || "#EDE8DE", palette: "mur", lu: luMur, titre: "Couleur des murs" }), "rg-mur-b");
+      h += ligne("Revêtement", choix("rg-mat", [["peinture", "Peinture"], ["enduit", "Enduit"], ["papier", "Papier peint"], ["pierre", "Pierre"], ["brique", "Brique"], ["bois", "Bois (lambris)"], ["faience", "Faïence"]], p.matiereMurs || "peinture"), "rg-mat");
+      h += "<h3>Sol</h3>" + ligne("Revêtement", choix("rg-sol", [["parquet", "Parquet"], ["carrelage", "Carrelage"], ["beton", "Béton, chape"], ["moquette", "Moquette"], ["lino", "Sol vinyle, lino"]], sol), "rg-sol");
+      h += ligne("Couleur", Teinte.champ({ id: "rg-csol", valeur: p.couleurSol || Logement.COULEURS_SOL[sol] || "#B08560", palette: "sol", lu: E && E.sol ? E.sol.couleur : null, titre: "Couleur du sol" }), "rg-csol-b");
+      if (sol === "parquet") h += ligne("Sens des lames", choix("rg-sens", [["", "Comme le plan"], ["parallele", "Le long du mur A"], ["perpendiculaire", "En travers du mur A"]], p.sensSol || ""), "rg-sens");
+      h += "<h3>Plafond</h3>" + ligne("Couleur", Teinte.champ({ id: "rg-pla", valeur: p.couleurPlafond || "#F2F0EB", palette: "plafond", lu: E && E.plafond ? E.plafond.couleur : null, titre: "Couleur du plafond" }), "rg-pla-b");
+      var nb = (p.meubles || []).length;
+      h += "<h3>Meubles</h3>" + '<div class="actions"><button type="button" class="simple" data-meubler="auto">' + (nb ? "Autre proposition" : "Meubler pour moi") + '</button><button type="button" class="simple" data-meubler="main">Placer à la main</button></div>';
+      h += '<p class="note">' + (nb ? nb + " meuble" + (nb > 1 ? "s" : "") + " dans la pièce. « Meubles », en bas, les montre ou les cache." : "La pièce est vide.") + " L'ameublement se règle sur le plan de la pièce : tu reviens ici ensuite.</p>";
+      panneau.innerHTML = h; panneau.style.display = "block"; panneau.scrollTop = 0;
+      function suivre(id, f) { var el = document.getElementById(id); if (el) el.addEventListener("change", function () { regler(f(el.value)); if (id === "rg-sol") ouvrirReglages(); }); }
+      suivre("rg-mur", function (v) { return { couleurMurs: v }; });
+      suivre("rg-mat", function (v) { return { matiereMurs: v }; });
+      suivre("rg-sol", function (v) { return { sol: v, couleurSol: null }; });
+      suivre("rg-csol", function (v) { return { couleurSol: v }; });
+      suivre("rg-sens", function (v) { return { sensSol: v || null }; });
+      suivre("rg-pla", function (v) { return { couleurPlafond: v }; });
+      document.getElementById("rg-x").addEventListener("click", function () { panneau.style.display = "none"; });
+      panneau.querySelectorAll("[data-meubler]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var auto = b.getAttribute("data-meubler") === "auto";
+          if (seulePage) location.href = "../" + Logement.pageMeubler(p.id, auto); else dire({ aplomb: "meubler", piece: p.id, auto: auto });
+        });
+      });
+    }
+    bR.addEventListener("click", function () { if (panneau.style.display === "block") panneau.style.display = "none"; else ouvrirReglages(); });
+    maj();
+    window.addEventListener("resize", function () { if (vueCourante !== "visite") vue(vueCourante); });
+    // Toucher la maquette : la pièce (ou le mur) touchée ; depuis Mon plan, on peut ouvrir sa fiche sur le plan.
+    var fiche = document.getElementById("fiche"), dansMaison = nomHote === "maison";
+    V.toucher(function (r) {
+      var h = r && r.touche && r.touche(); fiche.style.display = "none";
+      if (!h) return;
+      var o = h.object, cote = null, idp = null, elt = null;
+      while (o) { if (o.userData && o.userData.cote != null && cote == null) cote = o.userData.cote; if (o.userData && o.userData.piece) { idp = o.userData.piece; break; } if (o.userData && o.userData.element) { elt = o.userData.element; break; } o = o.parent; }
+      var p = idp && l.pieces.filter(function (x) { return x.id === idp; })[0];
+      if (!p && !elt) return;
+      var txt = p ? Logement.echapper(p.nom) + " · " + Logement.fmt(Logement.surfaceSol(p), 1) + " m²" + (cote != null ? " · mur " + Logement.lettre(cote) : "") : "Escalier, poteau ou gaine";
+      var bs = "";
+      if (dansMaison && p) bs = (cote != null && p.derive ? '<button type="button" class="plein" data-m="mur">Ce mur sur le plan</button>' : "") + '<button type="button"' + (cote != null && p.derive ? "" : ' class="plein"') + ' data-m="piece">Sa fiche</button>';
+      fiche.innerHTML = "<span>" + txt + "</span>" + bs + '<button type="button" data-m="x" aria-label="Fermer"><i class=pic-fermer></i></button>';
+      fiche.style.display = "flex";
+      fiche.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var m = b.getAttribute("data-m"); fiche.style.display = "none";
+          if (m === "x") return;
+          window.parent.postMessage({ aplomb: "maison", piece: p.id, cote: m === "mur" ? cote : null }, "*");
+        });
+      });
+    });
+    var pas = null, bA = document.getElementById("autre");
+    bA.hidden = !(info.pieces.length > 1);
+    bA.addEventListener("click", function () { iVisite++; vue("visite"); });
+    // Le joystick : la pastille suit le doigt dans le rond ; vers le haut on avance, vers le bas on recule, sur les côtés
+    // on se décale. Plus on pousse loin, plus on va vite (jusqu'à 1,1 m/s, un pas tranquille). La vitesse monte et
+    // descend en douceur ; lâché, la pastille revient au centre.
+    var pastille = document.getElementById("pastille"), allure = { x: 0, y: 0, vx: 0, vy: 0, t: 0, raf: null, doigt: null };
+    function marcher(t) {
+      var dt = allure.t ? Math.min(0.05, (t - allure.t) / 1000) : 0, k = Math.min(1, dt * 7); allure.t = t;
+      allure.vx += (allure.x * 1.1 - allure.vx) * k; allure.vy += (allure.y * 1.1 - allure.vy) * k;
+      if (allure.doigt == null && Math.hypot(allure.vx, allure.vy) < 0.03) { allure.vx = allure.vy = 0; allure.raf = null; allure.t = 0; return; }
+      if (dt) avancer(allure.vy * dt, allure.vx * dt * 0.8);
+      allure.raf = requestAnimationFrame(marcher);
+    }
+    // « En l'état », on reste dans la pièce photographiée, à 25 cm des murs (dehors, il n'y a rien à voir) : contre un
+    // mur, on glisse le long.
+    function dansPiece() {
+      var c = V.camera().cible;
+      return info.pieces.some(function (p) {
+        var q = p.poly; if (!q) return false;
+        var d = false, n = q.length, pres = 1e9;
+        for (var i = 0, j = n - 1; i < n; j = i++) {
+          var a = q[i], b = q[j], ux = b[0] - a[0], uy = b[1] - a[1];
+          if ((a[1] > c[1]) !== (b[1] > c[1]) && c[0] < ux * (c[1] - a[1]) / (uy || 1e-9) + a[0]) d = !d;
+          var t = Math.max(0, Math.min(1, ((c[0] - a[0]) * ux + (c[1] - a[1]) * uy) / (ux * ux + uy * uy || 1)));
+          pres = Math.min(pres, Math.hypot(c[0] - a[0] - ux * t, c[1] - a[1] - uy * t));
+        }
+        return d && pres > 0.25;
+      });
+    }
+    function avancer(av, cote) {
+      if (mode !== "etat" || !dansPiece()) { V.deplacer(av, cote); return; }
+      V.deplacer(av, cote); if (dansPiece()) return;
+      V.deplacer(-av, -cote);
+      V.deplacer(av, 0); if (dansPiece()) return;
+      V.deplacer(-av, 0);
+      V.deplacer(0, cote); if (!dansPiece()) V.deplacer(0, -cote);
+    }
+    function pousser(e) {
+      var r = manette.getBoundingClientRect(), R = r.width / 2 - 10;
+      var dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, l = Math.hypot(dx, dy);
+      if (l > R) { dx *= R / l; dy *= R / l; }
+      pastille.style.transform = "translate(" + dx + "px," + dy + "px)";
+      var n = Math.min(1, l / R), mx = dx / R, my = -dy / R;
+      if (n < 0.15) { mx = my = 0; }   // une petite zone morte au centre
+      allure.x = mx; allure.y = my;
+      if (!allure.raf) allure.raf = requestAnimationFrame(marcher);
+    }
+    function lacher(e) {
+      if (e.pointerId !== allure.doigt) return;
+      allure.doigt = null; allure.x = allure.y = 0; pastille.style.transform = "";
+    }
+    manette.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); e.stopPropagation(); allure.doigt = e.pointerId;
+      try { manette.setPointerCapture(e.pointerId); } catch (x) { }
+      pousser(e);
+    });
+    manette.addEventListener("pointermove", function (e) { if (e.pointerId === allure.doigt) { e.preventDefault(); pousser(e); } });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (t) { manette.addEventListener(t, lacher); });
+    }
+  })();
+</script>
+</body>
+</html>

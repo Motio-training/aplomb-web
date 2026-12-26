@@ -1,0 +1,1433 @@
+{
+"Reboucher un trou dans un mur": {
+"Reboucher": [
+"Enduit de rebouchage"
+],
+"Poncer": [
+"Papier abrasif grain 120"
+]
+},
+"Préparer un mur avant peinture": {
+"Protéger": [
+"Bâche",
+"Ruban de masquage"
+],
+"Lessiver": [
+"Lessive sans rinçage"
+],
+"Réparer": [
+"Enduit de lissage"
+],
+"Poncer et dépoussiérer": [
+"Abrasif"
+],
+"Passer la sous-couche": [
+"Sous-couche"
+]
+},
+"Peindre un mur": {
+"Mélanger et s'installer": [
+"Bâche",
+"Ruban de masquage",
+"Peinture acrylique"
+],
+"Dégager les angles": [
+"Peinture acrylique"
+],
+"Rouler la première couche": [
+"Peinture acrylique"
+],
+"Deuxième couche": [
+"Peinture acrylique"
+]
+},
+"Peindre un plafond": {
+"Protéger": [
+"Bâche",
+"Ruban de masquage"
+],
+"Dégager le tour": [
+"Peinture plafond mate"
+],
+"Rouler": [
+"Peinture plafond mate"
+],
+"Deuxième couche": [
+"Peinture plafond mate"
+]
+},
+"Poser un plafond suspendu en placo": {
+"Poser les rails de rive": [
+"Rails de rive",
+"Chevilles"
+],
+"Couper et poser les fourrures": [
+"Fourrures F530",
+"Raccords F530"
+],
+"Accrocher et régler de niveau": [
+"Suspentes pour bois",
+"Vis TTPC 25 et 35"
+],
+"Poser les plaques": [
+"Plaques BA13",
+"Vis TTPC 25 et 35"
+],
+"Faire les joints": [
+"Bande à joint",
+"Enduit à joint"
+],
+"Poncer et peindre": [
+"Impression et peinture mate"
+]
+},
+"Poser du papier peint intissé": {
+"Tracer le premier aplomb": [
+"Sous-couche"
+],
+"Couper les lés": [
+"Papier peint intissé"
+],
+"Encoller le mur": [
+"Colle pour intissé"
+],
+"Poser et maroufler": [
+"Papier peint intissé"
+]
+},
+"Refaire un joint silicone": {
+"Nettoyer et sécher": [
+"Produit antimoisissure pour joints",
+"Alcool ménager",
+"Chiffons"
+],
+"Masquer": [
+"Ruban de masquage"
+],
+"Appliquer et lisser": [
+"Silicone sanitaire"
+]
+},
+"Refaire des joints de carrelage": {
+"Garnir": [
+"Mortier joint"
+],
+"Finir": [
+"Chiffons"
+]
+},
+"Remplacer un carreau cassé": {
+"Coller": [
+"Carreau de remplacement",
+"Colle à carrelage"
+],
+"Jointer": [
+"Mortier joint"
+]
+},
+"Poser une crédence en faïence": {
+"Calculer et tracer": [
+"Tasseau"
+],
+"Encoller": [
+"Colle à carrelage"
+],
+"Couper et poser": [
+"Carrelage mural",
+"Croisillons"
+],
+"Jointer": [
+"Mortier joint"
+],
+"Finir": [
+"Silicone sanitaire"
+]
+},
+"Poser un parquet stratifié flottant": {
+"Acclimater": [
+"Parquet stratifié"
+],
+"Préparer le sol": [
+"Film pare-vapeur",
+"Sous-couche parquet"
+],
+"Poser la première rangée": [
+"Parquet stratifié",
+"Cales de dilatation"
+],
+"Monter les rangées": [
+"Parquet stratifié"
+],
+"Finir": [
+"Plinthes"
+]
+},
+"Poser des plinthes": {
+"Mesurer": [
+"Plinthes"
+],
+"Couper les angles": [
+"Plinthes"
+],
+"Coller": [
+"Colle de fixation"
+],
+"Jointer": [
+"Mastic acrylique"
+]
+},
+"Réparer un trou dans du placo": {
+"Découper propre": [
+"Chute de plaque de plâtre"
+],
+"Poser des renforts": [
+"Tasseau",
+"Vis à placo"
+],
+"Fixer la pièce": [
+"Chute de plaque de plâtre",
+"Vis à placo"
+],
+"Bander": [
+"Bande à joint",
+"Enduit à joint"
+]
+},
+"Couper le courant et vérifier avec un VAT": {
+"Bloquer la manette": [
+"Étiquette de consignation"
+]
+},
+"Remplacer une prise de courant": {
+"Rebrancher": [
+"Prise 2P+T"
+]
+},
+"Remplacer un interrupteur va-et-vient": {
+"Transférer": [
+"Interrupteur va-et-vient"
+]
+},
+"Poser un luminaire sur boîte DCL": {
+"Câbler la fiche": [
+"Fiche DCL"
+],
+"Accrocher": [
+"Luminaire"
+]
+},
+"Comprendre pourquoi un disjoncteur saute": {
+"Identifier ce qui est tombé": [
+"Papier et crayon"
+]
+},
+"Remplacer la fiche d'une lampe": {
+"Brancher": [
+"Fiche électrique"
+]
+},
+"Changer un interrupteur simple": {
+"Transférer": [
+"Interrupteur"
+]
+},
+"Repérer les circuits de son tableau": {
+"Numéroter": [
+"Étiquettes"
+],
+"Noter et afficher": [
+"Étiquettes"
+]
+},
+"Installer un télérupteur": {
+"Repérer et photographier": [
+"Étiquettes"
+],
+"Changer le télérupteur": [
+"Télérupteur 16 A"
+],
+"Préparer le passage du poussoir": [
+"Boîte d'encastrement",
+"Gaine Ø 16 mm",
+"Fil 1,5 mm²"
+],
+"Raccorder le poussoir en parallèle": [
+"Bouton-poussoir",
+"Bornes de connexion"
+],
+"Poser le télérupteur sur le rail": [
+"Télérupteur 16 A",
+"Étiquettes"
+],
+"Câbler le télérupteur": [
+"Fil 1,5 mm²",
+"Bornes de connexion"
+],
+"Câbler les poussoirs": [
+"Boutons-poussoirs",
+"Fil 1,5 mm²",
+"Bornes de connexion"
+],
+"Raccorder le luminaire": [
+"Bornes de connexion"
+]
+},
+"Couper l'eau et vidanger": {
+"Vidanger": [
+"Serpillière"
+]
+},
+"Changer la cartouche d'un mitigeur": {
+"Poser la neuve": [
+"Cartouche identique"
+]
+},
+"Changer un flexible de douche": {
+"Poser les joints": [
+"Joints"
+],
+"Visser": [
+"Flexible de douche"
+]
+},
+"Déboucher un évier": {
+"Remonter et tester": [
+"Joints de siphon"
+]
+},
+"Déboucher des WC": {
+"Baisser le niveau": [
+"Gants jetables"
+]
+},
+"Réparer une chasse d'eau qui coule": {
+"Régler le flotteur": [
+"Robinet flotteur"
+],
+"Changer le joint": [
+"Joint de soupape"
+]
+},
+"Remplacer un siphon": {
+"Présenter à blanc": [
+"Siphon"
+]
+},
+"Remplacer un mitigeur de lavabo": {
+"Poser le neuf": [
+"Mitigeur",
+"Flexibles",
+"Joints"
+]
+},
+"Détartrer un mousseur": {
+"Tremper": [
+"Vinaigre blanc"
+]
+},
+"Purger un radiateur": {
+"Ouvrir le purgeur": [
+"Chiffon"
+]
+},
+"Changer une tête thermostatique": {
+"Poser la neuve": [
+"Tête thermostatique compatible"
+]
+},
+"Entretenir sa VMC": {
+"Laver": [
+"Liquide vaisselle"
+]
+},
+"Calfeutrer portes et fenêtres": {
+"Coller le joint": [
+"Joint adhésif"
+],
+"Fixer le bas de porte": [
+"Bas de porte"
+]
+},
+"Nettoyer les filtres d'un climatiseur": {
+"Nettoyer": [
+"Liquide vaisselle",
+"Chiffon"
+]
+},
+"Isoler des combles perdus": {
+"Préparer un chemin": [
+"Planches"
+],
+"Protéger ce qui chauffe": [
+"Capots pour spots",
+"Écart au feu pour conduit"
+],
+"Première couche entre les solives": [
+"Rouleaux de laine minérale"
+],
+"Deuxième couche croisée": [
+"Rouleaux de laine minérale"
+],
+"Isoler la trappe": [
+"Isolant pour trappe",
+"Joint adhésif",
+"Colle pour panneau isolant"
+]
+},
+"Traquer les fuites d'air": {
+"Chercher les fuites": [
+"Bâton d'encens",
+"Ruban de masquage"
+],
+"Joints de fenêtres et portes": [
+"Joint adhésif",
+"Chiffon"
+],
+"Plinthes et passages de tuyaux": [
+"Mastic acrylique",
+"Mousse expansive"
+],
+"Couper et vérifier": [
+"Lampe d'essai",
+"Étiquette de consignation"
+],
+"Prises sur murs extérieurs": [
+"Mastic acrylique"
+],
+"Contrôler la ventilation": [
+"Bâton d'encens"
+]
+},
+"Réduire le bruit entre deux pièces": {
+"Rendre la porte étanche": [
+"Joint de porte",
+"Bas de porte automatique",
+"Vis",
+"Chiffon"
+],
+"Boucher les passages": [
+"Mastic acrylique",
+"Fond de joint en mousse"
+],
+"Couper et vérifier": [
+"Lampe d'essai",
+"Étiquette de consignation"
+],
+"Traiter les prises dos à dos": [
+"Mastic acrylique"
+],
+"Absorber dans la pièce": [
+"Rideaux épais",
+"Tapis"
+]
+},
+"Fixer une étagère sur du placo": {
+"Percer et fixer": [
+"Chevilles métalliques à expansion",
+"Vis"
+],
+"Poser et charger": [
+"Étagère"
+]
+},
+"Fixer une charge sur un mur plein": {
+"Cheviller et visser": [
+"Chevilles adaptées au mur",
+"Vis"
+]
+},
+"Régler une porte de placard": {
+"Gauche et droite": [
+"Vis de rechange"
+]
+},
+"Réparer une porte qui frotte": {
+"Repérer": [
+"Craie"
+],
+"Vérifier les gonds": [
+"Vis à bois longues",
+"Chevilles en bois",
+"Colle à bois"
+],
+"Remonter la porte d'une rondelle": [
+"Rondelles de paumelle",
+"Cales en bois"
+],
+"Dégonder et raboter": [
+"Cales en bois"
+],
+"Protéger": [
+"Papier abrasif",
+"Peinture ou lasure"
+]
+},
+"Changer un cylindre de serrure": {
+"Poser le neuf": [
+"Cylindre aux mêmes dimensions"
+]
+},
+"Monter un meuble en kit et le fixer": {
+"Inventorier": [
+"Meuble"
+],
+"Ancrer": [
+"Équerre anti-bascule",
+"Chevilles"
+]
+},
+"Construire une étagère en bois": {
+"Couper": [
+"Tasseaux",
+"Panneaux"
+],
+"Pré-percer et visser": [
+"Vis à bois"
+],
+"Contreventer et fixer": [
+"Vis à bois"
+]
+},
+"Changer une poignée de porte": {
+"Changer la serrure": [
+"Serrure à larder",
+"Ensemble serrure, plaques et poignées"
+],
+"Remplacer le loquet": [
+"Loquet à clenche",
+"Vis à bois"
+],
+"Régler le mentonnet": [
+"Vis à bois"
+],
+"Poser la poignée ou le bouton": [
+"Paire de poignées",
+"Paire de boutons",
+"Carré"
+],
+"Poser les plaques et les poignées": [
+"Poignées sur plaques",
+"Ensemble serrure, plaques et poignées",
+"Carré"
+],
+"Poser les rosaces": [
+"Poignées sur rosaces",
+"Rosaces de clé",
+"Vis à bois"
+]
+},
+"Préparer et poncer le bois": {
+"Poncer au premier grain": [
+"Papier abrasif grains 80, 120, 180, 240"
+],
+"Monter les grains": [
+"Papier abrasif grains 80, 120, 180, 240"
+],
+"Dépoussiérer à fond": [
+"Chiffon microfibre"
+]
+},
+"Entretenir et protéger le bois": {
+"Nettoyer en douceur": [
+"Chiffons doux"
+],
+"Nourrir ou raviver": [
+"Cire ou huile d'entretien",
+"Laine d'acier 0000",
+"Chiffons doux"
+],
+"Protéger au quotidien": [
+"Patins feutre"
+]
+},
+"Peindre une porte intérieure": {
+"Démonter et protéger": [
+"Ruban de masquage"
+],
+"Lessiver et égrener": [
+"Lessive",
+"Papier abrasif grain 240"
+],
+"Sous-couche si besoin": [
+"Sous-couche"
+],
+"Première couche dans l'ordre": [
+"Laque pour boiseries"
+],
+"Égrener et seconde couche": [
+"Papier abrasif grain 240",
+"Laque pour boiseries"
+]
+},
+"Repeindre des boiseries": {
+"Préparer les boiseries": [
+"Lessive",
+"Papier abrasif grain 240"
+],
+"Masquer": [
+"Ruban de masquage"
+],
+"Peindre dans l'ordre": [
+"Laque pour boiseries"
+],
+"Seconde couche": [
+"Papier abrasif grain 240",
+"Laque pour boiseries"
+]
+},
+"Repeindre des volets en bois": {
+"Gratter et poncer": [
+"Papier abrasif"
+],
+"Traiter et sous-coucher le bois nu": [
+"Traitement du bois",
+"Sous-couche extérieure bois"
+],
+"Peindre deux couches": [
+"Peinture extérieure microporeuse",
+"Peinture antirouille"
+]
+},
+"Décaper une ancienne peinture": {
+"Tester le plomb et choisir la méthode": [
+"Bâche"
+],
+"Appliquer le gel": [
+"Décapant en gel"
+],
+"Retirer la peinture ramollie": [
+"Laine d'acier n° 1"
+],
+"Poncer jusqu'au bois": [
+"Papier abrasif grains 80, 120, 180"
+],
+"Finir et nettoyer": [
+"Papier abrasif grains 80, 120, 180",
+"Papier abrasif à l'eau",
+"Masque FFP3 jetable",
+"Bâche"
+]
+},
+"Appliquer une lasure": {
+"Poncer le bois neuf": [
+"Dégraissant pour bois exotique",
+"Papier abrasif"
+],
+"Nettoyer l'ancienne lasure": [
+"Lessive douce",
+"Papier abrasif"
+],
+"Retrouver un bois sain": [
+"Dégriseur",
+"Papier abrasif"
+],
+"Première couche": [
+"Lasure",
+"Chiffons non pelucheux"
+],
+"Couches suivantes": [
+"Papier abrasif",
+"Lasure"
+]
+},
+"Appliquer un vernis": {
+"Dépoussiérer à fond": [
+"Chiffon microfibre"
+],
+"Couche d'impression diluée": [
+"Vernis"
+],
+"Égrener": [
+"Papier abrasif grain 240"
+],
+"Deux couches de finition": [
+"Vernis"
+]
+},
+"Huiler un plan de travail": {
+"Huiler toutes les faces": [
+"Huile pour plan de travail",
+"Chiffons de coton"
+],
+"Essuyer l'excédent": [
+"Chiffons de coton"
+],
+"Recommencer": [
+"Huile pour plan de travail",
+"Papier abrasif grain 240"
+],
+"Laisser durcir et entretenir": [
+"Huile pour plan de travail"
+]
+},
+"Réparer un éclat ou un trou dans le bois": {
+"Garnir à la pâte à bois": [
+"Pâte à bois"
+],
+"Poncer à fleur": [
+"Papier abrasif"
+],
+"Garnir à la cire dure": [
+"Cire dure à reboucher"
+],
+"Préparer la pièce rapportée": [
+"Chute du même bois"
+],
+"Coller et araser": [
+"Colle à bois",
+"Papier abrasif"
+]
+},
+"Restaurer un meuble ancien": {
+"Traiter les insectes": [
+"Traitement insecticide pour bois"
+],
+"Nettoyer en douceur": [
+"Laine d'acier 000",
+"Essence de térébenthine"
+],
+"Recoller ce qui joue": [
+"Colle à bois"
+],
+"Reboucher et cirer": [
+"Cire d'abeille",
+"Laine d'acier 000"
+]
+},
+"Protéger du bois extérieur": {
+"Nettoyer et dégriser": [
+"Dégriseur"
+],
+"Saturer les lames": [
+"Saturateur",
+"Chiffons non pelucheux"
+],
+"Huiler le mobilier": [
+"Papier abrasif",
+"Huile pour bois extérieur",
+"Chiffons non pelucheux"
+]
+},
+"Poser une clôture en panneaux": {
+"Sceller le premier poteau": [
+"Poteaux",
+"Béton"
+],
+"Avancer panneau par panneau": [
+"Poteaux",
+"Panneaux",
+"Béton"
+]
+},
+"Poser des dalles sur lit de sable": {
+"Fonder": [
+"Géotextile",
+"Gravier"
+],
+"Tirer le sable": [
+"Sable"
+],
+"Poser": [
+"Dalles"
+],
+"Jointer": [
+"Sable"
+]
+},
+"Nettoyer une gouttière basse": {
+"Vider": [
+"Sac à déchets"
+],
+"Protéger": [
+"Crapaudine"
+]
+},
+"Construire un bac potager": {
+"Couper": [
+"Planches",
+"Tasseaux"
+],
+"Assembler": [
+"Vis inox"
+],
+"Doubler": [
+"Géotextile"
+]
+},
+"Souder proprement": {
+"Préparer": [
+"Plaque d'essai"
+],
+"Apporter l'étain": [
+"Étain sans plomb"
+]
+},
+"Utiliser un multimètre": {
+"Brancher les cordons": [
+"Piles"
+]
+},
+"Installer un ruban LED 12 V": {
+"Couper": [
+"Ruban LED 12 V"
+],
+"Raccorder": [
+"Connecteur jack",
+"Alimentation 12 V"
+]
+},
+"Lampe à détecteur avec ESP32": {
+"Régler le convertisseur": [
+"Convertisseur 12 V vers 5 V",
+"Alimentation 12 V"
+],
+"Alimenter": [
+"Carte ESP32",
+"Module MOSFET logique 3,3 V"
+],
+"Brancher le détecteur": [
+"Détecteur PIR HC-SR501"
+],
+"Brancher la commande": [
+"Ruban LED 12 V"
+]
+},
+"Fabriquer une bibliothèque sur mesure": {
+"Faire débiter": [
+"Panneaux (selon tes cotes, voir le guide)"
+],
+"Plaquer les chants": [
+"Chant thermocollant"
+],
+"Assembler le caisson": [
+"Vis à bois 4 × 50",
+"Colle à bois"
+],
+"Fond et équerrage": [
+"Panneau de fond"
+],
+"Étagères et fixation": [
+"Taquets",
+"Fixation anti-basculement"
+]
+},
+"Fabriquer une étagère murale": {
+"Couper et poncer": [
+"Contreplaqué 18 mm"
+],
+"Assembler": [
+"Vis à bois",
+"Colle à bois"
+],
+"Fixer au mur": [
+"Équerres de suspension",
+"Chevilles adaptées au mur"
+]
+},
+"Fabriquer un meuble bas avec portes et tiroirs": {
+"Débiter et plaquer": [
+"Panneaux (selon tes cotes)",
+"Chant thermocollant"
+],
+"Assembler le caisson": [
+"Vis à bois",
+"Panneau de fond"
+],
+"Monter les tiroirs": [
+"Coulisses de tiroir",
+"Poignées"
+],
+"Poser les portes": [
+"Charnières invisibles",
+"Poignées"
+]
+},
+"Fabriquer une étagère échelle": {
+"Tracer et couper les côtés": [
+"Panneaux pin massif 18 mm"
+],
+"Assembler": [
+"Vis à bois",
+"Colle à bois"
+],
+"Finir et fixer": [
+"Huile ou vernis",
+"Fixation anti-basculement"
+]
+},
+"Fabriquer une table basse": {
+"Couper": [
+"Carrelets pour les pieds",
+"Planches pour la ceinture",
+"Panneau pour le plateau"
+],
+"Assembler les cadres": [
+"Tourillons",
+"Colle à bois"
+],
+"Plateau et finition": [
+"Équerres",
+"Vernis ou huile"
+]
+},
+"Fabriquer un bureau": {
+"Couper et assembler": [
+"Carrelets",
+"Planches",
+"Panneau pour le plateau",
+"Tourillons",
+"Colle à bois",
+"Équerres"
+]
+},
+"Fabriquer un banc": {
+"Couper et assembler": [
+"Carrelets",
+"Planches",
+"Panneau pin massif",
+"Tourillons",
+"Colle à bois",
+"Fixations de plateau"
+]
+},
+"Fabriquer un établi": {
+"Couper": [
+"Carrelets 70 × 70",
+"Planches"
+],
+"Assembler la structure": [
+"Tourillons",
+"Colle à bois",
+"Équerres"
+],
+"Plateau double": [
+"Contreplaqué 18 mm",
+"Vis à bois",
+"Colle à bois"
+]
+},
+"Fabriquer un composteur": {
+"Couper et assembler": [
+"Planches traitées classe 4",
+"Carrelets traités",
+"Vis inox"
+]
+},
+"Fabriquer un abri à bûches": {
+"Appuis et cadres": [
+"Pieds de poteau",
+"Poteaux traités",
+"Carrelets",
+"Vis inox",
+"Équerres"
+],
+"Charpente": [
+"Chevrons",
+"Liteaux"
+],
+"Bardage et toit": [
+"Lames",
+"Plaques ondulées",
+"Vis inox"
+]
+},
+"Fabriquer un poulailler": {
+"Base et murs": [
+"Poteaux et carrelets traités",
+"Panneaux OSB",
+"Charnières",
+"Vis inox"
+],
+"Toit et intérieur": [
+"Plaques ondulées",
+"Loquets anti-renard"
+],
+"Le parc": [
+"Poteaux et carrelets traités",
+"Grillage soudé"
+]
+},
+"Fabriquer un car-port en bois": {
+"Plots béton": [
+"Béton",
+"Pieds de poteau"
+],
+"Structure": [
+"Poteaux douglas",
+"Poutres lamellé-collé",
+"Bastaings",
+"Chevrons",
+"Boulonnerie",
+"Vis de charpente"
+],
+"Couverture": [
+"Bac acier ou polycarbonate"
+]
+},
+"Monter une cloison en placo": {
+"Fixer les rails": [
+"Rails de 48 mm",
+"Bande résiliente",
+"Chevilles à frapper"
+],
+"Monter l'ossature": [
+"Montants de 48 mm",
+"Vis métal sur métal",
+"Chevilles à frapper"
+],
+"Encadrer la porte": [
+"Montants de 48 mm",
+"Rails de 48 mm",
+"Vis métal sur métal"
+],
+"Visser la première face": [
+"Plaques de plâtre BA13",
+"Vis à plaque de 25 mm"
+],
+"Garnir l'intérieur": [
+"Laine en panneaux de 45 mm",
+"Bois de renfort"
+],
+"Fermer la deuxième face": [
+"Plaques de plâtre BA13",
+"Vis à plaque de 25 mm"
+],
+"Traiter les joints et le pied": [
+"Bande à joint",
+"Enduit à joint",
+"Mastic acrylique"
+]
+},
+"Carreler un sol": {
+"Nettoyer et amorcer": [
+"Primaire d'accrochage"
+],
+"Dessiner la pose à sec": [
+"Carreaux de grès cérame",
+"Croisillons nivelants 4 mm"
+],
+"Gâcher la colle": [
+"Mortier-colle C2"
+],
+"Coller les carreaux entiers": [
+"Mortier-colle C2",
+"Carreaux de grès cérame",
+"Croisillons nivelants 4 mm"
+],
+"Couper et poser les bords": [
+"Carreaux de grès cérame",
+"Mortier-colle C2"
+],
+"Faire les joints": [
+"Mortier joint"
+],
+"Finir le tour": [
+"Plinthes carrelées et barre de seuil",
+"Mastic souple pour sol"
+]
+},
+"Faire un ragréage": {
+"Préparer le sol": [
+"Mortier de réparation",
+"Bande de mousse",
+"Tasseau"
+],
+"Passer le primaire": [
+"Primaire d'accrochage"
+],
+"Tout installer": [
+"Ragréage autolissant P3",
+"Second seau de 30 L"
+],
+"Gâcher et couler": [
+"Ragréage autolissant P3"
+]
+},
+"Humidité et moisissures : trouver la cause": {
+"Mesurer l'air": [
+"Hygromètre"
+],
+"Faire l'essai du film": [
+"Film plastique et adhésif"
+],
+"Nettoyer sans risque": [
+"Savon de ménage",
+"Sacs épais fermés",
+"Second seau",
+"Chiffons"
+],
+"Surveiller": [
+"Hygromètre"
+]
+},
+"Poser un sol vinyle clipsé": {
+"Acclimater les lames": [
+"Lames vinyle à clipser"
+],
+"Préparer le plan de pose": [
+"Sous-couche spéciale vinyle"
+],
+"Poser la première rangée": [
+"Lames vinyle à clipser",
+"Cales de 6 mm"
+],
+"Clipser les rangées": [
+"Lames vinyle à clipser",
+"Cales de 6 mm"
+],
+"Contourner tuyaux et portes": [
+"Lames vinyle à clipser"
+],
+"Finir les bords": [
+"Lames vinyle à clipser",
+"Plinthes",
+"Barre de seuil et ses vis"
+]
+},
+"Lisser un mur entier": {
+"Préparer le mur": [
+"Enduit de rebouchage",
+"Bâche et ruban"
+],
+"Charger le premier carré": [
+"Enduit de lissage en pâte"
+],
+"Couvrir tout le mur": [
+"Enduit de lissage en pâte"
+],
+"Croiser la deuxième passe": [
+"Enduit de lissage en pâte"
+],
+"Poncer à la lumière rasante": [
+"Abrasif grain 120 et 180",
+"Enduit de lissage en pâte"
+],
+"Bloquer avec la sous-couche": [
+"Sous-couche universelle"
+]
+},
+"Remplacer un robinet d'arrêt": {
+"Couper l'eau et vider": [
+"Chiffons"
+],
+"Refaire l'étanchéité": [
+"Ruban PTFE (téflon)"
+],
+"Visser le nouveau": [
+"Robinet d'arrêt équerre"
+],
+"Raccorder et essayer": [
+"Joints plats 12×17",
+"Flexible neuf"
+]
+},
+"Remplacer un WC": {
+"Couper l'eau et vider": [
+"Gants jetables et désinfectant",
+"Serpillière"
+],
+"Déposer l'ancien WC": [
+"Sacs à gravats",
+"Gants jetables et désinfectant"
+],
+"Nettoyer et présenter": [
+"Pack WC à poser",
+"Pipe de raccordement souple"
+],
+"Percer et fixer": [
+"Pack WC à poser",
+"Pipe de raccordement souple"
+],
+"Monter le réservoir": [
+"Pack WC à poser",
+"Flexible d'alimentation"
+],
+"Mettre en eau et finir": [
+"Silicone sanitaire"
+]
+},
+"Régler une fenêtre PVC": {
+"Nettoyer et huiler": [
+"Huile pour ferrures",
+"Savon neutre"
+],
+"Régler la pression": [
+"Joint de fenêtre",
+"Cales en bois"
+]
+},
+"Fixer un meuble haut ou une télé": {
+"Choisir la fixation": [
+"Chevilles adaptées au mur",
+"Vis de 6 mm au moins",
+"Traverse en bois"
+],
+"Tracer et percer": [
+"Ruban de masquage"
+],
+"Fixer le rail ou le support": [
+"Rail de suspension",
+"Vis de 6 mm au moins"
+]
+},
+"Poser un détecteur de fumée": {
+"Repérer et percer": [
+"Chevilles et vis",
+"Support adhésif ou aimanté",
+"Sac ou film plastique"
+],
+"Mettre la pile et fermer": [
+"Détecteur de fumée"
+]
+},
+"Plus d'eau chaude : trouver la cause": {
+"Contrôler le groupe de sécurité": [
+"Entonnoir siphon",
+"Vinaigre blanc",
+"Chiffon"
+]
+},
+"Brancher un lave-linge ou un lave-vaisselle": {
+"Raccorder l'eau": [
+"Tuyau d'arrivée d'eau",
+"Joints 20×27",
+"Robinet de machine",
+"Serpillière"
+],
+"Raccorder la vidange": [
+"Crosse de vidange",
+"Siphon avec prise machine"
+]
+},
+"Traiter une fissure": {
+"Lire la fissure": [
+"Jauge de fissure"
+],
+"La surveiller": [
+"Jauge de fissure"
+],
+"Remplir et poser la bande": [
+"Bande à fissure",
+"Enduit de rebouchage"
+],
+"Recouvrir et fondre": [
+"Enduit de lissage"
+],
+"Peindre": [
+"Sous-couche universelle"
+]
+},
+"Décoller du papier peint": {
+"Faire l'essai du coin": [
+"Pulvérisateur"
+],
+"Protéger la pièce": [
+"Bâche et ruban"
+],
+"Mouiller et attendre": [
+"Pulvérisateur",
+"Liquide vaisselle ou décollant"
+],
+"Décoller à plat": [
+"Sacs à gravats"
+],
+"Laver la colle": [
+"Second seau",
+"Chiffons"
+],
+"Réparer les accrocs": [
+"Enduit de rebouchage"
+]
+},
+"Poser une tringle ou un store": {
+"Percer et cheviller": [
+"Chevilles et vis",
+"Ruban de masquage"
+],
+"Poser la tringle ou le store": [
+"Tringle et ses supports",
+"Ou store"
+]
+},
+"Volet roulant bloqué": {
+"Nettoyer les coulisses": [
+"Lubrifiant sec au silicone",
+"Savon doux"
+],
+"Remettre une lame décalée": [
+"Lame de rechange"
+],
+"Changer les attaches": [
+"Attaches de tablier"
+]
+},
+"Remplacer une colonne de douche": {
+"Poser les raccords excentrés": [
+"Raccords excentrés",
+"Ruban PTFE (téflon)"
+],
+"Raccorder et éprouver": [
+"Colonne de douche",
+"Joints plats à filtre 20×27"
+],
+"Fixer la barre": [
+"Colonne de douche",
+"Silicone sanitaire"
+],
+"Finir et régler": [
+"Silicone sanitaire"
+]
+},
+"Faire les bandes à joint du placo": {
+"Contrôler et reboucher": [
+"Enduit à joint à prise normale"
+],
+"Préparer l'enduit": [
+"Enduit à joint à prise normale"
+],
+"Poser les bandes": [
+"Bande à joint papier",
+"Enduit à joint à prise normale"
+],
+"Faire les angles": [
+"Bande armée ou cornière",
+"Bande à joint papier"
+],
+"Couvrir, puis finir large": [
+"Enduit à joint à prise normale"
+],
+"Poncer et bloquer": [
+"Abrasif grain 120 et 180",
+"Sous-couche pour plaques"
+]
+},
+"Faire l'étanchéité sous carrelage": {
+"Préparer le support": [
+"Primaire"
+],
+"Poser bandes et manchettes": [
+"Bandes d'étanchéité",
+"Manchettes pour tuyaux",
+"Résine d'étanchéité (SPEC)"
+],
+"Passer la première couche": [
+"Résine d'étanchéité (SPEC)"
+],
+"Croiser la deuxième": [
+"Résine d'étanchéité (SPEC)"
+],
+"Carreler sans percer": [
+"Colle à carrelage compatible"
+]
+},
+"Raccorder du multicouche ou du PER": {
+"Couper l'eau et vider": [
+"Serpillière"
+],
+"Couper, calibrer, courber": [
+"Tube multicouche 16 × 2"
+],
+"Emboîter et regarder": [
+"Raccords à sertir",
+"Raccord de reprise",
+"Robinet d'arrêt",
+"Ruban PTFE (téflon)"
+],
+"Sertir une seule fois": [
+"Raccords à sertir"
+],
+"Éprouver avant de fermer": [
+"Colliers"
+]
+},
+"Poser un meuble vasque": {
+"Relever et choisir": [
+"Meuble et vasque"
+],
+"Déposer l'ancien lavabo": [
+"Serpillière",
+"Chiffons"
+],
+"Tracer et percer": [
+"Chevilles et vis tire-fond",
+"Silicone sanitaire"
+],
+"Fixer le meuble": [
+"Meuble et vasque"
+],
+"Équiper la vasque": [
+"Mitigeur de lavabo",
+"Joints neufs",
+"Flexibles neufs"
+],
+"Raccorder": [
+"Siphon à faible encombrement",
+"Flexibles neufs"
+],
+"Éprouver et coller": [
+"Silicone sanitaire"
+]
+},
+"Poser un bloc-porte intérieur": {
+"Préparer le cadre": [
+"Bloc-porte",
+"Vernis ou bouche-pores",
+"Tasseau pour deux entretoises",
+"Ruban de masquage"
+],
+"Caler d'aplomb": [
+"Cales en bois en biseau"
+],
+"Fixer": [
+"Vis et chevilles longues"
+],
+"Remplir le jeu": [
+"Mousse à faible expansion"
+],
+"Habiller et finir": [
+"Baguettes ou chambranles",
+"Poignées et serrure"
+]
+},
+"Poser un doublage isolant": {
+"Couper les panneaux": [
+"Panneaux de doublage"
+],
+"Poser les plots": [
+"Mortier adhésif",
+"Primaire"
+],
+"Lever et régler": [
+"Panneaux de doublage"
+],
+"Fermer l'air": [
+"Mousse expansive",
+"Mastic acrylique"
+],
+"Finir": [
+"Bande et enduit à joint"
+]
+},
+"Couler une petite dalle extérieure": {
+"Creuser et tasser": [
+"Géotextile",
+"Gravier concassé",
+"Sable"
+],
+"Coffrer avec la pente": [
+"Planches et piquets",
+"Bande de désolidarisation"
+],
+"Film et treillis": [
+"Film polyéthylène",
+"Treillis soudé et cales"
+],
+"Mélanger le béton": [
+"Ciment",
+"Mélange sable et gravier"
+],
+"Garder humide et attendre": [
+"Film polyéthylène"
+]
+}
+}

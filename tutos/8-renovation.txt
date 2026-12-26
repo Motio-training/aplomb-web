@@ -1,0 +1,1029 @@
+@@Monter une cloison en placo|Finitions|2|≈ 2 jours + séchage|25 à 45 € le m²|AR
+Couper une pièce en deux avec une ossature en métal et des plaques de plâtre, porte comprise.
+G: cloison-placo
+S: Câbles et tuyaux cherchés avant de percer. Avant de toucher un fil : circuit coupé, manette bloquée au cadenas, absence de tension vérifiée au VAT. Gants pour la tôle, lunettes et masque pour percer, plaques portées à deux. Aucun trou dans un sol chauffant.
+M: Plaques de plâtre BA13, Rails de 48 mm, Montants de 48 mm, Laine en panneaux de 45 mm, Bande résiliente, Vis à plaque de 25 mm, Vis métal sur métal, Chevilles à frapper, Bois de renfort, Bande à joint, Enduit à joint, Mastic acrylique, Cales de 1 cm
+O: Niveau laser, Cordeau, Mètre ruban, Niveau à bulle, Détecteur de matériaux, Crayon, Perceuse-visseuse, Perforateur, Cutter, Scie égoïne, Escabeau, Couteau à enduire, Gants, Lunettes, Masque FFP2, Forets à béton, VAT, Bloqueur de disjoncteur et cadenas, Cisaille à tôle
+F: Nico
+I: Une cloison en placo, c'est un squelette en métal pris entre deux peaux de plâtre. Les rails se fixent au sol et au plafond, les montants s'emboîtent dedans tous les 60 cm, et les plaques se vissent sur les montants. Seule, l'ossature se tord à la main ; une fois les deux faces vissées, elle ne bouge plus. Ce sont les plaques qui la raidissent, d'où l'importance de chaque vis. ¶ Trois choses font une bonne cloison : un tracé juste au sol et à l'aplomb au plafond, des joints qui ne tombent jamais en face l'un de l'autre ni au coin de la porte, et tout ce qui doit passer dedans prévu avant de fermer la deuxième face. Une cloison ne porte rien : elle sépare. Pour ouvrir ou enlever un mur existant, c'est un autre métier.
+E: Tracer au sol et au plafond :: Mesure depuis le mur parallèle la même distance aux deux bouts, et marque deux points. Claque un trait au cordeau entre les deux, puis un second à 48 mm : le rail se pose entre les deux. Marque la porte : 80 cm de vide ici, ou la cote exacte donnée par la notice de ton bloc-porte. Reporte les traits au plafond et sur les murs, au laser ou au fil à plomb. Marque l'emplacement des montants tous les 60 cm, en comptant depuis le mur de départ. Passe le détecteur le long de tous les traits, au sol, au plafond et sur les murs.
+D: 1 h
+V: Tout se joue ici. Le rail d'en haut doit être exactement à l'aplomb de celui d'en bas : un écart de 1 cm, et la cloison penche du sol au plafond, avec une porte qui s'ouvre toute seule. Je trace d'abord le sol, en partant d'un mur de référence et en mesurant aux deux bouts. Ensuite seulement je monte le trait au plafond, au laser ou au fil à plomb, jamais en remesurant depuis le mur : les murs ne sont pas d'aplomb.
+K: Le fil à plomb tenu sur le trait du plafond tombe sur le trait du sol, aux deux bouts et au milieu.
+R: Le trait du plafond s'écarte : efface-le et reporte-le depuis le sol. Garde un seul trait par ligne, sinon tu suivras le mauvais.
+E: Fixer les rails :: Coupe les rails à la cisaille, une aile après l'autre, puis l'âme. Rabats les coins qui dépassent : ils tranchent. Colle la bande résiliente sous le rail du sol, sous celui du plafond et au dos des montants de départ. Pose le rail du sol entre les deux traits, en laissant libre le passage de la porte. Perce à travers le rail et fixe : une cheville à moins de 10 cm de chaque bout, puis une tous les 60 cm au plus. Fixe le rail du plafond de la même façon : cheville dans le béton, vis dans une solive ou dans une fourrure du plafond en plaques. Contrôle encore l'aplomb des deux rails avant de continuer.
+D: 1 à 2 h
+V: Je colle la bande résiliente sous le rail avant de le poser. Elle écrase les petits creux du sol et empêche les bruits de pas de monter dans la tôle. Le rail du sol s'arrête de chaque côté de la porte ; celui du plafond passe tout droit. Au plafond, la question est de savoir dans quoi je visse : du béton, une solive ou une fourrure tiennent, une plaque de plâtre seule ne suffit pas toujours.
+K: Tu tires sur le rail à la main, au milieu et aux bouts : il ne bouge pas et ne se soulève pas.
+R: Une cheville tourne dans son trou : perce à côté, à 5 cm, et garde le trou raté. Un plancher ou un plafond qui s'effrite au perçage ne tiendra pas la cloison : arrête-toi et fais-le regarder.
+E: Monter l'ossature :: Mesure la hauteur à chaque montant : le sol et le plafond ne sont jamais parallèles. Coupe à cette hauteur moins 1 cm. Fixe le premier montant contre le mur, bande résiliente au dos, chevilles tous les 60 cm au plus. Place les autres tous les 60 cm d'axe en axe, ouvertures du même côté, trous de passage à la même hauteur. Contrôle l'aplomb au niveau, puis tiens chaque montant avec une vis métal en haut et en bas.
+D: 1 à 2 h
+V: Je coupe les montants 1 cm plus courts que la hauteur entre les rails. Trop longs, ils se cintrent et la cloison fait un ventre. Je les engage de biais dans le rail du bas puis du haut, et je les tourne d'un quart de tour. Toutes les ouvertures du C regardent du même côté : la vis mord ainsi d'abord près de l'âme du montant, là où il est rigide, et la plaque suivante vient s'aligner sans décalage.
+K: Mesurés en bas, au milieu et en haut, les montants sont à 60 cm d'axe en axe, et le niveau est à l'aplomb sur deux faces.
+R: Un montant tombé 1 cm à côté : dévisse et décale. Les plaques font 1,20 m : au bout de deux montants, leur bord doit tomber au milieu de l'aile.
+E: Encadrer la porte :: Lis la notice du bloc-porte : elle donne la largeur et la hauteur du vide à laisser. Pose un montant entier de chaque côté du vide, dos tourné vers la porte, vissé dans les rails en haut et en bas. Coupe un rail à la largeur du vide plus 30 cm, entaille les ailes à 15 cm de chaque bout et plie. Visse ce linteau de niveau entre les deux montants, à la hauteur donnée par la notice. Ajoute un bout de montant au milieu, du linteau au plafond, sur le repère des 60 cm. Pour une porte lourde ou vitrée, suis la notice : elle demande des montants doublés ou renforcés de bois.
+D: 1 h
+V: Une porte tire et claque des milliers de fois. Un vide laissé simplement entre deux plaques ne tiendrait pas : il lui faut deux montants entiers, du sol au plafond, et un linteau. Je fais le linteau dans une chute de rail : deux coupes dans les ailes, je plie, et j'ai deux pattes à visser. Un bout de montant entre le linteau et le plafond servira à visser le joint des plaques.
+K: Les deux diagonales du vide sont égales à 2 mm près, et les montants sont d'aplomb.
+R: Les diagonales diffèrent : un montant a bougé. Desserre son pied, remets-le d'aplomb et revisse avant de toucher aux plaques.
+X: Avant de continuer, présente l'huisserie dans son vide si tu l'as déjà. Le guide « Poser un bloc-porte intérieur » explique le réglage : une cloison de 72 mm se marie avec une huisserie prévue pour cette épaisseur, et ça se choisit à l'achat.
+E: Visser la première face :: Coupe les plaques à la hauteur moins 1 cm : cutter d'un côté, on casse, cutter dans le pli. Pars du mur avec une plaque entière, plaquée contre le plafond. Vérifie que son bord tombe au milieu d'un montant. Visse tous les 30 cm sur chaque montant, à 1 cm au moins des bords. Autour de la porte, découpe la plaque d'un seul morceau, en U ou en L : aucun joint au coin de la porte. Garde au moins 20 cm entre le bord de la porte et le premier joint qui monte du sol au plafond.
+D: 2 à 3 h
+V: La plaque se pose debout, serrée contre le plafond et décollée du sol de 1 cm : elle ne boira pas l'eau d'un sol lavé ou d'une petite fuite. Je la lève au pied, avec une cale qui fait levier. Je visse en partant du milieu de la plaque vers les bords, pour ne pas enfermer une bosse. La tête de vis s'arrête juste sous la surface : si elle crève le carton, elle ne tient plus rien.
+K: Une règle posée à cheval sur deux plaques ne bascule pas, et les têtes de vis se sentent en creux léger sous le doigt.
+R: Une vis a troué le papier de la plaque : laisse-la et ajoutes-en une à 5 cm. Une vis qui tourne dans le vide a manqué le montant : retire-la, retrouve l'axe et recommence à côté.
+X: Fais-toi aider pour les plaques, même si la première passe toute seule. À partir de la troisième, la fatigue fait lâcher un coin, et un coin écrasé se voit encore sous la peinture.
+E: Garnir l'intérieur :: Passe les gaines électriques dans les trous des montants, sans arête vive ; aucun câble hors d'une gaine. Fais ajouter ou raccorder un circuit par un électricien. Pour remplacer un appareil existant, suis les guides d'électricité : circuit coupé, manette bloquée au cadenas, absence de tension vérifiée au VAT. Visse les renforts en bois entre les montants : meuble haut, télé, lavabo, barre d'appui. Glisse la laine entre les montants, sans la tasser ni laisser de vide, gaines au bas de la laine. Mesure depuis le sol et depuis le mur la position de chaque renfort et de chaque gaine, et prends une photo.
+D: 1 à 2 h
+V: C'est le moment où la cloison est ouverte, et il ne reviendra pas. Je passe les gaines dans les trous des montants, en bas, derrière la laine. Je pose les renforts : une pièce de bois vissée entre deux montants, à la hauteur des futures fixations. Une cheville dans une plaque seule ne porte pas un meuble de cuisine plein. Puis je photographie chaque travée avec un mètre dans le champ.
+K: La laine tient seule, aucun jour ne se voit autour, et chaque gaine arrive à sa boîte.
+R: La laine descend : le panneau est trop étroit. Recoupe-le 1 à 2 cm plus large que l'espace, il doit se coincer.
+E: Fermer la deuxième face :: Pars du même mur que la première face, avec une bande de 60 cm. Continue en plaques entières, toujours en butée au plafond. Perce au fur et à mesure les trous des boîtes, avant de visser la plaque, en reportant les cotes. Au-dessus de la porte, place le joint au milieu du linteau, sur le bout de montant. Visse tous les 30 cm, du milieu vers les bords.
+D: 2 à 3 h
+V: De ce côté, je démarre avec une demi-plaque de 60 cm. Tous les joints se décalent d'un montant par rapport à l'autre face : la plaque d'en face passe toujours tout droit derrière un joint. Si deux joints tombaient sur le même montant, la cloison garderait une ligne faible sur toute sa hauteur, et la fissure suivrait.
+K: Tu tapes du poing au milieu d'une plaque : la cloison sonne mat et ne vibre pas.
+E: Traiter les joints et le pied :: Rebouche les trous de vis et les accrocs, puis pose les bandes sur tous les raccords et dans les angles. Suis le guide « Faire les bandes à joint du placo » pour les trois passes et le ponçage. Ferme le vide du bas au mastic acrylique, ou avec le produit d'étanchéité prévu sous carrelage dans une pièce d'eau. Passe une impression sur toute la surface avant la peinture ou le papier peint.
+D: 3 h + séchage
+V: Les raccords se finissent en bande et en enduit, comme au plafond : trois passes fines, de plus en plus larges. Le geste a son propre guide. Le vide de 1 cm en bas reste sous la plinthe. Dans une pièce d'eau, je ne le laisse pas ouvert : l'eau du sol remonte dans le plâtre par là.
+K: Une lampe tenue contre la cloison ne montre ni bosse ni creux aux raccords.
+P: Placer un joint de plaque au ras de la porte ou en face d'un joint de l'autre côté : la fissure revient toujours.
+C: Aplomb sur les deux faces, joints décalés, cloison qui ne vibre pas quand on tape au milieu.
+Q: Un mur existant à ouvrir ou à enlever, une cloison plus haute que 3 m, un sol chauffant dont tu n'as pas les plans, une cloison coupe-feu vers un garage ou une partie commune, un plancher ancien qui plie, une salle de bains entière à créer. Le raccordement d'un nouveau circuit revient à un électricien.
+Z: Range les photos de l'intérieur avec les papiers du logement : dans dix ans, elles diront où percer. Et regarde les raccords après le premier hiver : une fissure fine au plafond vient souvent du bâtiment qui a travaillé, elle se reprend à l'enduit.
+@@Carreler un sol|Finitions|2|≈ 2,5 jours + séchage|30 à 70 € le m²|AD
+Coller des carreaux de grès sur un sol plat, joints compris.
+G: carreler-sol
+S: Pas de meuleuse sur du grès sans masque FFP2, lunettes et casque antibruit, dehors ou à l'eau : la poussière contient de la silice. Gants pour la colle et le mortier.
+M: Carreaux de grès cérame, Mortier-colle C2, Primaire d'accrochage, Mortier joint, Croisillons nivelants 4 mm, Mastic souple pour sol, Plinthes carrelées et barre de seuil, Lessive, Chiffons
+O: Mètre ruban, Cordeau, Équerre, Crayon, Malaxeur, Seau, Truelle, Spatule crantée, Carrelette, Maillet caoutchouc, Meuleuse d'angle, Raclette à joint, Éponge, Aspirateur de chantier, Genouillères, Lunettes, Gants, Casque antibruit, Masque FFP2, Rouleau, Tournevis, Règle de 2 m
+F: Julia
+I: Un carrelage de sol dure des dizaines d'années, à deux conditions : que le support soit plat, sec et solide, et que la colle touche le carreau partout. Un carreau posé sur des boudins de colle sonne creux, puis se fend sous un pied de chaise. Le résultat attendu : des joints alignés d'un mur à l'autre, aucun carreau qui accroche le pied, et des coupes larges aux quatre murs. ¶ Je t'organise ça sur trois jours. Le premier : contrôler et préparer le sol, puis dessiner la pose à sec. Le deuxième : coller, du fond vers la porte. Le troisième : les joints. Entre les deux derniers, personne ne marche dessus. La colle se choisit d'après la taille des carreaux et le support : lis son sac avant de l'acheter.
+E: Contrôler le sol :: Pose la règle de 2 m dans plusieurs sens : le jour dessous ne dépasse pas 5 mm. Promène une petite règle de 20 cm : pas plus de 2 mm. Gratte la surface au tournevis : elle ne doit pas s'effriter ni faire de poudre. Verse un peu d'eau : elle est bue en quelques minutes. Si elle perle, le sol est gras ou fermé, il faudra un primaire adapté. Sur un ancien carrelage, tape chaque carreau : neuf sur dix au moins doivent sonner plein. Recolle ou rebouche les autres.
+D: 1 h
+V: Avant d'acheter la colle, regarde ces quatre points : plat, solide, sec, propre. Un carreau de 45 cm ne se plie pas sur une bosse, il bascule dessus. Je promène donc la règle dans tous les sens et je note les creux au crayon, directement sur le sol. Un sol qui dépasse la tolérance n'est pas perdu : il se ragrée, et c'est bien plus rapide que de corriger à la colle carreau par carreau.
+K: Les creux sont repérés au crayon, tous sous 5 mm, et rien ne s'effrite.
+R: Plus de 5 mm, ou un sol qui penche en creux : fais d'abord un ragréage (guide « Faire un ragréage »). Une tache sombre qui revient après séchage : cherche d'où vient l'eau avant de carreler.
+E: Nettoyer et amorcer :: Retire les plinthes, racle les restes de colle et de plâtre. Aspire deux fois. Sur un ancien carrelage, lessive, rince et laisse sécher. Passe le primaire au rouleau, en couche fine, sans flaque. Laisse sécher le temps donné par la notice, et ne marche plus dessus en chaussures sales.
+D: 1 h + séchage
+V: La colle tient à ce qu'elle touche. Si elle touche de la poussière, elle tient à la poussière. J'aspire deux fois, une fois dans chaque sens, puis je passe le primaire. Son rôle change selon le sol : sur une chape qui boit, il l'empêche de pomper l'eau de la colle ; sur un vieux carrelage lisse, il crée une accroche. C'est pour ça qu'il y en a plusieurs.
+K: Une main passée sur le sol sec ressort propre, et la surface a un aspect uniforme.
+E: Dessiner la pose à sec :: Trace au cordeau le milieu de la pièce dans les deux sens, et vérifie l'angle droit : 60 cm d'un côté, 80 de l'autre, 1 m en diagonale. Pose une ligne de carreaux à sec dans chaque sens, croisillons compris. Décale d'un demi-carreau si une coupe fait moins de la moitié d'un carreau. Regarde depuis la porte : l'alignement que tu vois en entrant compte plus que les autres. Trace les deux axes définitifs, le long des premiers carreaux entiers du fond.
+D: 1 h
+V: C'est l'étape qui décide de l'allure de la pièce. On cherche des coupes larges et égales aux deux bouts. Il n'y a que deux possibilités dans chaque sens : un joint au milieu de la pièce, ou un carreau au milieu. Je calcule les deux et je garde celle qui donne les plus grandes coupes. Ici, un carreau au milieu : 40 cm de chaque côté dans la longueur, 36 cm dans la largeur.
+K: Les deux axes sont d'équerre, et aucune coupe ne fait moins d'un tiers de carreau.
+R: La pièce n'est pas d'équerre : garde les axes droits et laisse les coupes varier. Un joint qui part en biais se voit, une coupe plus large d'un côté beaucoup moins.
+E: Gâcher la colle :: Verse dans le seau la quantité d'eau froide écrite sur le sac. Ajoute la poudre et mélange à vitesse lente, sans faire de bulles. Laisse reposer une dizaine de minutes, puis remue encore. Teste : sur la truelle, la pâte garde ses sillons et ne coule pas. N'ajoute jamais d'eau à une colle qui commence à durcir : jette-la.
+D: 20 min
+V: Prépare seulement ce que tu poses en une demi-heure : la moitié d'un sac pour commencer. L'eau d'abord, la poudre ensuite, sinon elle fait des paquets au fond. La pause au milieu n'est pas du temps perdu : elle laisse les résines se dissoudre, et la colle change de texture quand on la remue une seconde fois.
+K: La pâte est lisse, et un sillon tracé dedans reste debout.
+R: Trop liquide : ajoute un peu de poudre et remue. Des grumeaux : attends cinq minutes et recommence à mélanger.
+E: Coller les carreaux entiers :: Étale la colle au côté lisse sur 1 à 2 m², puis strie avec les dents, spatule à 45°. Beurre le dos du carreau d'une couche mince, au côté lisse. Pose le premier carreau dans l'angle des deux axes, fais-le glisser de quelques millimètres en travers des sillons, puis tape au maillet. Mets les croisillons nivelants sur chaque côté et serre-les. Décolle le troisième carreau : son dos doit être couvert. Repose-le avec de la colle fraîche. Essuie tout de suite la colle qui remonte dans les joints. Avance rangée par rangée, contrôle à la règle toutes les deux rangées, et termine à la porte.
+D: 1 journée
+V: Je travaille par bandes de 1 à 2 m², du fond vers la porte. La colle va des deux côtés : striée au sol, et une couche mince au dos du carreau. Avec un grès aussi dense, c'est ce qui évite les creux. Les sillons vont tous dans le même sens, parallèles au petit côté, pour laisser l'air s'échapper. Avant de continuer après les trois premiers, j'en décolle un et je regarde son dos.
+K: La règle posée en travers de trois carreaux ne bascule pas, et l'ongle passé sur un joint n'accroche pas.
+R: Un carreau dépasse : tant que la colle est fraîche, tape au maillet ou décolle-le et reprends la colle. Le lendemain, il faudrait le casser.
+X: Touche la colle au doigt avant chaque carreau. Dès qu'elle ne laisse plus de trace, une peau s'est formée : racle-la et remets de la fraîche. En été, ça peut prendre dix minutes.
+E: Couper et poser les bords :: Trace la coupe par report, comme sur le dessin. Retire la largeur du joint et les 5 mm du bord avant de couper. Raye d'un trait ferme, sans repasser, puis casse avec le levier. Pour une encoche autour d'un tuyau, trace un gabarit sur l'emballage des carreaux, puis coupe à la meuleuse avec un disque diamant, dehors. Encolle au dos les pièces étroites, et pose le bord coupé côté mur.
+D: 3 h
+V: Les coupes se posent quand les carreaux entiers ont pris, pour avoir un sol où s'appuyer. Je ne mesure pas : je reporte. Un carreau posé sur le dernier entier, un second en butée contre le mur, et le trait suit le mur même quand il est de travers. Fais un premier essai sur une chute : la carrelette demande une rayure franche, en une seule fois.
+K: Le bord coupé est côté mur, avec 5 mm de vide tout le long, sans colle dedans.
+R: Le carreau casse de travers : la rayure était hésitante ou repassée. Change la molette si elle ne crisse plus régulièrement.
+E: Laisser prendre :: Ferme l'accès à la pièce pendant 24 h, ou le temps écrit sur le sac de colle. Garde la pièce au-dessus de 5 °C, sans chauffage direct. Casse ensuite les têtes des croisillons au maillet, dans le sens du joint.
+D: 24 h
+V: Une nuit au moins sans marcher dessus. Un carreau bougé pendant la prise paraît tenir, mais il est décollé. Ferme la pièce, et préviens tout le monde.
+K: Un carreau tapé du doigt sonne plein, et aucun croisillon ne dépasse.
+E: Faire les joints :: Vide les joints de toute colle qui remonte, puis aspire. Gâche le mortier en pâte épaisse et pousse-le dans les joints à la raclette, en diagonale. Quand il devient mat, passe l'éponge à peine humide, en diagonale aussi. Rince-la souvent. Garde vide le tour de la pièce : aucun mortier contre les murs. Essuie le voile blanc au chiffon sec une fois le joint dur.
+D: 2 à 3 h
+V: Garnis par zones de 2 à 3 m², en commençant loin de la porte. La raclette passe en diagonale : dans le sens du joint, son bord creuserait le mortier. Le bon moment pour l'éponge, c'est quand le joint perd son brillant. Trop tôt, tu le vides ; trop tard, le voile est sec et il faut gratter.
+K: Les joints ont tous la même hauteur, juste sous le bord des carreaux, sans trou.
+X: Sur un sol neuf, n'attends pas plusieurs jours pour le voile de ciment. Une fois durci, il demande un produit acide, qui attaque aussi les joints s'ils sont trop jeunes.
+E: Finir le tour :: Colle les plinthes au mur, 2 à 3 mm au-dessus du sol. Remplis ce filet au mastic souple. Pose la barre de seuil, fixée d'un seul côté. Attends au moins 36 h après les joints avant de remettre les meubles, ou le temps écrit sur les sacs.
+D: 1 h
+V: Il reste le vide du bord. Il ne se remplit pas de mortier : c'est lui qui laisse le carrelage bouger. La plinthe le cache, collée au mur et non au sol, avec un filet de mastic souple dessous. Au seuil, la barre fait la même chose entre les deux pièces.
+K: Aucun mortier dur ne relie le sol au mur, et les portes passent sans frotter.
+P: Encoller une seule face d'un grand carreau : il sonne creux et finit par se fendre.
+C: Règle de 2 m qui ne bascule pas, carreaux qui sonnent plein, vide de 5 mm au bord.
+Q: Un plancher en bois, une dalle fissurée ou humide, un sol chauffant sans plans, une douche de plain-pied, une terrasse ou un balcon, et les carreaux de plus de 60 cm : la tolérance devient trop fine pour un premier sol.
+Z: Garde les plans de pose et cinq carreaux : dans quelques années, la même teinte n'existera plus. Pour le lavage, une serpillière bien essorée suffit ; l'eau qui stagne fatigue les joints bien avant les carreaux.
+@@Faire un ragréage|Finitions|2|5 h 40 + séchage|6 à 12 € le m²|AD
+Couler une pâte qui se met à plat toute seule, avant un carrelage, un parquet ou un vinyle.
+G: ragreage
+S: Gants, lunettes et masque FFP2 pour la poudre et le ponçage. Trous bouchés avant de couler.
+M: Ragréage autolissant P3, Primaire d'accrochage, Mortier de réparation, Bande de mousse, Tasseau, Lessive sodée, Second seau de 30 L
+O: Mètre ruban, Crayon, Grattoir, Aspirateur de chantier, Malaxeur, Seau, Rouleau, Taloche, Ponceuse, Cutter, Genouillères, Gants, Lunettes, Masque FFP2, Règle de 2 m, Lisseuse, Rouleau débulleur, Semelles à picots
+F: Nico
+I: Un ragréage, c'est une pâte de ciment assez liquide pour couler dans les creux et se mettre à plat toute seule. Elle corrige quelques millimètres, pas une pente : si ta bille roule d'un bout à l'autre de la pièce, il faut une chape. Le résultat attendu est un sol dur, lisse au toucher, où la règle de 2 m ne laisse presque plus passer de jour. ¶ La pâte vit vingt minutes, et elle ne pardonne pas l'improvisation. Tout ce qui compte se fait avant d'ouvrir le premier sac : un sol propre, les trous bouchés, l'eau déjà mesurée dans les seaux et quelqu'un pour gâcher pendant que tu étales. Le coulage, lui, dure moins d'une heure.
+E: Relever les creux :: Pose la règle sur une douzaine de points, en la faisant tourner. Écris le jour en millimètres au sol, à chaque point. Entoure les bosses : elles se retirent à la meuleuse, avec aspiration. Calcule la moyenne, puis les sacs : surface × moyenne × 1,5 kg. Mesure la hauteur sous la porte, revêtement compris.
+D: 45 min
+V: Je fais tourner la règle autour de plusieurs points et je lis le jour le plus grand dessous. J'écris le chiffre au sol, au crayon. En faisant la moyenne, je sais combien de sacs acheter ; en regardant le plus grand, je sais si le produit suffit. Une bosse isolée coûte cher : elle oblige à noyer toute la pièce pour la rattraper. Mieux vaut la raboter.
+K: Tu as douze chiffres au sol, aucun au-dessus de l'épaisseur maximale du sac, et le nombre de sacs.
+R: Un creux dépasse 10 mm : remplis-le la veille au mortier de réparation, au ras de la règle.
+E: Préparer le sol :: Gratte plâtre, colle et peinture qui s'écaillent. Bouche les trous et les fissures ouvertes au mortier de réparation, puis laisse durcir. Dégraisse à la lessive sodée si le sol est gras, rince et laisse sécher. Colle la bande de mousse contre les murs et autour des tuyaux. Fixe un tasseau au seuil, à la hauteur voulue, et étanche son pied. Aspire deux fois, bords compris.
+D: 2 h
+V: La pâte est assez fluide pour disparaître dans un trou de la taille d'un doigt et couler chez le voisin du dessous. Je bouche donc tout ce qui traverse : passages de tuyaux, fissures ouvertes, vide au pied des murs. Le tour de la pièce reçoit une bande de mousse. Le sol ragréé garde ainsi un peu de jeu, et les joints de la dalle restent libres eux aussi.
+K: Un seau d'eau renversé en pensée ne trouverait aucune sortie, et la main ressort propre du sol.
+R: Le sol fait encore de la poudre quand tu le frottes : le béton s'effrite en surface. Ponce jusqu'au dur, ou fais-le voir ; aucun primaire ne répare une dalle qui part en sable.
+E: Passer le primaire :: Étale le primaire au rouleau, en couche fine et régulière, dans deux sens. Repousse les flaques : elles sèchent en film et se décollent. Laisse sécher selon la notice ; il devient transparent ou change d'aspect. Un sol qui a tout bu en reçoit une deuxième couche.
+D: 30 min + séchage
+V: Sans primaire, une dalle sèche boit l'eau du ragréage en quelques minutes : il fige avant de s'être mis à plat et laisse des bulles. Le primaire ferme ces pores. Sur du carrelage, le problème est inverse, rien ne rentre : il faut un primaire chargé de sable, qui donne de la prise.
+K: Une goutte d'eau posée sur le primaire sec reste en surface quelques minutes.
+E: Tout installer :: Affiche au mur les temps de ton sac : repos, étalement, fin. Mesure l'eau dans chaque seau, au demi-litre près. Pose les outils propres et une bassine d'eau à la porte. Partage les rôles : l'un gâche, l'autre étale. Ferme les fenêtres et baisse les stores.
+D: 20 min
+V: Je prépare le coulage comme une cuisine. Les sacs ouverts et alignés près de la porte, l'eau mesurée d'avance dans chaque seau, le malaxeur branché, les outils mouillés. Une fois la pâte versée, il n'y a plus le temps de chercher un cutter.
+K: Tu peux enchaîner deux sacs sans sortir de la pièce.
+E: Gâcher et couler :: Verse la poudre dans l'eau en malaxant, 2 minutes, jusqu'à une pâte sans grumeau. Laisse reposer le temps écrit, puis verse au fond de la pièce. Étale à la lisseuse, en appuyant d'abord pour faire mordre la pâte sur le sol. Enchaîne le sac suivant contre le bord encore liquide. Passe le rouleau débulleur, semelles à picots aux pieds, avant 15 minutes. N'ajoute jamais d'eau pour réveiller une pâte qui épaissit : jette-la.
+D: 1 h
+V: Je verse au fond de la pièce, en ruban, et je tire la pâte avec la lisseuse presque à plat. Elle finit le travail seule : je la guide, je ne la lisse pas. Le deuxième sac doit arriver contre le premier tant qu'il est liquide. Le débulleur passe tout de suite derrière, une fois, lentement ; après un quart d'heure, il laisserait des trous qui ne se refermeraient plus.
+K: La surface brille d'un seul tenant, sans ligne entre deux sacs ni bulle ouverte.
+R: Une vague reste entre deux sacs : ne la reprends pas. Laisse durcir, ponce la crête, et si besoin passe une deuxième couche fine.
+X: Celui qui gâche compte les minutes à voix haute. C'est lui qui voit arriver la fin d'un sac, pas celui qui étale.
+E: Laisser durcir :: Garde les portes et les fenêtres fermées, sans chauffage direct. Marche dessus seulement après 4 à 6 heures, en chaussettes ou chaussures propres. Attends le délai du sac pour ton revêtement : souvent 1 jour pour un carrelage, 2 à 3 jours pour un vinyle ou un parquet.
+D: 24 h
+V: L'eau doit s'en aller lentement. Un radiateur poussé ou une fenêtre ouverte sèche le dessus avant le dessous, et la surface se fend en étoile. On peut marcher dessus après quelques heures, mais le revêtement, lui, attend que toute l'épaisseur soit sèche.
+K: Le sol a la même couleur claire partout. Une zone plus foncée est encore humide.
+E: Contrôler et reprendre :: Repasse la règle sur les douze points. Ponce les crêtes, masque sur le nez, puis aspire. Retire le tasseau et coupe au cutter la bande de mousse qui dépasse. Si tu dois recouler, remets du primaire avant.
+D: 1 h
+V: Je refais le tour avec la règle, aux mêmes points. Les petites crêtes partent au grain 40 ou 60. S'il reste un creux, une seconde couche est possible, mais elle a besoin d'un primaire dès que la première a plus de douze heures : elle est devenue un support comme un autre.
+K: Le jour sous la règle respecte ce que demande la notice de ton revêtement : 3 mm sous 2 m pour un vinyle clipsé, 5 mm pour un carrelage.
+X: Pose ton revêtement assez vite. Un ragréage nu se raye et se salit, et il faudrait tout nettoyer avant de coller.
+P: Ajouter de l'eau pour que ça coule mieux : la surface devient farineuse et le revêtement se décolle.
+C: Surface lisse et de couleur uniforme, jour sous la règle dans la tolérance du revêtement.
+Q: Un sol qui penche de plus d'un centimètre, une dalle qui s'effrite, une fissure qui s'ouvre, des remontées d'humidité ou un plancher en bois qui bouge.
+Z: Rince le malaxeur et les seaux dehors, tout de suite, et laisse décanter l'eau : une pâte de ciment versée dans un évier bouche la canalisation. Au prochain chantier, tu sauras lire un sol à la règle avant de choisir le revêtement.
+@@Humidité et moisissures : trouver la cause|CVC et isolation|1|3 h 20 + attente|10 à 20 €|APR
+Reconnaître d'où vient l'eau, puis nettoyer une petite surface sans danger.
+G: humidite-moisissures
+S: Masque FFP2, gants, lunettes, fenêtre ouverte. Jamais d'eau de Javel avec un autre produit. Pas de nettoyage par une personne asthmatique, allergique, enceinte ou fragile. Courant coupé si l'eau touche une prise.
+M: Hygromètre, Film plastique et adhésif, Savon de ménage, Sacs épais fermés, Chiffons, Second seau
+O: Seau, Éponge, Masque FFP2, Gants, Lunettes, Baladeuse
+F: Julia
+I: Une moisissure a besoin d'une seule chose que tu peux lui retirer : l'eau. Tant que l'eau revient, elle revient aussi, quel que soit le produit. On commence donc par chercher d'où elle vient, et on nettoie ensuite. Repeindre par-dessus, c'est cacher la tache pour deux mois. ¶ Je te propose une petite enquête, dans l'ordre : regarder la forme et la place, noter quand ça s'aggrave, puis faire trois essais qui ne coûtent presque rien. À la fin, tu sauras laquelle des quatre origines est en cause, et si la réponse est un geste, une réparation ou un professionnel.
+E: Lire la tache :: Photographie chaque tache, avec un mètre à côté. Note sa place : mur extérieur ou intérieur, bas, milieu ou plafond, près de l'eau ou d'une fenêtre. Regarde de l'autre côté du mur : une douche, une gouttière, de la terre contre la façade ? Touche le mur du dos de la main : froid et sec, ou vraiment mouillé. Compare avec les quatre dessins et écris ta première idée.
+D: 30 min
+V: On commence par regarder, sans rien toucher. Fais le tour du logement avec une lampe : derrière les armoires, dans les angles du plafond, sous les éviers, au pied des murs. La hauteur, la forme et le bord de la tache donnent déjà une piste sérieuse. Prends une photo de loin, une de près, et note la date : dans un mois, elles te diront si ça avance.
+K: Chaque tache a sa photo, sa date et une origine possible.
+R: Deux dessins semblent convenir : c'est fréquent, un mur humide par la pluie condense aussi davantage. Garde les deux pistes, les essais trancheront.
+E: Mesurer l'air :: Pose l'hygromètre au milieu de la pièce, loin du radiateur et de la fenêtre. Relève matin et soir, dans deux pièces. Note aussi ce qui s'est passé : douche, lessive au séchoir, pluie, fenêtre ouverte. Ouvre en grand dix minutes et regarde de combien le chiffre descend.
+D: 5 min par jour, 7 jours
+V: Un seul chiffre ne dit rien, c'est la courbe qui parle. Note l'humidité matin et soir dans la pièce atteinte et dans une autre. Si les deux montent ensemble après la douche ou la cuisine, puis redescendent quand tu ouvres, l'air est en cause. Si seule la pièce tachée reste haute, même fenêtre ouverte, l'eau arrive par le mur.
+K: Après sept jours, tu sais quand l'humidité monte et si l'ouverture la fait baisser.
+E: Faire l'essai du film :: Choisis un endroit propre, juste à côté de la tache. Scotche le carré de film sur ses quatre bords, sans ouverture. Attends deux jours, chauffage normal. Regarde d'abord la face côté pièce, puis décolle et regarde l'autre.
+D: 10 min + 48 h d'attente
+V: Cet essai demande deux jours et presque rien d'autre. Un film scotché de près sur le mur sépare deux mondes : le mur d'un côté, l'air de l'autre. On regarde sur quelle face les gouttes apparaissent. Il faut un mur dont la surface est sèche au départ, et un adhésif qui colle sur les quatre bords.
+K: Une seule des deux faces est mouillée.
+R: Rien des deux côtés : la météo était sèche. Recommence après une période froide ou pluvieuse.
+E: Chercher une fuite :: Le soir, ferme tous les robinets et les machines, et note le compteur, petit cadran compris. Le matin, relis-le avant d'ouvrir l'eau. Remplis puis vide évier, lavabo et douche, une lampe braquée sur les tuyaux. Passe un papier sec sous chaque raccord : il se tache avant que l'œil voie la goutte. Regarde le toit et les gouttières depuis le sol, un jour de pluie. Si le compteur a bougé, coupe l'eau au robinet d'arrêt (guide « Couper l'eau et vidanger »).
+D: 15 min + une nuit
+V: Avant d'accuser l'air, on écarte la fuite. Le compteur d'eau fait ce travail pendant que tu dors. Ce soir, ferme tout, y compris les machines, et note les chiffres. Demain, avant le premier robinet, relis-les. Une fuite d'évacuation échappe à cet essai, puisque l'eau est déjà passée par le compteur : celle-là se voit pendant qu'on vide un évier ou une baignoire.
+K: Le compteur n'a pas bougé de la nuit, et tous les papiers sont secs.
+R: Le compteur tourne et rien ne se voit : la fuite est enterrée ou dans un mur. Coupe l'eau quand tu n'en as pas besoin et appelle un plombier équipé pour la chercher.
+X: Pense à la chasse d'eau. Une cuvette qui coule en silence fait tourner le compteur sans mouiller le moindre mur. Un peu de colorant dans le réservoir, et tu es fixé en un quart d'heure.
+E: Vérifier l'air qui circule :: Tiens une feuille devant chaque bouche : elle doit rester collée. Regarde les entrées d'air des fenêtres : ni bouchées, ni peintes, ni recouvertes d'un rideau. Vérifie qu'un doigt passe sous les portes. Nettoie les bouches (guide « Entretenir sa VMC »). Décolle les gros meubles des murs extérieurs : 3 cm au moins, et mieux encore, mets-les sur un mur intérieur.
+D: 20 min
+V: L'air neuf entre par les chambres et le séjour, passe sous les portes, et sort par la cuisine, la salle de bains et les WC. Il suffit d'un point bouché pour que tout s'arrête. Vérifie les trois : l'entrée au-dessus des fenêtres, le jour sous les portes, la bouche d'extraction. Une entrée d'air scotchée pour ne plus sentir le froid est la première cause de moisissure que l'on fabrique soi-même.
+K: La feuille tient à toutes les bouches, et chaque pièce a une entrée ou un passage d'air.
+E: Conclure :: Bande basse, bord blanc poudreux, mur mouillé au toucher : l'eau monte du sol. Tache sur un mur extérieur, plus forte après la pluie : infiltration. Auréole nette, loin des coins froids, ou compteur qui tourne : fuite. Points noirs dans les angles, autour des fenêtres, derrière les meubles, buée le matin : condensation. Traite la cause avant de nettoyer, sinon tu recommenceras.
+D: 15 min
+V: Rassemble tes notes et compare-les au tableau. On garde l'origine qui explique toutes les observations, pas celle qui arrange. Si deux restent possibles, commence par la moins chère à corriger et regarde le résultat pendant un mois.
+K: Tu peux dire en une phrase d'où vient l'eau et ce que tu fais en premier.
+X: Méfie-toi d'un devis signé dès la première visite pour un mur humide au pied. Injecter un produit dans un mur qui souffre seulement de condensation ne règle rien. Demande que la cause soit écrite.
+E: Nettoyer sans risque :: Ferme la porte de la pièce, ouvre la fenêtre, équipe-toi. Humidifie la tache avec l'éponge savonneuse, sans gratter à sec. Frotte du bord propre vers le centre, en retournant l'éponge. Rince avec la deuxième éponge et l'eau claire, puis essuie. Sèche la surface tout de suite : chiffon, puis fenêtre ouverte. Ferme éponges et chiffons dans le sac, lave tes vêtements à part et douche-toi.
+D: 1 h
+V: C'est maintenant seulement qu'on nettoie, sur une petite surface. L'eau savonneuse et le frottement suffisent dans presque tous les cas. On travaille du propre vers le sale, pour ne pas étaler les spores, et tout ce qui a frotté part dans un sac fermé. Un papier peint moisi se retire entier : la moisissure est aussi derrière. Un isolant mouillé ne se nettoie pas, il se remplace.
+K: La surface est propre et sèche au toucher, sans odeur de terre.
+R: La tache reste grise mais ne laisse plus rien sur un chiffon : c'est une trace, pas une moisissure vivante. Elle se couvrira à la peinture quand le mur sera sec depuis plusieurs semaines.
+E: Surveiller :: Aère au moins dix minutes par jour, même en hiver, et pendant la douche et la cuisine. Garde une chaleur régulière, y compris dans les chambres peu utilisées. Fais sécher le linge dehors ou dans une pièce ventilée, porte fermée. Reprends la photo chaque semaine, du même endroit.
+D: 5 min par jour, 30 jours
+V: Un mur met des semaines à sécher. Garde l'hygromètre en place et reprends la photo du même endroit, chaque dimanche. Si rien ne revient au bout d'un mois, tu peux préparer le mur et repeindre. Si ça revient, l'eau est toujours là : reprends l'enquête à l'étape où tu hésitais.
+K: Au bout de trente jours, la photo est identique et l'humidité redescend chaque jour.
+P: Repeindre ou passer un produit avant d'avoir trouvé l'eau : la tache revient en quelques semaines.
+C: L'origine est trouvée, la surface est sèche, et la photo ne change plus pendant un mois.
+Q: Surface moisie de plus d'une feuille A2, personne fragile dans le logement, eau d'égout ou inondation, fuite invisible, mur mouillé du sol à mi-hauteur, bois qui s'enfonce sous un tournevis (mérule possible) ou taches qui reviennent. Locataire sans réponse après un courrier recommandé : la commission de conciliation, la mairie ou le site officiel Signal Logement.
+Z: La meilleure prévention ne coûte rien : dix minutes de fenêtre ouverte par jour, et aucune entrée d'air bouchée. Garde ton carnet de mesures, il vaut de l'or face à un propriétaire, un assureur ou un artisan.
+@@Poser un sol vinyle clipsé|Finitions|1|≈ 1 jour + attente|20 à 45 € le m²|A
+Des lames minces qui se clipsent et ne craignent pas l'eau.
+G: sol-vinyle-clipse
+S: Gants pour le cutter, lunettes avec les scies.
+M: Lames vinyle à clipser, Cales de 6 mm, Plinthes, Barre de seuil et ses vis, Abrasif grain 80, Sous-couche spéciale vinyle
+O: Mètre ruban, Crayon, Équerre, Cutter, Maillet caoutchouc, Scie sauteuse, Perceuse-visseuse, Aspirateur de chantier, Genouillères, Gants, Lunettes, Cordeau, Scie cloche, Règle de 2 m
+F: Julia
+I: Le vinyle clipsé est une lame mince et rigide, en plastique minéral, avec une image de bois ou de pierre et une couche d'usure par-dessus. Elle ne gonfle pas à l'eau, donc elle va en cuisine, et en salle de bains si sa notice l'accepte. Tu la coupes au cutter, presque sans poussière. Une pièce de 12 m² se fait dans la journée. ¶ Mince veut dire exigeante : une lame de 5 mm épouse le sol au lieu de le cacher. Un grain de sable ou un joint creux finit par se voir. Prévois donc autant de temps pour préparer que pour poser. Les notices diffèrent d'une marque à l'autre, et c'est celle de ton paquet qui décide.
+E: Acclimater les lames :: Pose les paquets à plat au milieu de la pièce, sans les empiler haut. Règle le chauffage à la température où tu vis, entre 18 et 25 °C. Compare les numéros de lot : ils doivent être identiques.
+D: 48 h
+V: Le vinyle s'allonge avec la chaleur, un peu comme un rail. Des lames sorties d'un camion froid et posées tout de suite pousseront contre les murs une semaine plus tard. On les laisse donc prendre la température de la pièce, paquets fermés et à plat, loin du radiateur.
+K: Les cartons ont passé 48 heures dans la pièce, à température constante.
+E: Contrôler et nettoyer le sol :: Fais tourner la règle de 2 m et entoure au crayon les creux de plus de 3 mm. Remplis les joints creux et les éclats à l'enduit de sol, puis ponce les bavures. Dépose les anciennes plinthes et rabote le bas des portes si besoin. Aspire deux fois, puis passe la main à plat.
+D: 1 h 30
+V: Tout ce que tu laisses là-dessous se lira un jour sur le dessus. Passe la règle en croix, partout. Un joint de carrelage creux dessine sa ligne à travers la lame après quelques mois : on le remplit à l'enduit de sol, on lisse, on aspire. Prends le temps d'aspirer deux fois, c'est l'étape la moins drôle et la plus rentable.
+K: La règle ne laisse pas passer plus de 3 mm, et la main ne rencontre aucun grain.
+R: Le carrelage bouge ou sonne creux à plusieurs endroits : le clipsage ne tiendra pas dessus. Recolle ou dépose ces carreaux d'abord.
+E: Préparer le plan de pose :: Choisis le sens : le long de la pièce, ou vers la fenêtre. Mesure la largeur en trois endroits et garde la plus petite. Retire deux fois le jeu du bord, puis divise par la largeur d'une lame. Si le reste est petit, recoupe la première rangée. Ouvre trois paquets et mélange les lames, pour ne pas aligner deux motifs pareils.
+D: 30 min
+V: On décide maintenant à quoi ressembleront les deux bords. Divise la largeur de la pièce par celle d'une lame. S'il reste une bande de moins de 5 cm, elle sera fragile et laide contre le mur d'en face. On recoupe alors la première rangée, pour partager le reste entre les deux côtés. Ici il reste 10,8 cm : ça passerait, mais deux bords pareils, c'est plus joli.
+K: Ton plan donne une première et une dernière rangée de plus de 5 cm.
+E: Poser la première rangée :: Coupe la languette du côté du mur, si la notice le demande. Pose les cales de 6 mm tous les 40 cm, et à chaque bout. Clipse les lames bout à bout, en vérifiant l'alignement avec une règle ou un cordeau. Pour couper : mesure, trace à l'équerre, entaille au cutter, plie, finis le dessous. Garde la chute si elle mesure plus de 30 cm : elle commence la rangée suivante.
+D: 45 min
+V: Tout le sol s'appuie sur cette rangée. Elle suit une ligne droite, pas le mur, qui ne l'est presque jamais. Les cales gardent le vide pendant que tu travailles. Pour couper, marque un trait franc au cutter sur la face décor, puis plie : la lame casse net, comme une tablette de chocolat.
+K: La rangée est droite au cordeau, le vide reste régulier, et aucun petit joint ne bâille.
+X: Un mur bombé se recopie avant de clipser. Tu fais glisser une cale et un crayon le long du mur, et le trait sur la lame suit ses défauts.
+E: Clipser les rangées :: Commence par la chute de la rangée précédente, 30 cm au moins. Présente la lame en biais, pousse, rabats. Ferme le petit côté sans taper sur le clip : une chute de lame reçoit le coup à sa place. Passe l'ongle sur chaque joint avant de continuer. Décale les petits joints d'au moins 30 cm d'une rangée à l'autre. Garde les cales jusqu'à la fin.
+D: 3 h
+V: Présente le grand côté en biais, pousse jusqu'au fond de la rainure, puis rabats. Le petit côté se ferme ensuite, à la main ou d'un coup de maillet léger, selon la marque. Un clip forcé casse sans bruit, et tu ne le vois qu'au premier hiver, quand le joint s'ouvre. Si ça résiste, on ressort la lame et on cherche le grain coincé.
+K: Ton ongle glisse d'une lame à l'autre sans s'arrêter, et rien ne claque sous le pas.
+R: Un joint reste ouvert d'un cheveu : déclipse la lame, souffle dans la rainure, remets-la. Si la languette est abîmée, coupe cette lame pour un bord.
+E: Contourner tuyaux et portes :: Mesure le centre du tuyau depuis le mur et depuis la dernière lame posée. Perce un trou de la taille du tuyau plus 2 cm. Coupe du trou jusqu'au bord, pose la lame, puis recolle le petit morceau sans le coller au sol. Scie le pied des huisseries en bois, une chute servant de guide. Arrête le sol au milieu de chaque passage de porte, avec son vide.
+D: 1 h
+V: Un tuyau de chauffage touche une lame, et c'est tout le sol qui se bloque. Le trou est donc plus large que lui de 2 cm, et la rosace cache le vide. Pour l'huisserie, pose une chute à plat contre le bois et scie le pied juste au-dessus : la lame se glissera dessous, sans découpe visible.
+K: Aucun tuyau, aucun montant de porte ne touche une lame.
+E: Finir les bords :: Mesure la largeur restante tous les 50 cm, retire le jeu, coupe. Clipse la dernière rangée en tirant avec une chute ou un tire-lame. Retire toutes les cales. Fixe les plinthes au mur, à peine au-dessus du sol (guide « Poser des plinthes »). Visse la barre de seuil au sol, dans le vide entre les deux revêtements.
+D: 1 h 30
+V: La dernière rangée se mesure en plusieurs points, parce que le mur d'en face ne suit pas le tien. Enlève ensuite toutes les cales, sans en oublier derrière la porte. La plinthe se fixe au mur et descend juste au-dessus des lames : si elle les pince, elle fait le travail d'un clou.
+K: Une feuille de papier passe entre la plinthe et la lame, et tous les vides sont cachés.
+P: Bloquer le sol sous une plinthe, un meuble vissé ou un tuyau : il se soulève au premier coup de chaud.
+C: Ongle sur tous les joints, vide libre sur tout le tour, portes qui passent.
+Q: Sol qui dépasse 5 mm de creux sur une grande surface, dalle humide, escalier, pièce de plus de 10 m sans barre de seuil, ou douche de plain-pied.
+Z: Mets des patins en feutre sous les meubles et un paillasson sans caoutchouc à l'entrée. Rallume le chauffage au sol après 48 heures, de quelques degrés par jour. Garde la notice avec les lames restantes : l'année prochaine, tu sauras encore comment on les déclipse.
+@@Lisser un mur entier|Finitions|2|≈ 1 jour + séchage|3 à 6 € le m²|APR
+Effacer rayures, trous et vieux papier peint avant une peinture mate ou satinée.
+G: lisser-mur
+S: Masque FFP2 et lunettes au ponçage. Caches de prises : coupe le circuit et masque-les. Pour les retirer, bloque la manette avec un cadenas et vérifie au VAT avant.
+M: Enduit de lissage en pâte, Enduit de rebouchage, Abrasif grain 120 et 180, Sous-couche universelle, Bâche et ruban, Lessive
+O: Couteau à enduire, Grattoir, Cale à poncer, Rouleau, Bac à peinture, Escabeau, Lunettes, Masque FFP2, Aspirateur de chantier, Brosse plate (spalter), Seau, VAT, Bloqueur de disjoncteur et cadenas, Baladeuse
+F: Nico
+I: Un mur lissé, c'est une peau d'enduit d'un millimètre ou deux sur toute la surface. Elle fait disparaître les rayures, les marques de papier peint et les rebouchages qui se verraient sous la peinture. Elle ne redresse pas un mur : un ventre de deux centimètres restera un ventre. ¶ Deux passes fines valent mieux qu'une épaisse. La première garnit, la deuxième croise et égalise. Entre les deux, on gratte les bavures ; à la fin, on ponce avec une lampe posée contre le mur. Prends ton temps sur le premier mètre carré, le poignet vient ensuite.
+E: Préparer le mur :: Dégage le mur sur un mètre, bâche le sol, scotche les plinthes. Coupe le circuit du mur au tableau et masque les caches au ruban, sans rien dévisser. Gratte ce qui se soulève, puis lessive et laisse sécher. Matifie une peinture satinée ou brillante à l'abrasif, puis dépoussière. Rebouche les trous de plus de 2 mm et laisse sécher une nuit.
+D: 2 h
+V: L'enduit colle à ce qu'il touche, et rien qu'à ça. Sur une peinture brillante, il glisse ; sur la poussière, il fait une croûte qui se décolle. Je lessive, je matifie à l'abrasif, je bouche les vrais trous la veille. Le guide « Préparer un mur avant peinture » détaille ces gestes.
+K: Un ruban adhésif collé puis arraché d'un coup n'emporte rien.
+E: Charger le premier carré :: Remue le seau, puis sors un kilo d'enduit sur le petit couteau ou un platoir. Charge le bord du grand couteau d'un cordon régulier. Pose la lame presque à plat et monte d'un seul trait. Repasse aussitôt, lame redressée, pour serrer. Essuie la lame à chaque passage : un grain sec trace un sillon.
+D: 30 min
+V: Je travaille par carrés d'un mètre, en commençant dans un angle, en haut. Le petit couteau nourrit le grand, sur toute sa largeur. La lame part presque à plat et dépose ; je la redresse au retour et elle reprend ce qui est en trop. Ce qui compte, c'est la pression régulière, pas la vitesse.
+K: On devine encore le mur par transparence, et le doigt ne sent plus les rayures.
+R: Des sillons parallèles suivent la lame : elle est ébréchée ou sale. Passe un coup d'abrasif fin sur son bord, puis recommence le carré.
+E: Couvrir tout le mur :: Avance de haut en bas, puis de côté, sans t'arrêter au milieu du mur. Fais chevaucher chaque passe de 5 cm sur la précédente. Traite un seul côté des angles à la fois. Ne reviens pas sur un enduit qui commence à tirer : il roule sous la lame. Referme le seau entre deux carrés.
+D: 1 h 30
+V: Chaque carré mord de quelques centimètres sur le précédent, tant qu'il est frais. Une reprise sur un bord sec laisse un bourrelet. Dans les angles, je tire vers l'extérieur et je laisse sécher un côté avant de faire l'autre, sinon la lame abîme ce que je viens de finir.
+K: Le mur est couvert d'une couche mince et régulière, sans paquet dans les angles.
+E: Laisser sécher :: Aère doucement et garde une température normale. Attends que tout soit de la même couleur claire. Gratte les crêtes au couteau propre, sans poncer, puis brosse.
+D: 12 à 24 h
+V: L'enduit blanchit en séchant. Les zones sombres sont encore humides : une deuxième passe posée là-dessus décollerait la première. J'aère sans courant d'air et sans chauffage poussé.
+K: Le mur est blanc partout, froid nulle part.
+E: Croiser la deuxième passe :: Pose la lampe au ras du mur, d'un côté. Reprends par carrés, dans l'autre sens. Tiens la lame plus droite et appuie davantage : la couche doit être très fine. Finis chaque carré par un long passage à vide, lame propre.
+D: 1 h 30
+V: Je tourne d'un quart : si la première passe montait, celle-ci va de côté. La lame s'appuie sur les crêtes et remplit les vallées. J'en mets moins et je serre plus. La lampe reste contre le mur, je corrige pendant que c'est frais.
+K: Sous la lampe, il ne reste que de fines lignes, aucun creux plus large qu'un doigt.
+E: Poncer à la lumière rasante :: Mets le masque, ferme la porte, ouvre la fenêtre. Passe d'abord le 120 sur les lignes, puis le 180 partout, sans appuyer. Déplace la lampe et recommence depuis l'autre côté. Rebouche d'un voile d'enduit ce qui reste creux, puis reponce. Aspire le mur avec une brosse douce.
+D: 1 h
+V: On ne ponce pas le mur, on ponce ses défauts. Je cherche les ombres avec la lampe et je travaille là, en ronds légers. En appuyant, on creuse des cuvettes que la peinture montrera. Le grain 180 à la fin efface les rayures du 120.
+K: La main glisse sans rien rencontrer, et la lampe ne projette plus d'ombre.
+X: Repère au crayon gras les défauts trouvés à la lampe, tous d'un coup. Tu les traites ensuite sans rallumer ni éteindre vingt fois.
+E: Bloquer avec la sous-couche :: Passe la sous-couche au rouleau, en croisant. Laisse sécher le temps écrit sur le pot. Regarde une dernière fois à la lampe et reprends les défauts à l'enduit. Remets un peu de sous-couche sur ces reprises.
+D: 30 min + séchage
+V: Un enduit nu boit la peinture par endroits et la repousse ailleurs. La sous-couche égalise tout. Elle sert aussi de révélateur : une fois sèche, elle montre les derniers défauts, et c'est encore facile de les reprendre.
+K: Le mur est d'un blanc uniforme et mat, prêt pour « Peindre un mur ».
+P: Vouloir tout couvrir en une passe épaisse : elle fissure et demande deux fois plus de ponçage.
+C: Lampe contre le mur : plus aucune ombre.
+Q: Mur qui bombe ou sonne creux sur une grande zone, plâtre qui tombe en poudre, fissure qui s'ouvre, ou finition brillante et éclairage rasant : là, un plâtrier ou un peintre fait gagner du temps.
+Z: Racle le seau, lisse la surface du reste et referme-le bien : l'enduit tient plusieurs mois. Le grand couteau se lave et se sèche tout de suite, une lame rouillée raye. Le prochain mur ira deux fois plus vite.
+@@Remplacer un robinet d'arrêt|Plomberie|2|1 h 35|10 à 25 €|
+Changer le robinet équerre qui ne ferme plus ou qui goutte.
+G: robinet-arret
+S: Eau coupée au compteur et tuyaux vidés avant de desserrer. Chauffe-eau coupé si c'est l'eau chaude. Jamais ce guide sur du gaz.
+M: Robinet d'arrêt équerre, Ruban PTFE (téflon), Joints plats 12×17, Bouchon femelle, Vinaigre blanc, Chiffons, Flexible neuf
+O: Clé à molette, Pince multiprise, Seau, Mètre ruban, Gants, Lunettes, Brosse métallique, Baladeuse
+F: Nico
+I: Un robinet d'arrêt ne sert presque jamais, et c'est justement ce qui l'abîme : le calcaire le soude ouvert. Le jour où un flexible lâche, il ne ferme plus. Le remplacer prend une heure, eau coupée au compteur, et ça se fait bien quand rien ne presse. ¶ Ce guide couvre le cas courant : un robinet équerre vissé sur un filetage qui sort du mur ou du tuyau. S'il est soudé, serti ou s'il bouge avec le tuyau dans le mur, arrête-toi à la première étape. C'est le travail d'un plombier, et tu lui auras déjà tout préparé.
+E: Identifier le montage :: Éclaire le raccord et photographie-le des deux côtés. Tiens le tuyau d'une main, tourne très doucement le robinet : le tuyau ne doit pas suivre. Mesure le diamètre du filetage visible au pied à coulisse ou au mètre. Note la forme : équerre ou droit, et le sens de la sortie.
+D: 15 min
+V: Avant de couper l'eau, je regarde comment il tient. Un filetage avec du ruban ou de la filasse : c'est pour nous. Un bourrelet de métal gris ou jaune : c'est soudé. Une bague lisse avec deux traces d'écrasement : c'est serti. Dans ces deux cas, il faut couper le tuyau et refaire un raccord, et on appelle.
+K: Tu sais dire : vissé, tel filetage à l'arrivée, tel filetage à la sortie.
+R: Tu hésites sur la mesure : emporte la photo et l'ancien flexible au magasin, et compare en vissant à la main.
+E: Couper l'eau et vider :: Ferme la vanne générale (guide « Couper l'eau et vidanger »). Ouvre un robinet en bas et un en haut, puis attends que ça ne coule plus. Tire la chasse d'eau si tu travailles derrière un WC. Pose la bassine et les chiffons sous le robinet à changer.
+D: 15 min
+V: On ferme au compteur, puis on ouvre le robinet le plus bas du logement et un autre en haut. L'air entre, l'eau descend. Je ne desserre rien tant que ça coule encore : la pression qui reste suffit à inonder un meuble.
+K: Le robinet du bas ne donne plus une goutte depuis deux minutes.
+E: Déposer l'ancien :: Dévisse l'écrou du flexible en retenant le robinet. Pose une clé sur l'écrou du tuyau et ne la bouge plus. Tourne le robinet dans le sens inverse des aiguilles d'une montre, avec la deuxième clé. S'il résiste, entoure-le d'un chiffon trempé de vinaigre blanc pendant une heure, puis recommence. Regarde le filetage laissé en place : propre, droit, sans fente.
+D: 20 min
+V: Deux clés, toujours. La première tient la pièce qui sort du mur, la seconde tourne. Si j'oublie la première, c'est le tuyau qui se vrille, et la fuite sera dans la cloison. Un écrou collé par le tartre cède avec du vinaigre chaud et de la patience, pas avec un tube au bout de la clé.
+K: L'ancien robinet est dans la bassine, et le tuyau n'a pas tourné.
+R: Le tuyau tourne avec le robinet : arrête tout de suite. Resserre d'un rien, remets l'eau si ça ne fuit pas, et appelle un plombier.
+E: Refaire l'étanchéité :: Retire l'ancien ruban, la filasse et le tartre avec une brosse. Sèche le filetage avec un chiffon. Enroule le ruban sur le filetage mâle, dans le sens des aiguilles d'une montre, bout face à toi. Fais 10 à 15 tours serrés et laisse le premier filet nu. Lisse avec le pouce, dans le même sens.
+D: 15 min
+V: Un filetage sale fuit, même avec du ruban neuf. Je retire tout, je brosse, j'essuie. Ensuite j'enroule dans le sens où je vais visser. Dix à quinze tours pour un ruban ordinaire, en tirant dessus pour qu'il entre dans les filets, et je laisse le premier filet libre pour bien engager.
+K: On voit encore le dessin des filets à travers le ruban.
+E: Visser le nouveau :: Présente le robinet bien droit et visse à la main, au moins trois tours. Serre à la clé en retenant l'écrou du tuyau. Arrête-toi quand c'est ferme et que la sortie regarde du bon côté. Si tu as dépassé, ne dévisse pas : fais un tour complet s'il passe sans forcer, ou recommence avec du ruban neuf.
+D: 15 min
+V: Les trois premiers tours se font à la main. Si ça force dès le début, c'est de travers, et un filetage de laiton s'abîme en un quart de tour. Ensuite la clé, en retenant toujours le tuyau. Je finis avec la sortie dans la bonne direction, en serrant encore un peu si besoin, jamais en revenant en arrière : le ruban ne pardonne pas.
+K: Le robinet est ferme, droit, et sa sortie est en face du flexible.
+X: Note la date sur une étiquette accrochée au robinet. Dans cinq ans, tu sauras si c'est le moment d'y repenser.
+E: Raccorder et essayer :: Pose un joint neuf dans l'écrou du flexible. Serre à la main, puis un quart de tour, sans tordre le flexible. Ferme le robinet neuf, puis ouvre lentement la vanne générale. Passe un papier sec autour du filetage. Ouvre le robinet d'arrêt et contrôle l'écrou du flexible de la même façon. Purge l'air aux autres robinets, mousseurs retirés.
+D: 15 min
+V: L'écrou du flexible serre un joint plat neuf. À la main jusqu'au contact, puis un quart de tour à la clé. Je remets l'eau lentement, robinet d'arrêt fermé d'abord : j'éprouve la première étanchéité, puis j'ouvre et j'éprouve la seconde. Un papier sec voit la goutte avant moi.
+K: Le papier reste sec après dix minutes, puis encore le lendemain matin.
+R: Une perle se forme au filetage : ferme l'eau, démonte, refais le ruban avec quelques tours de plus. Serrer plus fort ne suffit presque jamais.
+P: Dévisser sans tenir le tuyau : il se tord dans le mur et la fuite ne se voit pas.
+C: Papier sec après dix minutes, puis le lendemain matin.
+Q: Raccord soudé, serti ou encastré, tuyau en plomb ou en acier rouillé, tuyau qui tourne dans le mur, vanne générale qui ne ferme pas, robinet sur le circuit de chauffage ou sur le gaz : on n'y touche pas soi-même.
+Z: Ferme et rouvre tes robinets d'arrêt deux fois par an, d'un geste : c'est tout l'entretien qu'ils demandent, et ça leur évite de se souder. Tu sais maintenant refaire un filetage étanche, et ce geste-là sert dans toute la maison.
+@@Remplacer un WC|Plomberie|2|5 h 05 + séchage|120 à 300 €|AD
+Déposer l'ancien, poser le neuf et raccorder sans fuite.
+G: remplacer-wc
+S: Gants jetables et désinfection, puis gants épais et lunettes contre les éclats. Évacuation toujours bouchée pendant les travaux.
+M: Pack WC à poser, Pipe de raccordement souple, Flexible d'alimentation, Silicone sanitaire, Sacs à gravats, Gants jetables et désinfectant, Chevilles et vis avec rondelles, Cales en plastique, Liquide vaisselle, Chiffons, Serpillière
+O: Clé à molette, Perceuse à percussion, Niveau à bulle, Mètre ruban, Crayon, Éponge, Seau, Cutter, Scie à métaux, Pistolet à cartouche, Gants, Lunettes, Aspirateur de chantier, Forets à carrelage
+F: Julia
+I: Remplacer un WC au même endroit, c'est surtout de l'ordre : vider, déposer, mesurer, percer, raccorder. Aucun geste n'est difficile, mais la céramique ne plie pas. Une vis serrée d'un quart de tour de trop, et la cuvette se fend. ¶ Je te propose de commencer le matin d'un jour où le magasin est ouvert. Mesure l'ancien avant d'acheter le neuf : la hauteur de la sortie décide de tout. Et prévois une solution pour la journée, car le logement n'aura plus de WC pendant quelques heures.
+E: Mesurer avant d'acheter :: Mesure la hauteur du sol fini au centre du tuyau d'évacuation. Mesure la distance entre le mur et la sortie de la cuvette. Note le côté de l'arrivée d'eau et le diamètre de son filetage. Mesure la largeur disponible et la place devant. Compare ces chiffres au plan du modèle avant de payer.
+D: 20 min
+V: On achète un WC d'après son évacuation, pas d'après sa ligne. Deux mesures suffisent : la hauteur de l'axe du tuyau et la distance au mur. Prends aussi une photo du côté où arrive l'eau. Au magasin, tu compares avec le dessin imprimé sur le carton, et tu ouvres le carton sur place pour vérifier qu'il n'y a pas d'éclat.
+K: L'axe de sortie du neuf est à moins de 2 cm de celui de l'ancien.
+E: Couper l'eau et vider :: Ferme le robinet d'arrêt du WC et tire la chasse. Éponge ce qui reste dans le réservoir. Verse un seau d'eau d'un coup dans la cuvette : le siphon se vide en partie, puis finis à l'éponge. Désinfecte la cuvette et le sol autour, et laisse agir. Dévisse le flexible, bassine dessous.
+D: 30 min
+V: Il reste plusieurs litres d'eau dans un WC, même après la chasse. On les enlève maintenant, tranquillement, plutôt que sur le sol au moment de porter. L'éponge finit le travail au fond du siphon. Désinfecte avant de démonter : tu mettras les mains partout.
+K: Le réservoir et la cuvette sont vides, et le robinet ne laisse rien passer.
+R: Le robinet goutte encore : coupe l'eau du logement et remplace-le pendant que c'est démonté.
+E: Déposer l'ancien WC :: Dévisse les deux écrous sous le réservoir et soulève-le. Coupe le silicone au pied de la cuvette. Dévisse les fixations au sol, ou coupe-les à la scie si elles sont rouillées. Fais pivoter doucement la cuvette, puis tire-la vers toi. Bouche le tuyau avec un chiffon emballé, assez gros pour ne pas glisser dedans.
+D: 1 h
+V: On démonte de haut en bas. D'abord le réservoir, que l'on porte seul, puis la cuvette. Le joint de silicone au pied se coupe au cutter, sinon tu tires sur le carrelage. Dès que la cuvette est sortie, un gros chiffon dans un sac plastique ferme le tuyau. Fais-le tout de suite.
+K: Le sol est libre, le tuyau bouché, et rien n'a cassé.
+E: Nettoyer et présenter :: Retire l'ancienne pipe, nettoie l'intérieur du tuyau sur 5 cm et vérifie qu'il n'est pas fendu. Emboîte la pipe neuve à blanc, puis avance la cuvette dedans. Laisse au moins 1 cm entre le réservoir et le mur. Pose le niveau en travers et en long, cale si besoin. Trace le contour du pied et le centre des trous.
+D: 45 min
+V: On fait d'abord une pose à blanc, sans rien fixer. C'est là qu'on voit si la sortie tombe en face, si la porte s'ouvre encore et si la cuvette balance. Une cale de plastique coupée au ras vaut mieux qu'une vis trop serrée pour arrêter un balancement.
+K: La cuvette est de niveau, dans l'axe, et la pipe n'est ni pliée ni en tension.
+R: La sortie est trop haute ou trop basse de plus de 2 cm : ne force pas la pipe. Échange-la contre un modèle décalé, dit excentré.
+E: Percer et fixer :: Retire la cuvette et vérifie qu'aucun tuyau ne passe sous les repères. Perce le carrelage sans percussion, puis le béton, au diamètre de la notice. Aspire les trous et enfonce les chevilles. Mouille ou savonne le joint de la pipe, et emboîte-la dans le tuyau. Avance la cuvette jusqu'au fond de la pipe et pose les vis avec leurs bagues en plastique. Serre en alternant, à la main puis d'un quart de tour.
+D: 1 h
+V: Un morceau de ruban sur le repère empêche le foret de glisser. Commence sans percussion, le temps de traverser le carreau. Les deux vis se serrent en alternance, un peu à gauche, un peu à droite. Tu t'arrêtes quand la cuvette ne bouge plus. C'est l'adhérence du silicone et le poids qui font le reste.
+K: Assieds-toi : rien ne bouge, rien ne grince.
+X: Si tu sens la vis durcir d'un coup, arrête. La céramique prévient une fois, par un petit craquement, et après c'est trop tard.
+E: Monter le réservoir :: Contrôle le serrage du mécanisme et du robinet flotteur, à la main. Pose le gros joint bien centré. Descends le réservoir avec ses vis et leurs rondelles de caoutchouc. Serre les deux écrous en alternant, à la main d'abord. Raccorde le flexible avec son joint neuf, à la main puis un quart de tour.
+D: 45 min
+V: Le mécanisme est souvent déjà monté. Vérifie quand même que rien n'est desserré, car le transport secoue tout. Le gros joint se centre sous le réservoir, puis on descend celui-ci bien droit. Les deux écrous se serrent à tour de rôle jusqu'à ce que le réservoir repose sur la cuvette sans se balancer.
+K: Le réservoir est droit, stable, et ne touche pas le mur.
+E: Mettre en eau et finir :: Ouvre l'arrivée et règle la hauteur d'eau au repère du mécanisme. Tire dix fois la chasse, avec du papier au fond, et contrôle chaque raccord au papier sec. Monte l'abattant. Après une heure sans goutte, pose un cordon de silicone au pied, sauf sur 2 cm à l'arrière. Laisse sécher le temps écrit sur la cartouche avant de laver le sol.
+D: 45 min + séchage
+V: Ouvre le robinet doucement et laisse remplir. Un papier sec passe sous chaque raccord, puis tu tires dix fois la chasse en regardant la pipe. On attend une heure avant le silicone, car s'il faut redémonter, c'est maintenant. Laisse un petit vide dans le cordon, à l'arrière : une fuite se montrera au lieu de rester cachée dessous.
+K: Papier sec partout, chasse silencieuse après remplissage, aucune odeur le lendemain.
+R: Une goutte perle à la pipe : la cuvette n'est pas au fond, ou le joint est retourné. Démonte, nettoie, remets-le avec un peu de savon.
+P: Serrer les vis pour arrêter un balancement : la céramique se fend. On cale d'abord.
+C: Dix chasses, papier sec à chaque raccord, cuvette immobile.
+Q: Sortie à déplacer, WC suspendu à créer, tuyau en plomb ou en fonte cassée, évacuation qui refoule, plancher en bois qui s'enfonce sous la cuvette, sol chauffant à percer.
+Z: L'ancien WC va à la déchetterie, avec les gravats. Garde la notice du mécanisme : le jour où la chasse coulera, tu trouveras la bonne pièce en cinq minutes. Et revérifie les deux vis au sol dans un mois.
+@@Régler une fenêtre PVC|Menuiserie|1|1 h 10|0 à 20 €|
+Nettoyer, huiler, resserrer les galets et rattraper un petit affaissement.
+G: regler-fenetre-pvc
+S: Ne décroche jamais le vantail et ne règle pas le bras du haut : il peut tomber. Vantail toujours tenu ou calé, travail depuis l'intérieur.
+M: Huile pour ferrures, Savon neutre, Joint de fenêtre, Chiffons, Cales en bois
+O: Clé Allen, Clés plates, Tournevis, Crayon, Pinceau à rechampir, Clé Torx
+F: Nico
+I: Une fenêtre PVC qui coince n'est presque jamais usée : elle est sale, sèche, ou descendue de deux millimètres. Une heure suffit, avec une clé de 4 et une goutte d'huile. On commence toujours par nettoyer, parce que la moitié des problèmes s'arrêtent là. ¶ Il y a une limite nette. On tourne une vis sur un vantail fermé ou bien tenu, un quart de tour à la fois. On ne décroche jamais le vantail : un double vitrage pèse 30 à 80 kg. Et on ne touche pas au bras du haut, le compas, qui est la seule pièce qui le retient quand il bascule.
+E: Trouver ce qui ne va pas :: Ferme doucement et repère l'endroit exact du frottement. Regarde le jeu entre le vantail et le cadre, en haut, en bas et sur les côtés. Coince une feuille de papier tous les 30 cm, ferme et tire. Cherche des traces brillantes sur les ferrures : c'est là que ça force.
+D: 10 min
+V: Je ne tourne aucune vis avant de savoir où ça touche. Je ferme lentement et j'écoute. Ensuite la feuille de papier : je la coince dans la fermeture et je tire. Si elle glisse, l'air passe là. Je note ces endroits au crayon sur un bout de ruban collé au cadre.
+K: Tu sais dire : ça frotte ici, et ça ne serre pas là.
+E: Nettoyer et huiler :: Nettoie la rainure au pinceau et débouche les fentes d'évacuation d'eau du bas du cadre. Lave les profilés et les joints au savon neutre, puis sèche. Mets une goutte d'huile sur chaque galet, chaque point de verrouillage et chaque charnière. Manœuvre la poignée une dizaine de fois. Essuie ce qui dépasse.
+D: 20 min
+V: Le sable et les vieux insectes font une pâte dans la rainure du bas. Je l'enlève au pinceau, puis au chiffon humide. Après, une goutte d'huile à chaque endroit qui bouge, et je manœuvre la poignée dix fois. Une goutte, pas un filet : le surplus attrape la poussière.
+K: La poignée tourne avec deux doigts, sans point dur.
+X: Fais toutes les fenêtres de la maison dans la foulée. Une fois par an, à l'automne, c'est assez.
+E: Relever le vantail :: Retire le capuchon de la charnière basse, en tirant droit. Trouve dans la notice la vis de hauteur et la vis de côté. Marque leur position au crayon. Tourne la vis de hauteur d'un quart de tour, puis referme et regarde le jeu. Recommence si besoin, un tour complet au maximum. Remets le capuchon.
+D: 15 min
+V: Si le coin bas frotte côté poignée, le vantail a basculé d'un rien. La vis est sur la charnière du bas, souvent sous un capuchon. Je fais un trait au crayon, je tourne d'un quart, je ferme, je regarde. On ne cherche pas à finir en un coup. Certaines marques réservent ce réglage à un professionnel : si la notice le dit, ou si elle ne montre pas la vis, je m'arrête.
+K: Le jeu est le même en bas à gauche et en bas à droite, et rien ne touche.
+R: La vis résiste ou arrive en butée : n'insiste pas. Le vantail doit être recalé autour du vitrage, et c'est un travail de poseur.
+E: Régler la pression :: Ouvre et cale le vantail. Repère la position du galet : un point ou un trait gravé. Tourne-le d'un quart de tour vers l'intérieur de la pièce. Fais pareil sur son voisin, puis ferme et refais l'essai du papier. Arrête dès que la feuille résiste.
+D: 15 min
+V: Le galet tourne sur un axe décentré. D'un côté il serre, de l'autre il relâche. J'agis seulement près des endroits où la feuille glissait, et je tourne deux galets voisins de la même quantité. Si je serre tout à fond, la fenêtre devient dure et le joint s'aplatit en deux hivers.
+K: La feuille résiste partout et la poignée tourne toujours sans effort.
+R: La feuille glisse encore après réglage : le joint est mort. Relève son profil et remplace-le.
+E: Contrôler tout le tour :: Ferme, ouvre et bascule dix fois. Lâche le vantail à moitié ouvert : il doit rester en place. Refais l'essai du papier sur les quatre côtés. Note la date et ce que tu as tourné.
+D: 10 min
+V: Je teste les trois positions dix fois : fermée, ouverte, basculée. Une fenêtre réglée se ferme sans qu'on la soulève. Si elle s'ouvre toute seule, ou si le bras du haut ne se verrouille pas bien, je la ferme et je n'y touche plus.
+K: Trois positions franches, aucun frottement, papier retenu sur les quatre côtés.
+P: Serrer tous les galets à fond : la fenêtre devient dure et le joint s'écrase pour de bon.
+C: La feuille de papier résiste sur les quatre côtés.
+Q: Vantail à décrocher, bras du haut à régler, vitrage à caler, cadre qui bouge dans le mur, poignée qui tourne dans le vide, grande baie ou coulissant lourd : un poseur le fait à deux, avec les bonnes ventouses.
+Z: Ne bouche jamais les entrées d'air pour gagner un peu de chaleur : la pièce deviendrait humide. Si l'air passe entre le cadre et le mur, ce n'est plus la fenêtre, c'est son joint avec la maçonnerie. Le guide « Calfeutrer portes et fenêtres » prend le relais.
+@@Fixer un meuble haut ou une télé|Menuiserie|2|2 h|15 à 60 €|APR
+Reconnaître le mur, calculer la charge et poser un rail ou un support qui tient.
+G: meuble-haut-tele
+S: Toujours à deux pour accrocher. Détecteur avant chaque trou. Au-delà de 30 kg sur une cloison en plaques, la charge va dans les montants, par une traverse.
+M: Rail de suspension, Chevilles adaptées au mur, Vis de 6 mm au moins, Traverse en bois, Ruban de masquage
+O: Détecteur de matériaux, Perceuse à percussion, Niveau à bulle, Mètre ruban, Crayon, Tournevis, Serre-joints, Escabeau, Lunettes, Masque FFP2, Forets à béton, Aspirateur de chantier, Marteau
+F: Nico
+I: Un meuble de cuisine plein pèse autant qu'un adulte, et il est accroché au-dessus de ta tête. La question n'est pas de trouver une grosse cheville, c'est de savoir dans quoi elle va. Le même support tient trente ans dans du béton et tombe en une semaine dans une plaque de plâtre. ¶ On fait donc dans l'ordre : le poids, le mur, la fixation, et seulement après, la perceuse. Si le mur ne convient pas, on le renforce ou on change d'emplacement. Je te donne aussi la limite où je m'arrête.
+E: Calculer le poids :: Relève le poids à vide du meuble ou de la télé. Ajoute le contenu et le poids du support. Mesure la profondeur : au-delà de 20 cm, compte l'effet de levier. Vérifie que le support accepte ce poids.
+D: 10 min
+V: Je pèse le meuble plein, pas vide. Une pile de vingt assiettes fait déjà une dizaine de kilos. Pour une télé, c'est écrit derrière, et le support indique son propre maximum. Je garde une marge : le jour où quelqu'un s'appuie dessus, elle sert.
+K: Tu as un chiffre en kilos, contenu compris, et la profondeur.
+E: Reconnaître le mur :: Tape le mur en plusieurs endroits et écoute s'il sonne creux. Passe le détecteur et trace les montants, les câbles et les tuyaux. Perce un trou d'essai de 4 mm derrière le futur meuble. Regarde la poussière et mesure l'épaisseur avant le vide.
+D: 20 min
+V: Je tape, j'écoute, puis je perce un petit trou à un endroit qui sera caché. La poussière parle : grise et dure, c'est du béton ; rouge, de la brique ; blanche et tendre, du plâtre. Si le foret tombe dans le vide après un centimètre, c'est une plaque. Le détecteur me donne alors les montants, tous les 40 ou 60 cm.
+K: Tu sais nommer le mur et montrer où passent les montants.
+R: Tu ne sais toujours pas : n'accroche rien de lourd. Un magasin ou un artisan reconnaît la poussière et le bruit en deux minutes.
+E: Choisir la fixation :: Béton, brique pleine : cheville nylon longue, vis de 6 mm au moins. Brique creuse, parpaing : scellement chimique avec tamis. Plaques sur montants : traverse en bois vissée dans au moins deux montants, deux vis par montant. Plaque collée sur un mur : traverse la plaque et l'isolant avec une fixation prévue pour, ancrée dans le mur. Lis la charge sur la boîte pour ton mur, et compare avec ta charge par point.
+D: 15 min
+V: Sur béton ou brique pleine, une bonne cheville nylon et une vis de 6 suffisent. Sur brique creuse, elle éclate la paroi : on passe à une tige scellée dans un tamis, en suivant la notice au gramme près. Sur une cloison en plaques, au-delà de 30 kg, je visse d'abord une traverse en bois dans les montants, à travers la plaque. C'est elle qui porte.
+K: La charge écrite sur la boîte dépasse ta charge par point.
+R: Le chiffre est trop juste : ajoute des points, allonge la traverse jusqu'au montant suivant, ou choisis un mur plein.
+E: Tracer et percer :: Trace la ligne de niveau et l'axe des trous. Refais passer le détecteur sur chaque croix. Marque la profondeur sur le foret avec un ruban. Perce droit, puis aspire la poussière du trou. Enfonce la cheville : elle doit entrer au marteau, sans flotter.
+D: 30 min
+V: Je trace une ligne de niveau à la hauteur du rail, pas du meuble : l'écart est dans la notice. Je perce au diamètre exact de la cheville. Sans percussion dans la brique creuse et le plâtre, sinon le trou devient un cratère.
+K: Les chevilles affleurent et ne tournent pas quand tu commences à visser.
+E: Fixer le rail ou le support :: Pose une vis au centre, sans serrer. Mets le rail de niveau et pose les autres vis. Serre sans écraser le mur. Tire vers le bas puis vers toi, à deux mains : rien ne doit bouger.
+D: 20 min
+V: Sur une cloison, la traverse passe en premier. Ensuite le rail : une vis au milieu, sans la bloquer. Je mets le rail de niveau, puis les autres, puis je serre tout. Ensuite je m'y suspends, doucement, avec une partie de mon poids. S'il bouge d'un millimètre maintenant, il tombera plus tard.
+K: Le rail est de niveau et ne bouge pas quand tu tires dessus.
+E: Accrocher et verrouiller :: Levez à deux et engagez les deux crochets. Vérifiez de côté qu'ils sont bien descendus dans le rail. Règle le niveau dans les deux sens. Verrouille : vis de sécurité de la télé, ou équerre basse du meuble. Relie deux meubles voisins avec leurs vis d'assemblage, serre-joint en place.
+D: 25 min
+V: À deux, on lève, on accroche, et la première personne ne lâche pas tant que l'autre n'a pas vu les deux crochets engagés. Puis je règle la hauteur et la profondeur dans les boîtiers. Pour une télé, il y a une vis ou une barrette de sécurité. Elle a l'air inutile, elle empêche l'écran de se décrocher.
+K: En soulevant doucement par le bas, le meuble ou l'écran ne se décroche pas.
+X: Charge le meuble en deux fois, le lourd en bas. Et regarde le haut du meuble le lendemain : s'il s'est écarté du mur, vide-le.
+P: Choisir la cheville d'après le poids seul. C'est le mur qui décide.
+C: Tire vers toi à deux mains : rien ne bouge, aucun jour en haut.
+Q: Mur que tu ne sais pas identifier, cloison ancienne en briques plâtrières, télé lourde sur bras articulé dans une cloison, meubles chargés sur une plaque sans montants, ou mur en terre : fais fixer par un poseur.
+Z: Garde la boîte de chevilles qui a servi : elle dit ce qu'il y a dans ton mur. Une fois par an, tire un peu sur le meuble et regarde le haut. Une fixation qui lâche prévient presque toujours par un jour de deux millimètres.
+@@Poser un détecteur de fumée|Électricité|1|30 min|15 à 30 €|R
+Choisir le bon modèle, le placer au bon endroit et le tester chaque mois.
+G: detecteur-fumee
+S: Alarme : sors, ferme les portes derrière toi, appelle le 18 ou le 112 depuis l'extérieur. Ne teste jamais avec une flamme. Ne peins pas le détecteur.
+M: Détecteur de fumée, Chevilles et vis, Support adhésif ou aimanté, Sac ou film plastique
+O: Perceuse-visseuse, Tournevis, Escabeau, Crayon, Détecteur de matériaux, Lunettes
+F: Julia
+I: La plupart des incendies mortels à la maison ont lieu la nuit, quand on dort. L'odeur de la fumée ne réveille pas, un détecteur si. La loi en demande au moins un par logement, et il faut une demi-heure pour le poser. ¶ Le modèle courant marche sur pile, sans aucun branchement. Ce guide ne parle que de celui-là. L'endroit compte autant que l'appareil : trop près de la cuisine il sonnera pour un toast, dans un angle il sonnera trop tard.
+E: Choisir l'emplacement :: Repère le couloir ou le palier devant les chambres. Choisis le milieu du plafond, à plus de 10 cm des murs et du luminaire. Éloigne-toi de la cuisine, de la salle de bains et d'une bouche de ventilation. Vérifie qu'une porte fermée ne l'empêchera pas de te réveiller. Au mur, seulement si le plafond est impossible : 10 à 30 cm sous le plafond.
+D: 10 min
+V: On cherche le chemin entre l'endroit où un feu peut partir et les lits. Dans un appartement, c'est le plafond du couloir qui dessert les chambres. Dans un studio, mets-le le plus loin possible des plaques et de la salle de bains. Dans une maison, il en faut un à chaque étage, dont un en haut de l'escalier.
+K: L'emplacement est sur le chemin de la fumée, au plafond, dégagé tout autour.
+E: Repérer et percer :: Présente l'embase et marque les deux trous. Passe le détecteur de matériaux sur les marques. Mets le détecteur dans un sac, loin du perçage. Perce au diamètre de la notice, puis enfonce les chevilles. Visse l'embase sans la déformer.
+D: 10 min
+V: Tourne l'embase pour que le voyant et le bouton soient visibles depuis la porte. Pose le détecteur loin pendant que tu perces : la poussière de plâtre dans la chambre de mesure, ce sont des alertes pour rien pendant des mois.
+K: L'embase est plaquée au plafond et ne tourne pas.
+E: Mettre la pile et fermer :: Tire la languette ou installe la pile dans le bon sens. Attends le premier bip ou le clignotement de contrôle. Écris la date de pose au feutre, sur la tranche. Présente le détecteur sur l'embase et tourne jusqu'au clic.
+D: 5 min
+V: Beaucoup de modèles refusent de se fermer sans pile, c'est voulu. Sur un modèle scellé, il y a une languette ou un interrupteur à actionner. Écris la date de pose et la date de remplacement sur le côté, lisibles sans démonter.
+K: Il est verrouillé, et son voyant clignote de temps en temps comme l'indique la notice.
+R: Il ne se clipse pas : la pile est absente, mal placée, ou l'ergot de verrouillage n'est pas en face.
+E: Tester et organiser :: Préviens tout le monde, puis appuie sur le bouton de test. Vérifie qu'on l'entend depuis chaque lit, porte fermée. Montre à chacun la sortie et le point de rendez-vous dehors. Envoie l'attestation à ton assureur s'il ne l'a pas déjà. Crée un rappel mensuel dans l'appli.
+D: 5 min
+V: Appuie sur le bouton jusqu'à l'alarme. Fais-le avec tout le monde à la maison, chambres fermées : chacun doit l'entendre et savoir quoi faire. Puis mets un rappel mensuel sur ton téléphone. N'allume jamais une flamme dessous pour l'essayer.
+K: L'alarme s'entend depuis chaque lit, porte fermée.
+X: Si on ne l'entend pas au fond du logement, prends des modèles qui se parlent entre eux : quand l'un sonne, tous sonnent.
+P: Retirer la pile parce qu'il a sonné pour un toast. Déplace-le plutôt.
+C: Le bouton de test déclenche l'alarme, audible depuis chaque lit.
+Q: Détecteurs reliés au 230 V ou à une alarme, immeuble collectif, logement pour une personne sourde ou malentendante (il existe des modèles avec flash et coussin vibrant) : demande à un installateur.
+Z: Une fois par mois, le bouton. Une fois par an, un coup d'aspirateur doux sur les fentes. Et si l'alarme sonne pour de vrai : on sort, on ferme les portes derrière soi, on appelle le 18 ou le 112 une fois dehors.
+@@Plus d'eau chaude : trouver la cause|Plomberie|1|50 min + attente|0 à 10 €|R
+Chauffe-eau électrique en panne : quatre vérifications sans ouvrir le ballon, et le geste mensuel qui le protège.
+G: plus-eau-chaude
+S: Ne retire jamais le capot du chauffe-eau. Un disjoncteur qui retombe reste en bas. Ne bouche jamais la sortie du groupe de sécurité, même s'il goutte.
+M: Vinaigre blanc, Entonnoir siphon, Groupe de sécurité, Chiffon
+O: Seau, Thermomètre de cuisine, Baladeuse
+F: Nico
+I: Un chauffe-eau électrique tombe rarement en panne d'un coup. Souvent, c'est une manette au tableau, une commande d'heures creuses qui n'arrive plus, ou une famille de passage qui a vidé le ballon. On vérifie ça en une heure, sans démonter quoi que ce soit. ¶ On en profite pour s'occuper du groupe de sécurité, la pièce en laiton sous le ballon. Personne n'y touche, et c'est pourtant elle qui évite l'accident. Ce guide s'arrête au capot : dessous, il y a du 230 volts au contact de l'eau, et c'est le travail d'un professionnel.
+E: Vérifier d'où vient le froid :: Ouvre l'eau chaude à l'évier puis dans la salle de bains, une minute. Mesure la température dans un verre. Demande-toi ce qui a changé : invités, bain, coupure de courant, compteur changé. Regarde sous le ballon s'il y a une flaque.
+D: 10 min
+V: J'ouvre l'eau chaude dans deux pièces. Si un seul robinet est froid, le chauffe-eau n'y est pour rien : c'est la cartouche du mitigeur. Si c'est tiède partout, je pense au ballon vidé la veille ou au tartre. Si c'est froid partout, je passe au tableau.
+K: Tu sais si le froid est partout ou à un seul robinet.
+E: Regarder le tableau :: Repère le disjoncteur du chauffe-eau et le contacteur jour/nuit. Si le disjoncteur est baissé, relève-le une seule fois. Vérifie que le contacteur est sur « auto », pas sur « 0 ». N'ouvre pas le tableau et ne retire aucun capot.
+D: 10 min
+V: Deux manettes comptent. Le disjoncteur du chauffe-eau, et le contacteur jour/nuit, avec ses trois positions. Un disjoncteur baissé, je le relève une fois. Une seule. S'il retombe, c'est la résistance ou un fil, et je le laisse en bas jusqu'à l'électricien.
+K: Le disjoncteur tient, et le contacteur est sur « auto ».
+R: Le disjoncteur retombe : laisse-le en bas, c'est lui qui te protège. Appelle un électricien ou un chauffagiste.
+E: Essayer la marche forcée :: Mets le contacteur sur « 1 ». Regarde au compteur si la puissance monte de 2 000 à 3 000 watts. Attends six heures sans tirer d'eau chaude. Mesure l'eau au robinet, puis remets sur « auto ».
+D: 5 min + 6 h d'attente
+V: Je pousse le contacteur sur « 1 », la marche forcée. Le compteur doit se mettre à tourner plus vite, et le ballon ronronne un peu. J'attends une demi-journée. Si l'eau est chaude, l'appareil est bon : c'est l'ordre des heures creuses qui n'arrive pas. Je n'oublie pas de revenir sur « auto », sinon il chauffe en plein tarif tous les jours.
+K: L'eau dépasse 50 °C au robinet après six heures.
+R: La puissance ne monte pas : résistance, thermostat ou sécurité de surchauffe. Tout est sous le capot, donc chauffagiste.
+E: Contrôler le groupe de sécurité :: Vérifie que l'entonnoir est en place et que l'eau s'évacue. Mets-toi de côté et ouvre la manette rouge d'un quart de tour. Laisse couler une dizaine de secondes, puis referme. Attends cinq minutes et regarde si ça s'arrête de couler. Recommence chaque mois.
+D: 15 min
+V: Sous le ballon, je cherche la pièce en laiton avec sa manette rouge. Je l'ouvre d'un quart de tour, l'eau doit partir franchement dans l'entonnoir. Je compte jusqu'à dix, je referme. Ça chasse le tartre et ça prouve que rien n'est collé. Une manette dure comme du bois : je n'insiste pas, elle casserait en position ouverte.
+K: L'eau sort d'un coup, puis s'arrête complètement quand tu refermes.
+R: Ça coule sans fin hors des heures de chauffe : rouvre et referme deux fois pour chasser un grain de tartre. Si ça continue, le groupe est à remplacer, ou la pression du réseau est trop forte.
+X: Mets ce geste le même jour que le test du détecteur de fumée. Deux minutes par mois pour les deux.
+E: Décider de la suite :: Note la marque, le volume et l'année sur l'étiquette du ballon. Note le résultat des quatre vérifications. Demande un devis qui sépare la pièce et la main-d'œuvre. En attendant, coupe le disjoncteur si l'appareil fuit ou sent le chaud.
+D: 10 min
+V: J'appelle avec des faits : la marque, l'âge, ce que j'ai vu au tableau, ce qu'a donné la marche forcée. Le professionnel vient avec la bonne pièce. Un ballon de plus de douze ans dont la cuve fuit ne se répare pas. Un thermostat ou une résistance, si.
+K: Tu peux décrire la panne en trois phrases.
+P: Mettre un bouchon ou fermer la sortie du groupe parce qu'il goutte : la pression n'a plus d'issue.
+C: Manette rouge ouverte puis refermée : l'eau part d'un coup et s'arrête net.
+Q: Disjoncteur qui retombe, pas de chauffe en marche forcée, fuite de la cuve ou du capot, groupe bloqué ou qui coule sans fin, détartrage, remplacement d'une résistance ou du ballon : chauffagiste ou plombier. Tout appareil à gaz : professionnel, sans exception.
+Z: La manette rouge une fois par mois, et un détartrage par un professionnel tous les trois à cinq ans selon ton eau : c'est l'essentiel de la vie d'un ballon. Si tu pars plus d'une semaine, coupe-le ; au retour, laisse-lui une nuit complète avant de prendre une douche.
+@@Brancher un lave-linge ou un lave-vaisselle|Plomberie|1|1 h + attente|0 à 30 €|
+Raccorder la machine sans fuite, à la bonne hauteur, et la faire tourner sans bruit.
+G: brancher-lave-linge
+S: Machine débranchée pendant le raccordement. Une prise avec terre, sans rallonge ni multiprise. À deux pour la porter.
+M: Robinet de machine, Siphon avec prise machine, Joints 20×27, Tuyau d'arrivée d'eau, Crosse de vidange, Serpillière
+O: Clés plates, Pince multiprise, Tournevis, Niveau à bulle, Seau, Baladeuse
+F: Julia
+I: Brancher une machine, c'est trois raccords et un réglage de niveau. Le tuyau d'eau se visse à la main, la vidange s'accroche à la bonne hauteur, la prise doit être la sienne. Une heure suffit si l'arrivée et l'évacuation existent déjà. ¶ Je commence toujours par la machine elle-même, avant de la pousser dans son coin : les vis de transport au dos, les pieds, le tuyau. Une fois en place, tu n'as plus de place pour les mains.
+E: Préparer l'emplacement :: Ferme le robinet, débranche et vide l'ancienne machine par son filtre. Mesure la largeur, la profondeur et la hauteur disponibles. Vérifie le filetage du robinet et la prise du siphon. Nettoie le sol : une machine glisse sur la poussière.
+D: 10 min
+V: Avant de bouger quoi que ce soit, ouvre et ferme le robinet de la machine. S'il goutte ou s'il est bloqué, c'est maintenant qu'il faut le savoir. Regarde aussi où arrivera le tuyau de vidange, et si la prise reste accessible une fois la machine en place.
+K: Le robinet ferme, le siphon a sa prise, et la prise électrique est à portée de main.
+E: Libérer la machine :: Retire l'emballage et le socle de polystyrène, y compris dessous. Dévisse toutes les vis de transport au dos. Bouche les trous avec les caches fournis. Range les vis dans un sachet, avec la notice.
+D: 10 min
+V: C'est l'étape qu'on oublie. Sur un lave-linge, trois ou quatre longues vis traversent le dos et tiennent la cuve pendant le transport. On les retire toutes, avec leurs entretoises, et on met les caches. Garde-les dans un sachet accroché derrière. Un lave-vaisselle n'en a pas, mais des mousses de transport bloquent ses paniers.
+K: Tu as autant de vis dans le sachet que de caches au dos, et la cuve bouge quand tu pousses le tambour.
+E: Raccorder l'eau :: Fais couler un litre d'eau dans la bassine pour chasser les grains. Vérifie le petit filtre et le joint dans chaque écrou. Visse droit, à la main, sans faire tourner le tuyau. Ajoute un quart de tour si l'écrou est en métal. Ouvre l'eau et passe un papier sec.
+D: 10 min
+V: Un joint dans chaque écrou, sans exception. Le côté coudé va souvent vers la machine, le gros boîtier de sécurité vers le robinet. Visse à la main, puis un quart de tour à la pince si l'écrou est en métal. Un écrou en plastique se serre seulement à la main.
+K: Robinet ouvert depuis cinq minutes, le papier est sec aux deux bouts.
+E: Raccorder la vidange :: Retire le bouchon ou l'opercule de la prise du siphon. Emboîte le tuyau de vidange et serre son collier. Accroche la crosse pour que son point haut soit entre 60 et 100 cm. Vérifie que le tuyau n'est ni plié ni écrasé. Sans siphon à prise, attache la crosse au bord de l'évier : elle ne doit pas pouvoir sauter.
+D: 15 min
+V: Ouvre la prise du siphon : il y a souvent un opercule en plastique à percer ou un bouchon à retirer. Si tu l'oublies, l'eau n'a nulle part où aller. Le tuyau s'emboîte, le collier le tient. Il monte en crosse avant de redescendre, et il ne trempe jamais dans l'eau.
+K: Le tuyau tient quand tu tires dessus, et sa crosse passe à la bonne hauteur.
+R: La prise du siphon est trop basse : garde la crosse haute contre le mur, puis redescends vers le siphon.
+E: Mettre de niveau :: Glisse la machine en place sans pincer les tuyaux. Règle les pieds, niveau en travers puis en long. Appuie sur les coins opposés : aucun balancement. Bloque les contre-écrous vers le haut. Laisse 1 à 2 cm d'air de chaque côté.
+D: 10 min
+V: Pousse la machine, puis règle les pieds avant. Pose le niveau en travers et en long. Ensuite appuie sur deux coins opposés : si ça balance, un pied ne touche pas. Le contre-écrou se remonte contre la caisse, sinon tout se dérègle au premier essorage.
+K: La machine ne bouge pas quand tu appuies sur chaque coin.
+X: Pas de cales en carton ni en bois tendre dessous : elles s'écrasent. Un tapis en caoutchouc réduit le bruit, il ne remplace pas le réglage.
+E: Faire un cycle à vide :: Branche la prise, sèche et accessible. Lance un cycle court à vide. Contrôle au papier le robinet pendant le remplissage, puis le siphon pendant la vidange. Surveille l'essorage. Ferme le robinet après le dernier lavage de la journée.
+D: 5 min + 1 h d'attente
+V: Un cycle court, sans linge. Reste là pour le remplissage et la première vidange, c'est à ces deux moments que ça fuit. Pour l'essorage, pose la main dessus : ça vibre, mais ça ne se déplace pas.
+K: Aucune goutte au remplissage ni à la vidange, et la machine n'a pas bougé d'un centimètre.
+P: Oublier les vis de transport au dos du lave-linge : la cuve bloquée casse la machine au premier essorage.
+C: Un cycle à vide complet, papier sec au robinet et au siphon.
+Q: Arrivée d'eau ou évacuation à créer dans un mur, prise à ajouter, absence de terre, tableau sans protection différentielle de 30 mA : plombier ou électricien. Les robinets qui percent eux-mêmes le tuyau s'entartrent vite, préfère un vrai raccord.
+Z: Ferme le robinet quand tu pars quelques jours : un tuyau qui lâche vide des centaines de litres. Regarde le tuyau d'arrivée une fois par an et change-le s'il est craquelé ou gonflé. Et nettoie le filtre de vidange tous les deux ou trois mois.
+@@Traiter une fissure|Finitions|2|2 h 30 + séchage|10 à 25 €|APR
+Reconnaître une fissure sans danger, vérifier qu'elle ne bouge plus et la reboucher avec une bande.
+G: traiter-fissure
+S: Fissure de plus de 2 mm, en escalier, traversante ou qui s'ouvre : ne rebouche pas, fais venir un expert. Si le mur se déforme ou si des morceaux tombent, éloigne tout le monde.
+M: Bande à fissure, Enduit de rebouchage, Enduit de lissage, Sous-couche universelle, Jauge de fissure, Abrasif grain 180
+O: Grattoir, Couteau à enduire, Cale à poncer, Crayon, Détecteur de matériaux, Masque FFP2, Lunettes, Pied à coulisse, Cutter, Éponge, Baladeuse, Pinceau à rechampir
+F: Julia
+I: Reboucher une fissure prend deux heures. Savoir si on a le droit de la reboucher prend plus longtemps, et c'est le vrai sujet. Une fissure fine d'enduit est un défaut de peinture. Une fissure en escalier est un message du bâtiment, et l'enduit ne ferait que le cacher. ¶ On va donc la mesurer, la dater et la surveiller avant de sortir le couteau. Si elle ne bouge plus, elle se ferme avec une bande noyée dans l'enduit. Si elle s'ouvre, on range l'enduit et on appelle.
+E: Lire la fissure :: Mesure la largeur à trois endroits avec la jauge. Regarde l'autre face du mur, et la façade. Essaie les portes et les fenêtres voisines. Cherche une tache d'humidité au départ de la fissure. Prends une photo avec un mètre posé à côté.
+D: 20 min
+V: Regarde sa forme avant sa taille. Une toile d'araignée, c'est l'enduit. Une ligne bien droite entre deux plaques, c'est le joint. Une ligne en biais qui part du coin d'une porte mérite qu'on la suive. Un escalier dans la brique, ou une fissure qu'on retrouve de l'autre côté du mur, on ne la touche pas.
+K: Tu sais dire sa largeur, sa forme, et si elle traverse.
+R: Elle dépasse 2 mm, monte en escalier, traverse, ou une porte coince : ne rebouche pas. Va au dernier paragraphe de ce guide.
+E: La surveiller :: Trace une croix de chaque côté, à 2 ou 3 cm. Mesure l'écart au dixième, note-le à côté avec la date. Trace un trait au bout de la fissure. Recommence chaque mois, pendant trois mois au moins. Range les mesures et les photos dans ton chantier.
+D: 10 min + 3 mois d'attente
+V: Pose tes repères : deux petites croix de part et d'autre, un trait à chaque extrémité, et la date. Tu mesures l'écart une fois par mois, à la même heure si tu peux. Entre l'hiver et l'été, un dixième de millimètre ne veut rien dire. Un demi, si.
+K: Quatre mesures à deux dixièmes près, et le bout de la fissure n'a pas dépassé le trait.
+X: Une fissure de joint entre deux plaques, déjà là depuis des années et sans changement connu, peut se traiter sans attendre. Dans le doute, attends.
+E: Ouvrir et dépoussiérer :: Passe le détecteur, puis mets le masque et les lunettes. Tire le grattoir le long de la fissure pour l'ouvrir en V, sur 3 à 5 mm. Retire tout ce qui sonne creux autour. Gratte la peinture sur la largeur de la bande. Dépoussière au pinceau, puis à l'éponge à peine humide.
+D: 20 min
+V: Ça paraît absurde d'agrandir ce qu'on veut fermer. Mais l'enduit n'entre pas dans une fente d'un demi-millimètre, il reste posé dessus et il retombe. Un V de quelques millimètres lui donne une prise.
+K: Le fond est propre, et plus rien ne s'effrite sous le doigt.
+E: Remplir et poser la bande :: Pousse l'enduit dans la fente, couteau en travers. Étale 1 mm d'enduit sur la largeur de la bande. Pose la bande à cheval, 5 cm plus longue à chaque bout. Serre du centre vers les bords, sans la déplacer. Laisse sécher selon la notice, en général une nuit.
+D: 30 min + séchage
+V: Remplis la fente en travers, en appuyant, pas en long. Étale ensuite une couche fine de la largeur de la bande, pose-la bien centrée et serre avec le couteau, du milieu vers les bouts. Il doit rester de l'enduit dessous. Si tu chasses tout, la bande cloque.
+K: La bande est plate, sans bulle, et on devine l'enduit au travers.
+R: Une cloque : fends-la au cutter, glisse un peu d'enduit et serre à nouveau.
+E: Recouvrir et fondre :: Passe une première couche qui déborde de 5 cm de chaque côté. Laisse sécher, gratte les arêtes. Passe la deuxième, qui déborde de 10 cm. Laisse sécher, puis ponce au grain 180, à la lampe rasante.
+D: 40 min + séchage
+V: Deux passes fines, chacune plus large que la précédente. On étale loin, sur 25 à 30 cm, pour que l'œil ne trouve pas la bosse. Laisse sécher entre les deux et gratte les bavures au couteau plutôt que de poncer.
+K: La main ne sent plus la bande, et la lampe ne montre qu'un renflement très doux.
+E: Peindre :: Passe une sous-couche sur l'enduit, un peu au-delà. Laisse sécher. Peins le mur entier en deux couches. Garde la date : tu regarderas l'endroit l'hiver suivant.
+D: 30 min + séchage
+V: Une sous-couche sur l'enduit, sinon la réparation boit et fait une tache. Pour qu'elle ne se voie plus, repeins le mur entier, d'angle à angle. Une peinture mate et souple, dite pour fonds microfissurés, aide sur un vieux mur.
+K: De face et de côté, on ne trouve plus l'endroit.
+P: Reboucher tout de suite pour ne plus la voir : on perd la seule façon de savoir si elle bouge.
+C: Quatre mesures identiques, puis aucune bosse à la lampe rasante.
+Q: Plus de 2 mm, en escalier, traversante, de biais à un angle de façade, qui s'ouvre, ou accompagnée d'une porte qui coince ou d'un sol qui penche : expert en bâtiment ou bureau d'études structure. Sur sol argileux après une sécheresse, préviens aussi ton assurance et la mairie, photos datées à l'appui.
+Z: Une fissure surveillée fait beaucoup moins peur qu'une fissure rebouchée à la hâte. Garde tes mesures même si tout va bien : le jour d'une vente ou d'un sinistre, un carnet daté vaut plus que des souvenirs. Et regarde à nouveau après le prochain été sec.
+@@Décoller du papier peint|Finitions|1|≈ 1 jour + séchage|10 à 30 €|APR
+Une tapisserie à retirer : reconnaître le papier et le support, mouiller au bon endroit, gratter à plat et retirer la colle.
+G: decoller-papier-peint
+S: Courant de la pièce coupé avant de mouiller, caches masqués. Pour les retirer, cadenas et VAT. Vapeur : gants et lunettes, plaque jamais au-dessus de la tête, appareil débranché avant de le remplir. Pas de ponçage à sec sur un vieux support sans repérage.
+M: Pulvérisateur, Liquide vaisselle ou décollant, Bâche et ruban, Sacs à gravats, Enduit de rebouchage, Abrasif grain 120, Sous-couche universelle, Chiffons, Rouleau à griffes, Second seau
+O: Couteau à enduire, Grattoir, Éponge, Seau, Escabeau, Lunettes, Gants, VAT, Bloqueur de disjoncteur et cadenas, Cutter, Baladeuse, Décolleuse à vapeur
+F: Julia
+I: Décoller du papier peint demande surtout de l'eau chaude et de l'attente. Ceux qui en gardent un mauvais souvenir ont gratté trop tôt. La colle met un quart d'heure à ramollir, et rien ne l'accélère vraiment. ¶ Avant de mouiller, on regarde deux choses : le papier et ce qu'il y a derrière. Un vinyle ne laisse pas passer l'eau. Une plaque de plâtre, au contraire, en boit trop et son carton se déchire. Un petit essai derrière une porte répond aux deux questions en dix minutes.
+E: Faire l'essai du coin :: Soulève un coin en bas d'un lé, derrière une porte. Tire doucement, à plat vers le haut. Mouille une surface grande comme une feuille, attends dix minutes et gratte. Regarde ce qu'il y a dessous : plâtre, enduit, carton, peinture.
+D: 15 min
+V: Choisis un endroit caché et soulève un coin. S'il vient à sec sur toute la hauteur, c'est un intissé : ta journée va être courte. S'il se sépare en deux, garde le papier du dessous pour l'eau. Tape aussi le mur : s'il sonne creux et que tu vois du carton gris ou beige, c'est une plaque, et on mouillera beaucoup moins.
+K: Tu connais le papier, le support, et le temps de trempage qu'il faut.
+E: Protéger la pièce :: Coupe le courant de la pièce au tableau et bloque la manette. Masque les caches au ruban, sans rien dévisser. Bâche le sol, ruban sur la plinthe. Éclaire-toi avec une lampe sur batterie. Ouvre une fenêtre.
+D: 45 min
+V: Pose une bâche qui remonte sur la plinthe et scotche-la, avec par terre un vieux drap qui boit. Le plus simple, pour les prises, est de laisser les caches et de les masquer, courant coupé. Le papier pris dessous se coupe au cutter, au ras. C'est long, mais tu ne nettoieras pas de la colle sur un parquet demain.
+K: L'eau ne peut toucher ni le sol, ni une prise.
+E: Retirer le dessus :: Décolle le bas de chaque lé et tire à plat contre le mur. Si le film résiste, roule les griffes en cercles, sans appuyer. Ne griffe jamais une plaque de plâtre : les trous marquent le carton. Ramasse au fur et à mesure.
+D: 1 h
+V: Sur un vinyle, le film s'enlève souvent à sec, par grandes bandes, en tirant vers le haut et tout près du mur. S'il refuse, passe le rouleau à griffes sans appuyer. Il doit percer le film, pas le plâtre. Sur du papier simple, saute cette étape.
+K: Il reste un papier mat, qui fonce tout de suite quand tu le mouilles.
+E: Mouiller et attendre :: Pulvérise de haut en bas, sur trois ou quatre lés. Attends dix minutes, puis recommence. Teste à la spatule : le papier doit glisser. Garde les lés suivants mouillés pendant que tu grattes.
+D: 30 min
+V: De l'eau bien chaude avec un peu de liquide vaisselle. Commence en haut, un mur entier, puis reviens au début : le premier lé a déjà bu. Deux passages à dix minutes valent mieux qu'un seau d'un coup. Sur une plaque de plâtre, brume légère, et tu décolles tout de suite.
+K: Le papier est foncé partout et se soulève sans se déchirer.
+R: Il reste des îlots secs : le film ou une peinture empêche l'eau d'entrer. Griffe ces endroits et remouille.
+X: Un film plastique fin plaqué sur le papier mouillé garde l'eau une heure de plus. Utile pour les couches multiples.
+E: Décoller à plat :: Glisse la spatule sous le papier, lame à plat. Pousse en longues bandes, sans creuser. Remouille dès que ça résiste. Avec la vapeur : 20 à 30 secondes par place, jamais plus, et jamais sur une plaque de plâtre. Mets le papier au sac avant qu'il ne sèche au sol.
+D: 3 h
+V: La spatule presque couchée contre le mur, et tu pousses vers le bas. Dès que ça accroche, tu remouilles et tu passes au lé voisin. Si tu forces, tu fais des trous que tu devras reboucher un par un. La vapeur se garde pour les murs durs, en plâtre ancien ou en ciment, avec plusieurs couches de papier.
+K: Le mur est nu, avec seulement un voile de colle qui poisse sous les doigts.
+E: Laver la colle :: Lave par carrés d'un mètre, de bas en haut. Rince aussitôt à l'eau claire. Essuie avec un chiffon sec sur une plaque de plâtre. Laisse sécher deux jours, fenêtre entrouverte.
+D: 1 h + séchage
+V: Il reste toujours un voile collant, même quand on ne le voit pas. Il brille à la lampe et poisse au doigt mouillé. Si tu peins dessus, la peinture craquelle. Lave à l'eau chaude, rince avec l'autre seau, change l'eau dès qu'elle est trouble.
+K: Un doigt mouillé passé sur le mur ne poisse plus et ne mousse plus.
+E: Réparer les accrocs :: Coupe net les bords qui se soulèvent. Rebouche les trous et les griffures. Ponce une fois sec, masque sur le nez. Retire le ruban des caches, puis remets le courant une fois le mur sec.
+D: 1 h + séchage
+V: Coupe au cutter les bouts de carton soulevés, passe une sous-couche dessus avant l'enduit, sinon ils gonflent. Rebouche, ponce, et regarde le mur à la lampe. S'il est trop marqué, le guide « Lisser un mur entier » prend la suite.
+K: La main passe sans accrocher, et le mur est clair et sec partout.
+P: Gratter avant que la colle soit ramollie : chaque coup de spatule devient un trou à reboucher.
+C: Un doigt mouillé passé sur le mur ne poisse plus.
+Q: Plâtre qui tombe avec le papier, moisissures sur une grande surface, hauteur sous plafond de plus de 3 m, ou papier posé à même le carton d'une plaque sans sous-couche : fais-toi aider.
+Z: Le papier mouillé va dans les ordures ou à la déchetterie, pas dans le bac de tri s'il est en vinyle. Garde un morceau du mur nu en photo avant de peindre ou de retapisser. Et si tu poses un nouveau papier, passe une sous-couche : le prochain partira tout seul.
+@@Poser une tringle ou un store|Menuiserie|1|1 h 05|20 à 80 €|AR
+Mesurer, trouver ce qu'il y a au-dessus de la fenêtre, percer juste et poser de niveau.
+G: tringle-store
+S: Fenêtre fermée pendant le travail sur l'escabeau. Chaînettes et cordons attachés au mur, hors de portée des enfants, et aucun lit ni meuble dessous.
+M: Tringle et ses supports, Chevilles et vis, Ruban de masquage
+O: Perforateur, Perceuse à percussion, Niveau à bulle, Mètre ruban, Crayon, Détecteur de matériaux, Tournevis, Escabeau, Lunettes, Forets à béton, Aspirateur de chantier
+F: Nico
+I: Au-dessus d'une fenêtre, on tombe sur ce qu'il y a de plus dur dans la maison : le linteau en béton. Ou alors sur le contraire, un doublage creux, ou un coffre de volet roulant qu'il ne faut surtout pas percer. C'est pour ça que tant de tringles pendent d'un côté. ¶ On commence par savoir où on perce. Après, c'est une ligne de niveau, trois trous et dix minutes de vissage. Pour un store, le plus délicat est la mesure : un centimètre de trop et il frotte.
+E: Choisir la place :: Ouvre la fenêtre en grand et regarde la place qu'elle prend. Trace la hauteur des supports, 10 à 15 cm au-dessus du tableau. Reporte 15 à 20 cm de chaque côté. Pour un store : mesure la largeur en haut, au milieu et en bas. Note la plus petite.
+D: 15 min
+V: Je veux que la fenêtre s'ouvre et que le jour entre. La tringle monte donc de 10 à 15 cm au-dessus et déborde de chaque côté : rideaux ouverts, le tissu se range sur le mur, pas devant la vitre. Pour un store, je choisis dans le tableau ou devant, et je mesure trois fois.
+K: La poignée de la fenêtre passe sous la tringle, ou devant le store relevé.
+E: Savoir où tu perces :: Tape sur toute la longueur. Passe le détecteur : câble du volet, ferraillage du linteau. Cherche la trappe d'un coffre et regarde sa profondeur. Perce un trou d'essai de 4 mm, là où le support le cachera.
+D: 10 min
+V: Je tape. Un son plein et mat, c'est le linteau. Un son creux, c'est un doublage ou un coffre de volet. J'ouvre la trappe du coffre s'il y en a une : je veux voir jusqu'où descend le tablier enroulé. Percer dedans, c'est un volet mort.
+K: Tu sais nommer le matériau à l'endroit de chaque support.
+R: Coffre de volet derrière : fixe la tringle au plafond, ou sur le mur de chaque côté du coffre.
+E: Tracer de niveau :: Marque le premier support. Trace la ligne de niveau jusqu'à l'autre bout. Place les supports à 10 cm des extrémités, et un au centre au-delà de 1,80 m. Pose chaque support et pointe ses trous. Recule et regarde.
+D: 10 min
+V: Je trace depuis le premier support avec le niveau, jamais depuis le plafond ou le dessus de la fenêtre : aucun des deux n'est droit. Si le plafond penche beaucoup, je coupe la poire en deux, l'œil préfère. Un support près de chaque bout, un au milieu.
+K: Les marques sont sur la même ligne, à 1 mm près.
+E: Percer et cheviller :: Marque la profondeur sur le foret avec un ruban. Perce droit, en tenant l'aspirateur sous le trou. Dépoussière et enfonce la cheville. Si tu touches un fer, décale d'au moins 2 cm et rebouche le premier trou.
+D: 15 min
+V: Dans un linteau, je commence avec un petit foret, puis au bon diamètre. Si le foret s'arrête net avec un bruit de métal, c'est un fer du béton : je décale de 2 cm, je n'insiste pas. Dans du placo, pas de percussion.
+K: Chaque cheville tient quand tu tires dessus à la main.
+E: Poser la tringle ou le store :: Visse les supports et contrôle le niveau. Enfile les anneaux, en laissant un anneau à l'extérieur de chaque support du bout. Pose la tringle et serre les petites vis de blocage. Pour un store : clipse-le, déroule-le et vérifie qu'il ne frotte pas. Fixe la chaînette tendue, à 1,50 m du sol au moins.
+D: 15 min
+V: Je visse les supports, je repose le niveau dessus, puis je serre. Sur une tringle, un anneau reste entre le dernier support et l'embout : c'est lui qui retient le rideau contre le mur. Pour un store, j'attache la chaînette au mur avec la pièce fournie. Une boucle qui pend, un enfant peut s'étrangler avec.
+K: Le rideau ou le store va et vient dix fois sans que rien ne bouge.
+X: Accroche les rideaux avant de raccourcir l'ourlet, et attends quelques jours : un tissu lourd s'allonge de 1 à 2 cm.
+P: Percer le cadre de la fenêtre ou le coffre du volet : l'un prend l'eau, l'autre se bloque.
+C: Tire le rideau d'un coup sec : aucun support ne bouge.
+Q: Coffre de volet qui occupe tout le dessus, façade isolée par l'intérieur avec un doublage très épais, rideaux très lourds ou motorisés, baie de plus de 3 m : demande à un poseur.
+Z: Range la notice du store et le reste des chevilles avec un mot dessus : « linteau, foret de 8 ». La prochaine fenêtre du même mur sera percée en dix minutes.
+@@Volet roulant bloqué|Menuiserie|2|2 h|0 à 30 €|R
+Écouter, nettoyer les coulisses, remettre une lame, changer les attaches, et savoir s'arrêter.
+G: volet-roulant-bloque
+S: Jamais la main ni la tête sous un tablier bloqué. Volet à ressort : ne démonte rien. Courant coupé et manette bloquée avant d'ouvrir le coffre.
+M: Lubrifiant sec au silicone, Attaches de tablier, Cales en bois, Savon doux, Lame de rechange
+O: Tournevis, Escabeau, Maillet caoutchouc, Aspirateur de chantier, Gants, Lunettes, Bloqueur de disjoncteur et cadenas, Brosse plate (spalter), Baladeuse
+F: Nico
+I: Un volet coincé, tout le monde fait pareil : on rappuie sur le bouton, on tire plus fort sur la sangle. C'est comme ça qu'une lame sortie de trois millimètres devient un tablier plié. Lâche tout, et écoute-le. ¶ La plupart du temps, c'est une coulisse encrassée, une lame qui a glissé ou une attache cassée. Ça se répare. Ce que je ne touche pas : le moteur, l'axe, et surtout les volets à ressort. Un ressort de compensation tendu peut casser une main.
+E: Écouter et regarder :: Appuie une fois, dans un sens puis dans l'autre. Regarde si le bas du tablier penche. Suis chaque coulisse à la lampe, de haut en bas. Volet électrique muet : regarde le disjoncteur, puis les piles de la télécommande.
+D: 15 min
+V: J'appuie une seule fois et j'écoute. Silence complet : c'est le courant ou la commande. Un moteur qui tourne pendant que rien ne bouge : les attaches ont lâché. Un effort puis un arrêt : ça frotte. Je regarde si le bas du tablier est de niveau. S'il penche, une lame est sortie de ce côté-là.
+K: Tu sais à quelle ligne du tableau correspond ton volet.
+R: Le disjoncteur saute quand tu appuies : laisse-le en bas et appelle un électricien.
+E: Nettoyer les coulisses :: Coupe le courant si le volet est électrique. Cale le bas du tablier des deux côtés. Brosse les deux coulisses et aspire le fond. Lave au savon doux, rince, sèche. Vaporise le silicone, retire les cales, remets le courant et essaie.
+D: 30 min
+V: Un caillou de trois millimètres suffit. Je nettoie de haut en bas, je vide le fond, et je vaporise un peu de silicone sec sur toute la hauteur. Après, je manœuvre deux ou trois fois, doucement. Un volet sur deux repart à ce moment-là.
+K: Le tablier descend sans à-coup jusqu'en bas.
+E: Remettre une lame décalée :: Cale le tablier et coupe le courant. Repère la lame qui dépasse. Repousse-la dans l'alignement, à la main ou avec une cale et un maillet. Contrôle les embouts de plastique aux extrémités. Essaie sur dix centimètres avant d'aller plus loin.
+D: 20 min
+V: Une lame a glissé sur le côté et bute dans la coulisse. Je soulage le tablier d'une main, et de l'autre je la repousse en place, avec une cale en bois et de petits coups. Ensuite je regarde ses embouts : s'il en manque un, elle repartira.
+K: Les bouts de toutes les lames sont sur une même ligne, des deux côtés.
+R: Une lame est pliée ou fendue : ne la redresse pas. Elle se remplace, avec le même profil, souvent par un poseur.
+E: Changer les attaches :: Descends le tablier jusqu'en bas, ou cale-le. Coupe le disjoncteur et bloque la manette. Ouvre la trappe et photographie ce que tu vois. Décroche les attaches cassées et compare-les aux neuves. Clipse les neuves dans l'axe, puis fais-les glisser dans la première lame. Ne touche ni aux fils, ni aux vis de réglage du moteur.
+D: 40 min
+V: Avant d'ouvrir : est-ce un volet à ressort ? Un volet qu'on lève à la main, ou qui remonte presque tout seul, en cache un dans l'axe. Dans le doute, je considère qu'il y en a un et je m'arrête là. Sinon, tablier descendu et posé en bas, courant coupé et bloqué, j'ouvre la trappe. Les attaches se clipsent dans l'axe et glissent dans la première lame.
+K: Chaque attache est clipsée, et la première lame pend bien droite.
+X: Range la photo du coffre ouvert avec la référence du moteur. Le jour où il lâchera, tu auras la bonne pièce du premier coup.
+E: Essayer et refermer :: Éloigne les mains et remets le courant. Fais une descente, puis une montée, en gardant le doigt sur le bouton. Vérifie l'arrêt en haut et en bas. Referme la trappe et remets un joint si l'air passe. Note la date et ce que tu as changé.
+D: 15 min
+V: Trappe encore ouverte, mains loin, je remets le courant. Une montée, une descente, en m'arrêtant à mi-course. Le tablier doit s'arrêter tout seul en haut et en bas. S'il continue de tirer en haut, je lâche : la fin de course est à régler, et ce n'est plus de l'entretien.
+K: Trois allers-retours, tablier de niveau, arrêts francs en haut et en bas.
+P: Rappuyer plusieurs fois sur le bouton : le moteur force, chauffe, et plie les lames.
+C: Trois allers-retours sans frottement, avec un arrêt net en haut et en bas.
+Q: Volet à ressort, moteur muet alors que le courant arrive, moteur à remplacer, fin de course, axe ou treuil, tablier tombé dans le coffre, plusieurs lames pliées, ou intervention par l'extérieur à l'étage : poseur de volets. Fils à toucher : électricien.
+Z: Une fois par an, un coup de brosse dans les coulisses et un voile de silicone sec : cinq minutes par volet. Et quand il gèle, laisse-le tranquille le matin. La plupart des moteurs grillés l'ont été contre une lame collée par la glace.
+@@Remplacer une colonne de douche|Plomberie|2|2 h 05 + séchage|80 à 250 €|
+Déposer l'ancien mitigeur, régler l'écartement, raccorder sans fuite et fixer la barre dans le carrelage.
+G: colonne-douche
+S: Chaud à gauche, froid à droite, et butée à 38 °C contrôlée au thermomètre avant la première douche. Détecteur avant de percer au-dessus du mitigeur.
+M: Colonne de douche, Ruban PTFE (téflon), Joints plats à filtre 20×27, Silicone sanitaire, Chevilles et vis, Chiffons, Raccords excentrés
+O: Clé à molette, Clé Allen, Mètre ruban, Niveau à bulle, Perceuse-visseuse, Détecteur de matériaux, Tournevis, Pistolet à cartouche, Lunettes, Forets à carrelage, Thermomètre de cuisine
+F: Julia
+I: Une colonne de douche se branche sur les deux arrivées de l'ancien mitigeur. Rien à casser, rien à souder. Presque toutes les robinetteries apparentes ont le même écartement, 150 millimètres, et deux petits raccords coudés rattrapent les écarts. ¶ Le vrai risque est derrière le carrelage. Une fuite dans le mur ne se voit pas pendant des semaines. On prend donc le temps de contrôler chaque raccord à l'eau, colonne démontable, avant de percer pour la barre et de fermer les joints.
+E: Mesurer et vérifier :: Mesure l'écartement entre les axes de l'ancien mitigeur. Mesure du mitigeur au plafond. Compare avec le schéma de la notice. Passe le détecteur là où ira la fixation haute.
+D: 15 min
+V: Mesure avant d'ouvrir l'emballage, parce qu'une colonne déballée se rend mal. L'écartement, la hauteur sous plafond, et la place de la fixation haute. Présente aussi la barre contre le mur, à la main : la pomme doit tomber au milieu du receveur, pas contre la paroi.
+K: Écartement, hauteur et fixation haute correspondent à la notice.
+E: Couper l'eau et déposer :: Ferme l'eau et ouvre le mitigeur pour vider. Protège le receveur avec une couverture pliée. Dévisse les deux écrous en alternant. Dévisse les raccords excentrés du mur. Nettoie les filetages dans le mur, sans pousser le tartre dedans.
+D: 20 min
+V: Coupe, puis ouvre le mitigeur chaud et froid jusqu'à ce que plus rien ne coule. Desserre les deux écrous un peu chacun, en alternant. Quand le mitigeur est sorti, dévisse les anciens raccords dans le mur, doucement. S'ils entraînent le tuyau, n'insiste pas.
+K: Les deux filetages sont propres et ne bougent pas quand tu les touches.
+R: Le raccord casse ou le tuyau tourne dans le mur : ferme l'eau et appelle un plombier avant d'aller plus loin.
+E: Poser les raccords excentrés :: Enroule le ruban dans le sens du vissage, sur la partie qui entre dans le mur. Visse à la main, puis serre à la clé sans dépasser. Règle l'écartement à 150 mm et le niveau. Vérifie que les deux raccords dépassent de la même longueur. Visse les rosaces.
+D: 25 min
+V: Ces deux petites pièces font tout le travail. Ruban sur le côté mur, une douzaine de tours, puis visse à la main et finis à la clé. Tourne-les ensuite chacun d'un peu pour arriver à 150 millimètres, et pose le niveau dessus. Le mitigeur doit s'y présenter sans forcer, d'un seul coup.
+K: Le mitigeur se présente sur les deux raccords à la fois, sans pousser.
+E: Raccorder et éprouver :: Vérifie : chaud à gauche, froid à droite. Pose un joint neuf dans chaque écrou et visse à la main. Serre d'un quart de tour, en alternant. Ouvre l'eau, purge l'air, puis referme le mitigeur. Passe un papier sec derrière chaque rosace, tout de suite puis après dix minutes.
+D: 20 min
+V: Un joint plat dans chaque écrou, jamais de ruban ici. Serre les deux côtés à tour de rôle, avec un chiffon entre la clé et le chrome. Remets l'eau, mitigeur fermé, et attends. Un papier sec derrière chaque rosace, dix minutes. C'est le moment le plus important de tout le guide.
+K: Papier sec après dix minutes, eau ouverte et mitigeur fermé.
+R: Ça goutte derrière la rosace : c'est le ruban. Ça goutte devant : c'est le joint plat. Ferme l'eau avant de reprendre l'un ou l'autre.
+E: Fixer la barre :: Emboîte la barre et règle-la d'aplomb. Trace le trou, colle un ruban dessus. Contrôle au détecteur. Perce le carreau sans percussion, à petite vitesse, foret mouillé. Remplis le trou de silicone, enfonce la cheville et visse le support.
+D: 30 min
+V: Monte la barre sur le mitigeur et mets-la d'aplomb au niveau. Trace la fixation haute, puis repasse le détecteur : les tuyaux d'une douche montent souvent droit au-dessus du mitigeur. Perce sans percussion, et de préférence dans un joint. Mets une goutte de silicone dans le trou avant la cheville, l'eau n'ira pas derrière.
+K: La barre est d'aplomb et ne bouge pas quand tu tires la douchette.
+X: Si le carrelage est à une épaisseur près d'un tuyau, choisis un support collé prévu pour. Il existe chez la plupart des fabricants.
+E: Finir et régler :: Fais couler deux minutes sans la pomme, pour chasser les grains. Monte la pomme et la douchette avec leurs joints. Vérifie la température à 38 °C et la butée de sécurité. Pose le silicone autour des rosaces, sauf en bas. Attends 24 h avant la première douche.
+D: 15 min + 24 h de séchage
+V: Un cordon fin autour des rosaces, sur le haut et les côtés, et tu laisses le bas ouvert. Si ça fuit un jour, l'eau sortira devant au lieu de couler dans le mur. Puis contrôle la température : à 38 sur le bouton, l'eau doit faire 38 au thermomètre. Sinon la notice explique comment recaler la bague.
+K: 38 °C au bouton, 38 °C au thermomètre, et l'eau passe bien de la pomme à la douchette.
+P: Percer le trou de la barre droit au-dessus du mitigeur sans contrôle : c'est là que montent les tuyaux.
+C: Papier sec derrière chaque rosace, après dix minutes puis le lendemain.
+Q: Robinetterie encastrée, écartement différent de 150 mm de plus d'un centimètre, tuyau qui tourne, filetage cassé dans le mur, carrelage qui sonne creux, ou arrivées à déplacer : plombier. Une paroi vitrée lourde se pose à deux, avec sa notice.
+Z: Une fois par an, ferme l'eau, sors les deux joints à filtre et rince-les. Tourne aussi le bouton de température d'une butée à l'autre de temps en temps : le tartre s'installe là où rien ne bouge.
+@@Faire les bandes à joint du placo|Finitions|2|≈ 1 jour + séchage|1 à 2 € le m²|
+Noyer la bande papier, élargir les passes et finir les angles et les vis.
+G: bandes-placo
+S: Masque FFP2 au mélange et au ponçage, lunettes en hauteur. Plateforme stable, jamais une échelle appuyée sur la cloison fraîche.
+M: Bande à joint papier, Enduit à joint à prise normale, Bande armée ou cornière, Abrasif grain 120 et 180, Sous-couche pour plaques
+O: Couteau à enduire, Seau, Malaxeur, Cale à poncer, Escabeau, Lunettes, Masque FFP2, Rouleau, Aspirateur de chantier, Cutter, Niveau à bulle, Couteau d'angle, Baladeuse
+F: Nico
+I: Un mur de plaques sans bandes, c'est un mur qui fissurera à chaque raccord. La bande papier fait le lien, l'enduit la cache. Le geste n'a rien de difficile, mais il demande de revenir trois fois, et de ne jamais aller plus vite que le séchage. ¶ Tout tient à la largeur. Un joint ne se voit plus quand il s'étale sur trente centimètres, pas quand il est bien poncé. Commence par le mur le moins visible : au dixième joint, la main sait.
+E: Contrôler et reboucher :: Passe le couteau sur chaque vis et corrige. Coupe les cloques et les barbes. Biseaute les bords coupés sur toute la longueur. Rebouche les écarts de plus de 5 mm et laisse durcir. Dépoussière les joints.
+D: 1 h
+V: Je passe la lame du couteau à plat sur toutes les vis. Si ça tinte, une tête dépasse : un quart de tour. Si le papier de la plaque est crevé, je remets une vis à 5 cm. Puis je bouche ce qui bâille entre les plaques. Sur les bouts coupés au cutter, je casse l'arête en biseau et je retire les barbes.
+K: La lame glisse sans accrocher, d'un bout à l'autre.
+E: Préparer l'enduit :: Verse l'eau dans un seau propre. Ajoute la poudre en pluie, au dosage du sac. Laisse reposer 2 à 3 minutes, puis mélange. Attends 5 minutes et redonne un tour. Ne rajoute jamais d'eau à une pâte qui commence à durcir.
+D: 15 min
+V: L'eau d'abord, la poudre ensuite, en pluie. J'attends deux minutes qu'elle boive, je mélange, et je laisse encore reposer cinq minutes. La pâte doit tenir sur le couteau retourné. Trop liquide, elle se rétracte en séchant et la bande se dessine. Je lave le seau entre deux gâchées : un reste durci accélère la suivante.
+K: La pâte est lisse et reste sur le couteau quand tu le retournes.
+E: Poser les bandes :: Garnis le creux sur toute la hauteur. Centre la bande sur le joint et plaque-la du haut vers le bas. Serre au couteau, sans chasser tout l'enduit. Recouvre aussitôt avec l'enduit qui déborde. Arrête une bande contre l'autre, sans les superposer. Couvre les têtes de vis d'une fine touche.
+D: 2 h
+V: Je remplis le creux d'un trait, je pose la bande bien au milieu, face rugueuse contre l'enduit, et je serre en descendant. L'excès sort sur les côtés, je le repasse par-dessus. Je n'appuie pas à fond : il faut qu'il reste de l'enduit derrière. Deux bandes ne se croisent jamais, la seconde s'arrête au bord de la première.
+K: La bande est plate, sans bulle, et un voile d'enduit la recouvre.
+R: Une bulle ou un pli : relève la bande tant que c'est frais, regarnis et recommence. Si c'est sec, coupe la partie qui cloque et refais-la.
+E: Faire les angles :: Plie la bande papier et marque bien le pli. Garnis les deux faces de l'angle rentrant et pose la bande. Serre un côté, puis l'autre. Angle sortant : pose la bande armée ou la cornière dans l'enduit. Contrôle au niveau et corrige tout de suite.
+D: 1 h
+V: Dans un angle rentrant, je plie la bande en deux sur sa marque, je garnis les deux côtés et je serre l'un après l'autre. Sur un angle sortant, le papier seul s'écrase au premier choc : bande armée, métal contre la plaque, ou cornière. Je vérifie l'aplomb avant que ça prenne.
+K: L'angle est droit de haut en bas, et la bande ne se décolle nulle part.
+E: Laisser prendre :: Attends 24 heures après la pose des bandes. Aère sans courant d'air. Gratte les bavures au couteau, sans poncer la bande.
+D: 24 h
+V: Vingt-quatre heures avant de couvrir, même si ça a l'air dur en surface. L'enduit doit être blanc partout. En dessous, la bande encore humide se soulèverait sous la lame. J'aère un peu, je ne chauffe pas.
+K: Tous les joints sont de la même couleur claire.
+E: Couvrir, puis finir large :: Couvre chaque bande en débordant de 3 à 5 cm. Attends environ 8 heures, gratte les crêtes. Repasse une couche fine, plus large. Donne une deuxième touche aux têtes de vis. Va jusqu'à 40 à 60 cm sur les joints de bout.
+D: 2 h + 8 h de séchage
+V: Première couverture avec 3 à 5 centimètres de plus que l'enduit précédent, de chaque côté. Huit heures après, une seconde, encore plus large et très fine. Je garde la lame légèrement penchée, avec l'appui sur le bord extérieur, pour que ça finisse à rien. Sur un bout de plaque sans creux, j'étale sur 40 à 60 centimètres.
+K: Une règle posée en travers du joint ne balance pas.
+E: Poncer et bloquer :: Mets le masque et pose la lampe au ras du mur. Ponce au grain 120 les arêtes, puis au 180. Arrête dès que c'est lisse, sans toucher la bande. Aspire le mur. Passe la sous-couche partout et contrôle encore à la lampe.
+D: 1 h 30
+V: Je ponce à peine, avec la lampe contre le mur, et je m'arrête avant de voir le papier de la bande. S'il peluche, c'est trop tard. Une sous-couche sur toute la surface ensuite : le papier de la plaque et l'enduit ne boivent pas pareil, et sans elle chaque joint se verra sous la peinture.
+K: Sous la lampe, tu ne retrouves plus les joints.
+X: Marque au crayon les défauts vus après la sous-couche. Tu les reprends à l'enduit de lissage, en une seule tournée.
+P: Couvrir une bande encore humide pour gagner un jour : elle se décolle ou se dessine sous la peinture.
+C: Une règle en travers de chaque joint : elle ne balance pas.
+Q: Grande hauteur, cage d'escalier, plafond de plus de 20 m², finition laquée ou éclairage rasant, ou cloison qui doit résister au feu : un plaquiste a les outils mécaniques et la main. Donne-lui les bandes et garde la peinture.
+Z: Lave tout à l'eau avant que ça prenne, et vide le seau au sac, jamais dans l'évier : l'enduit durcit dans le siphon. Le mur est prêt pour « Peindre un mur ». S'il reçoit du carrelage, deux passes suffisent et on ne cherche pas la finition.
+@@Faire l'étanchéité sous carrelage|Finitions|2|1 journée + séchage|15 à 30 € le m²|A
+Bandes dans les angles, manchettes aux tuyaux, deux couches croisées, puis la colle.
+G: etancheite-carrelage
+S: Pas de siphon de sol avec ce système. Gants, et pièce aérée pendant l'application et le séchage.
+M: Résine d'étanchéité (SPEC), Bandes d'étanchéité, Manchettes pour tuyaux, Primaire, Colle à carrelage compatible, Silicone sanitaire, Ruban de masquage
+O: Rouleau, Bac à peinture, Pinceau à rechampir, Couteau à enduire, Cutter, Aspirateur de chantier, Gants, Lunettes, Baladeuse, Balance
+F: Julia
+I: Un carrelage de douche laisse passer l'eau. Pas beaucoup, par les joints, tous les jours. Derrière, une plaque de plâtre gonfle, un plancher noircit, et on s'en aperçoit par le plafond du dessous. ¶ La protection tient dans un seau : une résine bleue qu'on passe au rouleau, avec des bandes dans les angles. Une journée de travail. Une limite est à connaître avant d'acheter : ce système ne fait pas une douche à l'italienne. Un sol avec un siphon demande un autre produit et un autre métier.
+E: Décider où étancher :: Trace la hauteur dans la douche, au-dessus de la pomme si tu peux. Ajoute 20 cm de chaque côté du receveur. Trace la remontée de 10 cm tout autour du sol. Entoure chaque tuyau et chaque angle : il leur faudra une pièce. Calcule la surface et vérifie qu'il y a assez de produit.
+D: 20 min
+V: Trace avant d'ouvrir le pot. Dans la douche : 2 mètres de haut au moins, et 20 centimètres de plus sur les côtés, parce que l'eau rebondit. Au sol : toute la pièce, avec une remontée de 10 centimètres sur les murs. Derrière le lavabo, une bande au-dessus du plan.
+K: Un trait continu entoure tout ce qui sera enduit.
+E: Préparer le support :: Gratte les gouttes de colle, de plâtre et d'enduit. Rebouche les trous et les joints, sans surépaisseur. Aspire murs et sol. Passe le primaire sur les supports qui boivent, selon la notice. Masque le bord du receveur.
+D: 1 h + séchage
+V: La résine ne remplit pas les trous, elle passe par-dessus et laisse un point faible. Rebouche, traite les joints des plaques avec un enduit pour pièces humides, et dépoussière. Si le mur boit une goutte d'eau en quelques secondes, il lui faut le primaire.
+K: La main ne ramène aucune poussière, et rien n'accroche.
+R: Le support est froid et humide au toucher : attends. Une résine posée sur du mouillé se décolle avec les carreaux.
+E: Poser bandes et manchettes :: Étale au pinceau une bande de résine de 12 à 15 cm dans l'angle. Pose la bande, plie-la au fond et serre à la spatule. Recouvre-la tout de suite. Fais se chevaucher deux bandes sur 5 cm. Enfile une manchette sur chaque sortie d'eau et noie-la de la même façon. Raccorde le bord du receveur avec la bande prévue.
+D: 1 h 30
+V: C'est ici que se joue l'étanchéité, pas sur les grandes surfaces. Dans chaque angle, une couche de résine, la bande, et une couche dessus, sans attendre. La bande doit bien entrer dans l'angle. À chaque tuyau, une manchette : le trou est plus petit que le tube, elle se serre toute seule.
+K: Aucune bulle, aucun pli, et la bande suit l'angle jusqu'au fond.
+E: Passer la première couche :: Mélange le produit et pèse le pot. Charge bien le rouleau et tire de haut en bas. Va jusqu'au trait, et par-dessus les bandes. Pèse encore et compare avec le calcul. Laisse sécher jusqu'à ce que rien ne colle au doigt.
+D: 45 min + séchage
+V: Pèse le pot, puis étale. Une couche trop fine a l'air bien et ne protège pas. Le chiffre est de 400 grammes par mètre carré : si tu as fait 4 m² et que le pot a perdu un kilo, il manque de la matière. Passe tout dans le même sens.
+K: La couleur est la même partout et le poids correspond, à dix pour cent près.
+E: Croiser la deuxième :: Vérifie que la première couche est sèche. Passe la deuxième perpendiculairement. Cherche les manques à la lampe et reprends-les. Pèse une dernière fois. Attends 12 heures au moins avant de coller.
+D: 45 min + 12 h de séchage
+V: L'autre sens, la même quantité. Regarde ensuite avec une lampe de côté : les piqûres et les manques se voient comme des points clairs. Reprends-les au pinceau. Puis ferme la porte et laisse tranquille. Un coup de pointe maintenant, et tout ce travail ne sert plus à rien.
+K: Un film lisse, sans trou ni zone claire, d'un demi-millimètre environ.
+R: Une coupure ou un trou : pose un morceau de bande, avec de la résine dessous et dessus.
+E: Carreler sans percer :: Colle les carreaux sans gratter la membrane avec la spatule. Fais les joints 24 heures après. Laisse vides les angles et le tour du receveur. Remplis-les de silicone sanitaire. Garnis de silicone tout trou percé ensuite.
+D: selon la surface
+V: Le guide « Carreler un sol » reprend à partir d'ici. Deux choses changent. La colle doit être celle de la notice. Et dans les angles, jamais de mortier de joint : du silicone sanitaire. Pour la barre de douche ou la paroi, chaque trou se remplit de silicone avant sa fixation.
+K: Aucun joint dur dans les angles, et tous les trous sont garnis.
+X: Photographie la membrane, avec un mètre, avant de carreler. Dans dix ans, ces photos diront jusqu'où elle monte et où passent les tuyaux.
+P: Étaler trop fin parce que la couleur a l'air uniforme : seul le poids dit la vérité.
+C: Pèse le pot : 0,8 kg par mètre carré en deux couches.
+Q: Douche à l'italienne, siphon dans le sol, receveur maçonné, plancher bois qui bouge, sol au-dessus d'un voisin avec dégât des eaux déjà connu, ou local collectif : étancheur ou carreleur qualifié. Ces ouvrages demandent un système prévu pour les planchers et une assurance décennale.
+Z: Garde l'étiquette du pot et le ticket, avec la date. En cas de dégât des eaux, l'assureur demandera ce qu'il y a derrière les carreaux. Et refais le silicone du receveur dès qu'il noircit ou se décolle : c'est la première barrière.
+@@Raccorder du multicouche ou du PER|Plomberie|2|2 h 45 + attente|30 à 80 €, location comprise|
+Reconnaître le tube, couper, calibrer, sertir au bon profil et éprouver avant de refermer.
+G: raccord-multicouche
+S: Eau coupée et vidangée. Doigts loin des mors. Aucun raccord enfermé sans essai sous pression ni accès.
+M: Tube multicouche 16 × 2, Raccords à sertir, Raccord de reprise, Robinet d'arrêt, Colliers, Ruban PTFE (téflon), Serpillière
+O: Clé à molette, Clés plates, Mètre ruban, Coupe-tube, Ébavureur, Crayon, Seau, Lunettes, Sertisseuse, Calibreur, Ressort à cintrer, Feutre, Baladeuse
+F: Nico
+I: Avec ces tubes, on ne soude plus. On coupe, on emboîte, on écrase une bague avec une pince de location, et c'est fini. C'est rapide, et justement, on oublie facilement un raccord. Un oubli dans une cloison, c'est un dégât des eaux. ¶ Je tiens donc à trois choses : le bon raccord pour le bon tube, le tube visible au fond de sa fenêtre, et un essai sous pression avant de refermer quoi que ce soit. Le reste est du rangement.
+E: Lire le tube et dessiner :: Note matière, diamètre et épaisseur du tube existant. Dessine le trajet et compte les raccords. Remplace les coudes par des courbes là où il y a la place. Entoure les raccords et prévois un accès pour chacun. Fais valider la liste au comptoir, avec un bout de tube en main.
+D: 20 min
+V: Je lis d'abord la ligne imprimée sur le tube, et je l'écris. Puis je fais un petit dessin avec chaque coude et chaque té. Je cherche surtout à en enlever : le multicouche se courbe, et un raccord de moins, c'est une fuite possible de moins. Je note aussi où chaque raccord restera accessible.
+K: Le tube, les raccords et les mors portent les mêmes chiffres et le même profil.
+E: Couper l'eau et vider :: Ferme l'eau et ouvre un robinet en haut et en bas. Attends que l'écoulement s'arrête. Pose la bassine et la serpillière sous le point de reprise. Préviens les autres que l'eau est coupée.
+D: 20 min
+V: Je ferme au compteur, j'ouvre le robinet le plus haut et le plus bas, et j'attends que ça s'arrête. Une goutte qui coule encore pendant un sertissage, ce n'est pas grave. Une vanne qui ne ferme pas, si : je règle ça d'abord.
+K: Plus rien ne coule, même deux minutes après.
+E: Couper, calibrer, courber :: Marque la longueur, emboîtement compris. Coupe d'équerre, en tournant la pince. Calibre et chanfreine sur tout le tour. Retire les copeaux, dedans et dehors. Courbe le tube avec le ressort, à plus de 8 cm de rayon.
+D: 30 min
+V: Une coupe franche, bien d'équerre. Le tube s'écrase toujours un peu : je tourne le calibreur jusqu'à ce qu'il soit rond et que l'arête intérieure soit cassée. Je souffle les copeaux. Les courbes se font avant de sertir, jamais après, avec le ressort pour ne pas pincer.
+K: Le bout est rond, propre, avec un petit biseau régulier à l'intérieur.
+R: Le tube est plié ou marqué : coupe et jette le morceau. Un pli ne se redresse pas.
+E: Emboîter et regarder :: Vérifie que les joints du raccord sont là et propres. Pousse le tube droit jusqu'en butée. Regarde chaque fenêtre à la lampe. Présente toute la ligne, sans tension. Trace une croix au feutre sur chaque raccord.
+D: 15 min
+V: Je pousse droit jusqu'à la butée, sans tordre. Et je regarde dans les fenêtres : je dois voir le tube dans toutes. Je monte la ligne entière à blanc, je contrôle les longueurs, et je fais une croix au feutre sur chaque raccord qui reste à sertir.
+K: Le tube blanc remplit toutes les fenêtres, sur chaque raccord.
+E: Sertir une seule fois :: Contrôle encore la fenêtre juste avant. Pose les mors d'équerre, à la place indiquée. Appuie jusqu'à la fin du cycle. Regarde l'empreinte : régulière, tout autour. Barre la croix au feutre.
+D: 20 min
+V: Les mors bien d'équerre, calés comme sur la notice du raccord, et j'appuie jusqu'à ce que la machine s'arrête seule. Une fois. Resertir au même endroit fragilise. Et je barre la croix. À la fin, une croix qui n'est pas barrée, c'est le raccord que j'allais oublier.
+K: Toutes les croix sont barrées et toutes les empreintes se ressemblent.
+R: Mors de travers ou empreinte incomplète : coupe le tube et recommence avec un raccord neuf. Un sertissage ne se rattrape pas.
+X: Tiens la liste des raccords pendant que l'autre sertit, et fais compter à voix haute. À deux, on n'en oublie pas.
+E: Éprouver avant de fermer :: Ferme les robinets, puis ouvre l'eau lentement. Purge l'air au point le plus loin. Passe un papier sec autour de chaque raccord. Fixe les colliers, sans serrer le tube. Recommence le contrôle après une heure, puis le lendemain. Photographie le trajet avec un mètre avant de refermer.
+D: 1 h + 24 h d'attente
+V: Je remets l'eau doucement, je chasse l'air, et je passe un papier sec sur chaque raccord, un par un. J'y reviens une heure après. Et la cloison reste ouverte jusqu'au lendemain. Dans un mur, je veux aussi un essai avec une pompe, au-dessus de la pression normale. Ça se loue, ou un plombier le fait en passant.
+K: Vingt-quatre heures sous pression, et tous les papiers sont secs.
+R: Un raccord suinte : ferme l'eau et coupe-le. Resserrer un raccord serti ne sert à rien.
+P: Sertir sans avoir regardé dans la fenêtre : le tube a reculé de 5 mm, et la fuite viendra plus tard.
+C: Un papier sec sur chaque raccord, tout de suite, après une heure et le lendemain.
+Q: Chauffage, gaz, colonne d'immeuble, reprise sur du plomb ou de l'acier rouillé, tube à noyer dans une dalle, vanne qui ne ferme pas, ou raccords qui doivent finir dans un mur : plombier. Fais-le aussi venir pour un essai sous pression avant de carreler.
+Z: Rends la sertisseuse propre, et garde un raccord de chaque sorte avec un bout de tube et l'étiquette. Dans trois ans, quand tu voudras un robinet de plus, tu sauras exactement quoi acheter.
+@@Poser un meuble vasque|Plomberie|2|5 h 10 + séchage|150 à 600 €|AR
+Relever les arrivées, déposer l'ancien lavabo, fixer le meuble et raccorder la vasque.
+G: meuble-vasque
+S: Meuble suspendu seulement sur un mur plein ou un renfort. Aucun branchement électrique près de l'eau sans électricien.
+M: Meuble et vasque, Mitigeur de lavabo, Siphon à faible encombrement, Chevilles et vis tire-fond, Flexibles neufs, Joints neufs, Silicone sanitaire, Chiffons, Serpillière
+O: Niveau à bulle, Mètre ruban, Perceuse-visseuse, Clé à molette, Clé de lavabo, Détecteur de matériaux, Tournevis, Pistolet à cartouche, Lunettes, Seau, Cutter, Forets à carrelage
+F: Julia
+I: Un meuble vasque se choisit à genoux, avec un mètre, sous l'ancien lavabo. Les arrivées d'eau et l'évacuation sont là où elles sont. Si elles tombent derrière un tiroir ou un montant, c'est le meuble qui ne va pas, pas la plomberie. ¶ Ensuite, une vraie question : le mur peut-il porter ? Un meuble suspendu plein, avec quelqu'un appuyé dessus, tire très fort sur deux vis. Sur une cloison en placo sans renfort, on prend un modèle à pieds et tout devient simple.
+E: Relever et choisir :: Trace l'axe du futur meuble sur le mur. Mesure les trois sorties depuis le sol et depuis l'axe. Reporte-les sur le plan du meuble. Vérifie que la porte et le tiroir s'ouvrent en grand. Tape le mur et note ce qu'il est.
+D: 30 min
+V: Dessine le mur, avec le sol et l'axe comme repères. Note la hauteur des deux robinets et du tube, et leur distance à l'axe. Mets ce dessin à côté de la fiche du meuble. Regarde surtout le tiroir du haut : c'est lui qui se heurte au siphon.
+K: Les trois sorties tombent dans une découpe du meuble.
+E: Déposer l'ancien lavabo :: Ferme les deux vannes et ouvre le robinet. Dévisse le siphon au-dessus de la bassine. Dévisse les deux flexibles. Coupe le joint au mur et dépose la vasque à deux. Bouche l'évacuation avec un chiffon qui dépasse. Rebouche les anciens trous.
+D: 1 h
+V: Coupe l'eau, puis ouvre le robinet. La bassine sous le siphon avant de toucher à quoi que ce soit : il est toujours plein. Coupe le silicone au cutter, et soulève à deux. Bouche tout de suite le tube d'évacuation avec un chiffon, pour les odeurs et pour la vis qui va forcément rouler dedans.
+K: Mur nettoyé, vannes sèches, tube bouché.
+E: Tracer et percer :: Trace le dessus de la vasque, de niveau. Reporte les points de fixation de la notice. Passe le détecteur dans un carré de 20 cm autour. Perce le carreau sans percussion, puis le mur. Dépoussière, mets une goutte de silicone et la cheville.
+D: 1 h
+V: Trace la ligne de niveau à la hauteur du dessus, puis descends la cote de la notice pour trouver les vis. Le détecteur, toujours : les tuyaux montent jusqu'à ces robinets, et tu perces juste au-dessus. Un ruban sur le carreau, pas de percussion tant que tu es dans la faïence.
+K: Les trous sont de niveau à 1 mm, et chaque cheville résiste quand tu tires.
+R: Le foret s'enfonce d'un coup après le carreau : c'est creux. Arrête et passe à un meuble sur pieds, ou ouvre pour poser un renfort.
+E: Fixer le meuble :: Sors les tiroirs et les portes. Présente le meuble à deux et accroche-le. Règle le niveau en largeur et en profondeur. Serre les vis du haut, puis pose celles du bas. Appuie des deux mains sur le bord avant.
+D: 45 min
+V: Retire les tiroirs, le meuble pèse moitié moins. L'un porte, l'autre visse. Règle le niveau dans les deux sens avec les vis des ferrures, puis serre. Appuie-toi dessus franchement, avec les deux mains : c'est maintenant qu'il faut savoir s'il tient.
+K: Il ne bouge pas, et la bulle est au milieu dans les deux sens.
+E: Équiper la vasque :: Pose la vasque à l'envers sur une couverture. Visse les flexibles à la main sur le mitigeur, puis un quart de tour. Pose le mitigeur, joint dessous, et serre l'écrou. Monte la bonde avec ses joints, dans l'ordre de la notice. Aligne le bec avec la bonde avant de bloquer.
+D: 40 min
+V: Monte le robinet et la bonde sur la vasque posée à l'envers, sur une couverture. C'est tellement plus simple que couché dans le meuble. Le joint du robinet va dessous, contre la céramique. La bonde se serre à la main plus un petit quart de tour : trop, et la vasque se fend.
+K: Le mitigeur ne tourne pas quand tu forces un peu dessus.
+E: Raccorder :: Pose la vasque sans la coller. Assemble le siphon et enfonce-le dans le tube du mur. Contrôle la pente. Branche les flexibles : chaud à gauche. Remets les tiroirs et ouvre-les en grand. Recoupe le tube si besoin, bien droit, et ébavure-le.
+D: 45 min
+V: Pose la vasque sur le meuble, à deux, sans colle encore. Le siphon se monte à la main, avec les joints coniques pointe vers l'écrou. Le tube vers le mur descend un peu. Les flexibles font une courbe large. Et remets les tiroirs tout de suite, pour voir s'ils passent.
+K: Le tiroir se ferme sans toucher ni le siphon ni les flexibles.
+E: Éprouver et coller :: Ouvre les vannes et contrôle les flexibles au papier. Bouche la bonde, remplis, puis vide d'un coup. Essuie et contrôle chaque écrou du siphon. Soulève la vasque, pose trois cordons de silicone et remets-la. Fais le joint contre le mur et lisse-le. N'utilise pas la vasque pendant 24 heures.
+D: 30 min + 24 h de séchage
+V: Ouvre les vannes, papier sec sur chaque raccord. Ensuite le vrai essai : remplis la vasque entièrement et lâche tout. C'est ce flot-là qui fait fuir un siphon, pas un filet d'eau. Quand tout est sec, colle la vasque et fais le joint au mur.
+K: Trois vidages complets, et le papier reste sec partout.
+X: Garde la bassine en place une semaine, avec une feuille de papier au fond. Une goutte par jour ne se voit pas autrement.
+P: Acheter le meuble avant d'avoir mesuré les arrivées : le tiroir ne ferme jamais.
+C: Remplis la vasque, vide d'un coup, trois fois : le papier reste sec.
+Q: Arrivées ou évacuation à déplacer dans le mur, cloison sans renfort, vanne qui ne ferme plus, plomb, tube d'évacuation cassé au ras du mur : plombier. Prise, éclairage ou miroir à brancher près de l'eau : électricien.
+Z: Ferme et rouvre les deux vannes une fois par an, elles resteront souples. Et note la référence du mitigeur dans ton chantier : la cartouche se change en vingt minutes, à condition d'avoir la bonne.
+@@Poser un bloc-porte intérieur|Menuiserie|2|4 h 15 + séchage|80 à 250 €|APD
+Mesurer la réservation, choisir le sens, caler d'aplomb, fixer et remplir.
+G: bloc-porte
+S: Porte portée à deux. Mousse : gants, lunettes, air frais, aucune flamme. Jamais d'ouverture agrandie dans un mur porteur.
+M: Bloc-porte, Poignées et serrure, Cales en bois en biseau, Vis et chevilles longues, Mousse à faible expansion, Bandes de carton de 2 à 3 mm, Tasseau pour deux entretoises, Vernis ou bouche-pores, Baguettes ou chambranles, Ruban de masquage
+O: Niveau à bulle, Mètre ruban, Équerre, Scie égoïne, Perceuse-visseuse, Cutter, Lunettes, Gants, Crayon, Balai
+F: Nico
+I: Un bloc-porte arrive réglé. La porte et son cadre sont ajustés à l'usine, au millimètre. Tout ce que je peux faire, c'est le dérégler en le posant de travers. Je passe donc l'essentiel de mon temps à caler, et dix minutes à visser. ¶ On traite ici une porte de chambre dans une cloison neuve ou dans une ouverture existante. Pas une porte d'entrée, pas une porte coupe-feu, et on n'élargit pas un mur porteur.
+E: Mesurer et choisir le sens :: Mesure trois largeurs et deux hauteurs. Mesure l'épaisseur de la cloison, plaques comprises. Contrôle l'aplomb de l'ouverture et le niveau du sol entre les deux côtés. Mime l'ouverture : meuble, radiateur, interrupteur. Note « poussant gauche » ou « poussant droit ».
+D: 30 min
+V: Je mesure la largeur en haut, au milieu et en bas, et la hauteur des deux côtés depuis le sol fini. Je garde les plus petites. Pour le sens, je me place là où la porte s'éloigne de moi quand je la pousse. Les paumelles à gauche, c'est un poussant gauche. Je l'écris sur la commande, avec un dessin.
+K: Trois nombres et un sens, avec un croquis, avant d'aller au magasin.
+E: Préparer l'ouverture :: Dépose la porte, puis les baguettes au cutter et au pied-de-biche. Scie un montant au milieu et tire vers le vide. Gratte les restes de plâtre et les clous. Dans une cloison neuve : contrôle les montants renforcés de chaque côté. Balaie et marque le niveau du sol fini.
+D: 30 min
+V: S'il y a un ancien cadre, je dégonde la porte, je retire les baguettes et je scie les montants en biais pour les sortir sans arracher la cloison. Puis je nettoie. Une bosse de plâtre de 5 millimètres, c'est un cadre qui ne se mettra jamais d'aplomb.
+K: L'ouverture est nue, plus grande que le cadre de 1 cm partout.
+R: Des fils ou un tuyau apparaissent : arrête et fais déplacer avant de continuer.
+E: Préparer le cadre :: Pose le bloc et cherche le côté le plus haut du sol. Trace et coupe le montant trop long. Passe deux couches de vernis sur les bouts. Pose une entretoise en bas et une à mi-hauteur. Protège le parement avec du ruban, moins de 24 heures.
+D: 30 min
+V: Je présente le cadre et je recoupe les pieds si le sol penche : le bas de la porte doit être de niveau, pas parallèle au sol. Je vernis les coupes, parce que l'eau du ménage monte dans le bois debout. Je visse deux entretoises entre les montants, sans quoi ils se rapprochent dès qu'on serre.
+K: Le haut du cadre est de niveau quand les deux pieds touchent le sol.
+E: Caler d'aplomb :: Place le cadre à fleur des deux faces de la cloison. Cale le montant des paumelles, d'aplomb dans les deux sens. Mets la traverse de niveau. Cale l'autre montant. Mesure les deux diagonales. Ferme la porte et regarde le jeu tout autour.
+D: 45 min
+V: Je commence par le côté des paumelles, celui qui travaille. Deux cales en biseau, tête-bêche, face à chaque paumelle : je pousse l'une contre l'autre, et le cadre bouge d'un cheveu. Aplomb de face, aplomb de côté, puis le haut, puis l'autre montant. Les diagonales décident.
+K: Diagonales égales, et la porte reste où on la laisse, ouverte à moitié.
+R: La porte s'ouvre ou se ferme toute seule : le montant des paumelles penche. Reprends ses cales, pas les paumelles.
+E: Fixer :: Perce les avant-trous dans la feuillure ou sous le joint. Visse d'abord en haut, côté paumelles. Contrôle l'aplomb et le jeu. Continue : milieu, bas, puis l'autre montant. Dans une maçonnerie : pattes scellées ou chevilles longues, au même endroit. Coupe les cales à fleur.
+D: 40 min
+V: Un avant-trou, et la vis passe à travers la cale, face à chaque paumelle. Je serre jusqu'au contact, pas plus. Après chaque vis, je referme la porte. Si le jeu a changé, je desserre et je recale. Six vis, six contrôles.
+K: La porte se ferme avec le même jeu qu'avant la première vis.
+E: Remplir le jeu :: Humidifie légèrement le vide. Glisse des cartons de 2 à 3 mm entre la porte et le cadre. Remplis au tiers, par points, de bas en haut. Attends 24 heures sans ouvrir. Coupe la mousse à ras et retire les entretoises.
+D: 20 min + 24 h de séchage
+V: Entretoises en place et porte fermée, avec des petits cartons dans le jeu. J'envoie la mousse par plots, au tiers du vide, pas plus. Elle double. J'ai vu des cadres se refermer sur la porte dans la nuit parce que quelqu'un avait rempli à ras. Le lendemain, je coupe ce qui dépasse.
+K: La porte s'ouvre sans forcer, et le jeu n'a pas changé.
+E: Habiller et finir :: Pose les baguettes, coupées à 45 degrés en haut. Monte la serrure et les poignées. Règle la gâche pour que le pêne entre sans jeu. Protège toute la porte, chants compris, dans les 48 heures si elle est brute. Remets les prises et l'éclairage déposés.
+D: 1 h
+V: Je pose les baguettes, puis la serrure et les poignées. Une goutte d'huile dans chaque paumelle. Et je peins vite : une porte brute se voile. Les deux faces et les chants, dessus et dessous compris, c'est là que l'humidité entre.
+K: Le pêne entre d'un clic, sans pousser ni soulever la porte.
+X: Passe une feuille de papier sous la porte et tout autour. Où elle coince, la porte frottera l'hiver, quand le bois aura gonflé.
+P: Serrer les vis sans cale derrière : le cadre se courbe et la porte coince au milieu.
+C: Laisse la porte ouverte à moitié : elle ne bouge pas.
+Q: Élargir ou créer une ouverture dans un mur porteur, porte d'entrée ou palière, porte coupe-feu, cloison qui bouge autour de l'ouverture : menuisier, ou bureau d'études pour le mur.
+Z: Au premier hiver, reviens-y avec la feuille de papier. Le bois bouge pendant un an. Un coup de rabot sur le chant suffit alors, à condition de le vernir juste après.
+@@Poser un doublage isolant|CVC et isolation|2|≈ 1,5 jour + séchage|25 à 45 € le m²|AR
+Vérifier que le mur est sec, coller les panneaux d'aplomb et fermer l'air partout.
+G: doublage-isolant
+S: Jamais sur un mur humide, jamais contre un conduit de fumée. Circuit coupé et vérifié avant de toucher aux prises. Pas de flamme près du polystyrène.
+M: Panneaux de doublage, Mortier adhésif, Mousse expansive, Mastic acrylique, Bande et enduit à joint, Primaire, Sous-couche pour plaques, Cale et tasseau
+O: Niveau à bulle, Scie égoïne, Cutter, Malaxeur, Seau, Truelle, Mètre ruban, Cordeau, Pistolet à cartouche, Masque FFP2, Gants, Lunettes, VAT, Bloqueur de disjoncteur et cadenas, Brosse dure, Règle de 2 m
+F: Nico
+I: Un panneau d'isolant avec sa plaque de plâtre déjà collée dessus, des plots de mortier, et le mur est isolé et fini le même jour. C'est la solution la plus rapide. C'est aussi celle qu'on ne doit pas employer partout. ¶ Je refuse de la poser sur un mur humide, et sur les vieux murs en pierre, en terre ou en pan de bois, qui sèchent vers l'intérieur. On les enfermerait. Ici on parle d'un mur en parpaing, en brique creuse ou en béton, sain et sec.
+E: Juger le mur :: Cherche les taches et le salpêtre, meubles écartés. Regarde la façade de l'autre côté : fissures, gouttière, terre contre le mur. Passe la règle de 2 m en hauteur, en largeur et en croix. Frotte le mur : s'il poudre, brosse et passe le primaire.
+D: 30 min
+V: Je pose la main à plat, en bas, en haut, dans les angles. Je regarde derrière les meubles. Une auréole, une poudre blanche, une peinture qui cloque : je ne double pas, je cherche l'eau. Ensuite la règle, dans tous les sens : plus de 15 millimètres de creux, il faut redresser d'abord.
+K: Mur sec, solide, et moins de 15 mm de creux sous la règle.
+R: Humide, même un peu : arrête et suis le guide « Humidité et moisissures : trouver la cause ».
+E: Préparer mur et réseaux :: Coupe le circuit du mur au tableau, bloque la manette et vérifie au VAT. Dépose plinthes, papier peint et peinture qui ne tient pas. Fais allonger les gaines et poser les boîtes prévues. Trace la face finie au sol, au plafond et sur les murs de côté. Mesure la hauteur tous les 60 cm.
+D: 2 h
+V: Les plinthes, le papier peint, la peinture qui s'écaille, tout part. Le mortier colle à ce qu'il touche. Les gaines se passent maintenant, et c'est un électricien qui raccorde. Je trace au sol et au plafond la ligne où arrivera la plaque, et je prends des photos avec un mètre.
+K: Rien ne se décolle au grattoir, et la ligne au sol est droite.
+X: Note sur une photo chaque câble et chaque tuyau, avec deux cotes. Après, tout sera derrière douze centimètres.
+E: Couper les panneaux :: Reporte la hauteur moins 1 cm. Scie, la face plâtre au-dessus. Trace et découpe les prises, plaque et isolant. Présente chaque panneau à sec. Numérote-les, dans l'ordre de pose.
+D: 1 h
+V: Je coupe un centimètre plus court que la pièce. Scie à grosses dents, la plaque vers le haut, pour ne pas arracher le parement. Je présente à sec, je marque les prises, je numérote au dos. Une fois le mortier posé, on n'a plus le temps de chercher.
+K: Tous les panneaux sont coupés, numérotés, et les prises tombent en face.
+E: Poser les plots :: Gâche un demi-sac par fournée, selon le dosage. Couche le panneau, plâtre dessous, sur des tasseaux propres. Pose quatre rangées de sept plots. Tire un cordon continu en tête et autour des ouvertures. Ne rajoute plus d'eau quand le mortier commence à prendre.
+D: 1 h
+V: La poudre dans l'eau, je mélange épais, je laisse dix minutes, je redonne un tour. Des plots gros comme une demi-orange, écrasés ils font quinze centimètres. Tous les 30 sur 40. Et un cordon continu en haut du panneau, ainsi que le long des fenêtres, pour fermer l'air.
+K: 28 plots de même taille, et une tête de panneau fermée sur toute sa largeur.
+E: Lever et régler :: Pose les cales de 1 cm au sol. Présente, lève en butée sous le plafond, puis rabats. Tape sur la règle jusqu'à la ligne tracée. Contrôle l'aplomb, puis l'alignement avec le voisin. Serre les bords l'un contre l'autre, sans mortier entre les isolants. Laisse prendre jusqu'au lendemain.
+D: 1 h
+V: À deux, le pied du panneau sur la cale. On lève jusqu'au plafond, on rabat. Je tape avec la règle posée en long, à petits coups de poing, jusqu'à la ligne. Si ça s'enfonce trop, on décolle tout et on recharge : un plot arraché ne recolle pas. Le suivant se règle sur le premier, la règle à cheval.
+K: La règle à cheval sur deux panneaux ne balance pas, et l'aplomb est bon.
+R: Le panneau sonne creux partout ou bouge le lendemain : il n'est pas collé. Dépose-le, gratte et recommence.
+E: Fermer l'air :: Retire les cales du bas. Remplis de mousse les 1 cm sous les panneaux. Bouche les vides entre isolants. Passe le mastic autour des fenêtres et des coffres de volet. Bouche aussi le bout des gaines électriques.
+D: 1 h
+V: Le lendemain, je retire les cales et je remplis le bas à la mousse, sur toute la longueur. Un vide entre deux isolants se bouche avec une lamelle de polystyrène, ou à la mousse, jamais au mortier : il ferait passer le froid. Le tour des fenêtres et du coffre, au mastic.
+K: Un jour de vent, la main ne sent plus d'air ni au pied ni autour des prises.
+E: Finir :: Fais les bandes et les angles. Passe la sous-couche sur toute la surface. Pose les plinthes et remonte les prises, circuit coupé et vérifié. Accroche léger dans la plaque, lourd dans le mur.
+D: 4 h + séchage
+V: Les bandes, les vis de rattrapage, la sous-couche. Les plinthes se collent un peu au-dessus du sol. Et pour accrocher ensuite un meuble ou un radiateur, rien ne tient dans la plaque seule : ça se fixe dans le mur, à travers l'isolant, avec des fixations longues prévues pour.
+K: Mur droit, joints invisibles, aucune arrivée d'air.
+P: Oublier le cordon du haut : l'air froid passe derrière et on a payé un isolant pour rien.
+C: Un jour de vent, passe la main au pied du mur et autour des prises : pas un souffle.
+Q: Mur humide, pierre, terre ou pan de bois, hauteur de plus de 3 m, plus de 15 mm de creux, conduit de cheminée contre le mur, logement collectif ou projet avec aides : professionnel qualifié. L'électricité du mur : électricien. Près d'un conduit de fumée, ne colle aucun polystyrène.
+Z: Passe l'hiver suivant avec un petit hygromètre dans la pièce. Entre 40 et 60 %, tout va bien. S'il monte et reste haut, c'est la ventilation qu'il faut revoir, pas l'isolant.
+@@Couler une petite dalle extérieure|Extérieur|2|≈ 1,5 jour + attente|120 à 250 €|R
+Creuser, tasser, coffrer avec une pente, ferrailler, couler et garder humide.
+G: dalle-exterieure
+S: Vérifie les réseaux avant de creuser. Gants étanches, bottes et lunettes : le ciment frais brûle. Jamais la main dans la bétonnière.
+M: Ciment, Mélange sable et gravier, Gravier concassé, Sable, Treillis soudé et cales, Film polyéthylène, Planches et piquets, Géotextile, Bande de désolidarisation
+O: Pelle, Bêche, Brouette, Mètre ruban, Cordeau, Niveau à bulle, Taloche, Truelle, Marteau, Gants, Lunettes, Masque FFP2, Chaussures de sécurité, Balai, Dame à main, Seau, Bétonnière, Règle de maçon, Bottes, Pioche
+F: Nico
+I: Une dalle, c'est surtout ce qu'il y a dessous. Le béton de dix centimètres, tout le monde le voit. Les quinze centimètres de gravier bien tassé, personne, et c'est ce qui l'empêche de se fendre au premier hiver. ¶ Je reste sur une petite surface, 10 m² au plus, qui ne porte ni mur ni voiture. Au-delà, on passe à une toupie, à des joints calculés et parfois à une étude de sol.
+E: Tracer d'équerre :: Vérifie une dernière fois les réseaux. Tends deux cordeaux qui se croisent. Règle l'angle avec 1,50 m, 2 m et 2,50 m. Mesure les deux diagonales. Ajoute 10 cm tout autour pour poser le coffrage.
+D: 45 min
+V: Je plante mes piquets un mètre plus loin que les angles, sinon je les arrache en creusant. Pour l'angle droit : 3 mètres d'un côté, 4 de l'autre, 5 en travers. Sur une petite dalle, je prends la moitié. Et je contrôle avec les deux diagonales.
+K: Les deux diagonales sont égales, à 5 mm près.
+E: Creuser et tasser :: Décaisse de 25 à 30 cm, selon la hauteur finie. Tasse le fond et pose le géotextile. Étale 7 cm de gravier et tasse. Recommence avec une deuxième couche. Termine par 3 à 5 cm de sable, tiré à la règle.
+D: 4 h
+V: Je retire toute la terre noire, 25 à 30 centimètres. Elle est pleine de racines et elle se tasse pendant des années. Puis le géotextile, et le gravier en deux couches. Je tasse la première avant de mettre la seconde. Quinze centimètres d'un coup, la dame ne tasse que le dessus.
+K: Ton talon ne marque plus le gravier.
+R: Le fond est mou ou se remplit d'eau : arrête. Il faut drainer ou creuser plus, et un avis avant de couler.
+E: Coffrer avec la pente :: Pose les planches à l'intérieur des cordeaux. Plante les piquets dehors, tous les 60 cm. Règle la pente avec une cale sous le niveau. Contre un mur, colle la bande de 1 cm sur toute la hauteur. Contrôle les diagonales, puis huile les planches.
+D: 1 h 30
+V: Le haut des planches, c'est le dessus de la dalle. Je les règle donc au millimètre, avec 1 à 2 centimètres de pente par mètre, vers le jardin. Les piquets à l'extérieur, tous les 60 centimètres. Le béton pousse fort : je donne un coup de pied dedans, ça ne doit pas bouger.
+K: Une bille posée sur la planche roule vers l'extérieur, et rien ne bouge au pied.
+E: Film et treillis :: Déroule le film et remonte-le sur les bords. Coupe le treillis 5 cm plus court de chaque côté. Fais chevaucher deux panneaux de deux mailles et attache-les. Glisse les cales tous les 60 cm. Marche dessus : il doit rester en l'air.
+D: 1 h
+V: Le film remonte sur les planches, avec 20 centimètres de recouvrement entre deux bandes. Le treillis se pose sur des cales, à 5 centimètres des bords. Je n'écoute pas celui qui dit « on le remontera avec un râteau ». On ne le remonte jamais assez.
+K: Le treillis est à mi-hauteur partout, et ne touche ni le film ni les planches.
+E: Mélanger le béton :: Mets la moitié de l'eau dans la cuve qui tourne. Ajoute 4 seaux de mélange pour 1 seau de ciment. Complète l'eau, sans dépasser un demi-seau. Tourne 3 minutes. Garde le même compte à chaque fois.
+D: 2 h
+V: La moitié de l'eau d'abord, puis le mélange, le ciment, et le reste de l'eau petit à petit. Trois minutes. La bonne pâte se tient en tas, brille un peu et ne coule pas. Chaque litre d'eau en trop se paie en fissures. Je compte mes seaux à voix haute, pour que toutes les gâchées se ressemblent.
+K: Une poignée serrée garde sa forme et mouille à peine le gant.
+E: Couler et tirer :: Verse par tas serrés, en reculant. Pique les bords et tape les planches au marteau. Tire la règle en sciant, en appui sur le coffrage. Remplis les creux et repasse. Lisse à la taloche, puis passe le balai quand l'eau de surface a disparu.
+D: 2 h
+V: Je commence au fond et je recule. Je pique le béton à la pelle, surtout le long des planches et dans les coins, pour chasser l'air. Puis la règle, posée sur les deux planches, en sciant de gauche à droite. Toujours un petit bourrelet devant. On ne s'arrête pas au milieu pour déjeuner.
+K: La règle touche partout, et la surface est mate et un peu rugueuse.
+X: Prépare des planches larges pour marcher, et deux personnes à la brouette. Une gâchée prend vite au soleil, et un raccord entre deux jours se voit et se fend.
+E: Garder humide et attendre :: Couvre la dalle le soir même. Mouille légèrement chaque jour pendant 7 jours. Retire les planches après 2 ou 3 jours. Marche dessus après 48 heures, sans rien traîner. Attends 28 jours pour un abri ou une charge.
+D: 7 jours d'attente
+V: Le béton ne sèche pas, il durcit, et pour ça il a besoin d'eau. Je le couvre avec un film dès qu'il ne marque plus sous le doigt, et je mouille chaque jour pendant une semaine quand il fait chaud. Les planches partent après deux ou trois jours. Un mois avant d'y poser quelque chose de lourd.
+K: Pas de fissure plus large qu'un cheveu, et l'eau s'écoule vers le jardin.
+P: Rajouter de l'eau pour que ça coule mieux : le béton perd sa force et se fend.
+C: Un seau d'eau versé près du mur s'en va vers le jardin, sans flaque.
+Q: Dalle qui porte un mur, une voiture ou une charpente, plus de 10 m², terrain argileux, en pente ou remblayé, dalle au-dessus d'un réseau ou d'une cuve : maçon, et étude de sol si le terrain bouge. Pour une charpente, les poteaux demandent de vrais plots.
+Z: Lave la bétonnière et les outils tout de suite, avec du gravier et de l'eau, mais pas dans le jardin ni dans le regard : cette eau brûle les racines et bouche les tuyaux. Écris la date dans un coin avec un clou. Dans vingt ans, quelqu'un sera content de la lire.

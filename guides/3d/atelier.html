@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Mon projet en 3D</title>
+<link rel="stylesheet" href="../pictos.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #F5F3EE; color: #222420; font-family: Manrope, system-ui, Roboto, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  .barre { position: fixed; left: 8px; right: 8px; top: 8px; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  .barre button, .choix button { font: inherit; font-size: 13px; font-weight: 700; border: 1px solid #C9C7BE; background: #fff; border-radius: 8px; min-width: 48px; min-height: 48px; padding: 6px 11px; color: #222420; }
+  .barre button.actif { background: #FFC93C; color: #222420; border-color: #FFC93C; }
+  .barre .decor, .barre .options { flex-basis: 100%; display: flex; gap: 6px; justify-content: center; }
+  .barre .options button { font-size: 12px; min-width: 48px; min-height: 48px; padding: 4px 9px; background: rgba(255, 255, 255, .88); }
+  .barre .options button.actif { background: #FFC93C; border-color: #FFC93C; color: #222420; }
+  .barre .decor button.actif { background: #FFC93C; border-color: #FFC93C; color: #222420; }
+  .barre span { align-self: center; font-size: 13px; font-weight: 700; min-width: 64px; text-align: center; }
+  .aide { position: fixed; left: 12px; right: 12px; bottom: 12px; margin: 0; font-size: 12.5px; color: #5E6058; text-align: center; pointer-events: none; }
+  .choix { position: fixed; left: 10px; right: 10px; bottom: 10px; display: none; align-items: center; gap: 10px; background: #fff; border: 1px solid #E3E1DA; border-radius: 10px; padding: 10px 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+  .choix div { flex: 1; font-size: 14px; line-height: 1.3; }
+  .choix small { display: block; color: #5E6058; font-size: 12.5px; }
+  .choix button.plein { background: #FFC93C; border-color: #FFC93C; }
+  .attente { color: #5E6058; font-size: 14px; pointer-events: none; }
+  .sans { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 32px; text-align: center; }
+</style>
+</head>
+<body>
+<!-- Un projet sur mesure (atelier.js), passé dans l'adresse : atelier.html#<projet en JSON>.
+     Toucher une pièce la surligne ; « Modifier » la fait choisir dans la page du projet (message à la page parente). -->
+<canvas id="toile"></canvas>
+<div class="barre"><button type="button" data-v="fini" class="actif">Fini</button><button type="button" data-v="eclate">Éclaté</button>
+<button type="button" data-v="moins" aria-label="Étape précédente"><i class=pic-retour></i></button><span id="etape">Montage</span><button type="button" data-v="plus" aria-label="Étape suivante"><i class=pic-suivant></i></button>
+<span class="decor" id="decors"></span>
+<span class="options"><button type="button" id="ouvrir" hidden>Ouvrir les portes</button><button type="button" id="objets" class="actif" hidden>Objets</button><button type="button" id="qualite">Qualité</button></span></div>
+<p class="aide" id="aide">Un doigt : tourner. Deux doigts : zoomer. Touche une pièce pour la choisir.</p>
+<div class="choix" id="choix"><div id="quoi"></div><button type="button" id="modifier" class="plein">Modifier</button></div>
+<p class="sans" id="sans">Ce téléphone n'affiche pas la 3D (WebGL).</p>
+<p class="sans attente" id="attente" style="display:flex">Je prépare la 3D…</p>
+<script src="moteur/three.js"></script>
+<script src="moteur/aplomb3d.js"></script>
+<script src="moteur/modeles.js"></script>
+<script src="moteur/meubles.js"></script>
+<script src="moteur/rebonds.js"></script>
+<script src="moteur/piece.js"></script>
+<script src="mobilier.js"></script>
+<script src="moteur/atelier3d.js"></script>
+<script src="../atelier.js"></script>
+<script>
+  (function () {
+    var pr = null; try { pr = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) { }
+    var sans = document.getElementById("sans"), A = Atelier;
+    function finAttente() { document.getElementById("attente").style.display = "none"; }
+    if (!pr) { sans.textContent = "Projet introuvable."; sans.style.display = "flex"; finAttente(); return; }
+    var R = A.calculer(pr), M = A.modele3D(R, { decors: true });
+    var mini = /[?&]miniature=1/.test(location.search);
+    // La miniature sert de couverture au chantier : le meuble entier dans son décor, pas un plan serré.
+    if (!mini) M.camera.d *= Math.max(1, 0.6 * innerHeight / innerWidth);   // écran en hauteur : on recule pour tout voir
+    var V = window.Aplomb3D && Aplomb3D.Projet ? Aplomb3D.Projet.ouvrir(document.getElementById("toile"), M) : null;
+    if (!V) { sans.style.display = "flex"; finAttente(); return; }
+    window.V3D = V;
+    V.premiere(finAttente);
+    // Mode miniature (atelier.js, miniature) : pas de boutons, une photo envoyée à la page qui l'a demandée.
+    if (mini) {
+      document.querySelector(".barre").style.display = "none"; document.getElementById("aide").style.display = "none";
+      document.getElementById("attente").style.display = "none";
+      V.charge(function () {   // la photo part quand les matières et la plante sont chargées
+        var url = ""; try { url = V.photo(800, 600); } catch (e) { }
+        try { window.parent.postMessage({ atelier: "miniature", id: pr.id, url: url }, "*"); } catch (e) { }
+      }, 4500);
+      return;
+    }
+    // Dans un chantier, l'appli peut demander l'aperçu qui manque (projet jamais réenregistré depuis la 0.54).
+    try { if (window.AplombApercu && window.AplombApercu.manque(pr.id)) V.charge(function () { window.AplombApercu.photo(pr.id, V.photo(800, 600)); }, 5000); } catch (e) { }
+    var max = 0; R.pieces.forEach(function (q) { max = Math.max(max, q.etape); });
+    // Le décor : dans une pièce ou dehors (la lumière et le fond suivent).
+    var zd = document.getElementById("decors");
+    zd.innerHTML = (M.decors || []).map(function (d) { return '<button type="button" data-decor="' + d.nom + '"' + (d.nom === M.decor ? ' class="actif"' : "") + ">" + d.titre + "</button>"; }).join("");
+    zd.querySelectorAll("[data-decor]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = M.decors.filter(function (x) { return x.nom === b.dataset.decor; })[0];
+        V.decor(d.nom, d); majOptions();
+        zd.querySelectorAll("[data-decor]").forEach(function (x) { x.classList.toggle("actif", x === b); });
+      });
+    });
+    // Options : portes et tiroirs qui s'ouvrent, objets du décor qu'on enlève, qualité de l'image.
+    var bOuv = document.getElementById("ouvrir"), bObj = document.getElementById("objets"), bQ = document.getElementById("qualite"), ouvertes = false;
+    function majOptions() {
+      bOuv.hidden = !V.aDesPortes(); bOuv.textContent = ouvertes ? "Fermer" : "Ouvrir les portes"; bOuv.classList.toggle("actif", ouvertes);
+      bObj.hidden = !V.aDesObjets();
+      bQ.textContent = "Qualité : " + V.niveaux()[V.qualite()];
+    }
+    bOuv.addEventListener("click", function () { if (n !== 99) montrer(99); ouvertes = !ouvertes; V.portes(ouvertes); majOptions(); });
+    bObj.addEventListener("click", function () { var oui = !bObj.classList.contains("actif"); bObj.classList.toggle("actif", oui); V.objets(oui); });
+    bQ.addEventListener("click", function () { V.qualite((V.qualite() + 1) % 3); majOptions(); });
+    V.quandQualite(majOptions);
+    majOptions();
+    var n = 99, lab = document.getElementById("etape"), choisie = -1;
+    function montrer(k) {
+      if (ouvertes && k !== 99) { ouvertes = false; V.portes(false); majOptions(); }
+      n = k; V.etape(k);
+      document.querySelectorAll("[data-v]").forEach(function (b) { b.classList.toggle("actif", (b.dataset.v === "fini" && k === 99) || (b.dataset.v === "eclate" && k === 100)); });
+      lab.textContent = k <= max ? "Étape " + k + "/" + max : "Montage";
+    }
+    document.querySelectorAll("[data-v]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.dataset.v;
+        if (v === "fini") montrer(99); else if (v === "eclate") montrer(100);
+        else if (v === "plus") montrer(n >= max ? 99 : n + 1);
+        else montrer(n > max ? max : Math.max(1, n - 1));
+      });
+    });
+    // La pièce sous le doigt : le premier triangle touché par le rayon (Möller-Trumbore), en millimètres.
+    function touche(ray) {
+      var o = [ray.o[0] * 1000, ray.o[1] * 1000, ray.o[2] * 1000], d = ray.d, best = 1e18, qui = -1;
+      R.pieces.forEach(function (q, i) {
+        if (n <= 99 && q.etape > n) return;
+        var mm = A.maille(q, n === 100 ? q.ex : [0, 0, 0]);
+        mm.faces.forEach(function (f) {
+          f.tris.forEach(function (t) {
+            var e1 = [t[1][0] - t[0][0], t[1][1] - t[0][1], t[1][2] - t[0][2]], e2 = [t[2][0] - t[0][0], t[2][1] - t[0][1], t[2][2] - t[0][2]];
+            var p = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]], det = e1[0] * p[0] + e1[1] * p[1] + e1[2] * p[2];
+            if (Math.abs(det) < 1e-9) return;
+            var s = [o[0] - t[0][0], o[1] - t[0][1], o[2] - t[0][2]], u = (s[0] * p[0] + s[1] * p[1] + s[2] * p[2]) / det; if (u < 0 || u > 1) return;
+            var qv = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]], v = (d[0] * qv[0] + d[1] * qv[1] + d[2] * qv[2]) / det; if (v < 0 || u + v > 1) return;
+            var tt = (e2[0] * qv[0] + e2[1] * qv[1] + e2[2] * qv[2]) / det;
+            if (tt > 0 && tt < best) { best = tt; qui = i; }
+          });
+        });
+      });
+      return qui;
+    }
+    var choix = document.getElementById("choix"), aide = document.getElementById("aide");
+    V.toucher(function (ray) {
+      if (!ray) return;
+      choisie = touche(ray);
+      V.surligner(choisie);
+      if (choisie < 0) { choix.style.display = "none"; aide.style.display = "block"; return; }
+      var q = R.pieces[choisie], c = A.cotes(q), Mq = A.MAT[q.mat];
+      document.getElementById("quoi").innerHTML = "<b>" + (q.rep ? q.rep + " · " : "") + A.echapper(q.nom) + "</b><small>" +
+        (Mq.type === "barre" ? A.cm(c[0]) : A.fmt(c[0] / 10) + " × " + A.fmt(c[1] / 10) + " cm") + " · " + A.echapper(Mq.court) + "</small>";
+      choix.style.display = "flex"; aide.style.display = "none";
+    });
+    document.getElementById("modifier").addEventListener("click", function () {
+      if (choisie < 0) return;
+      try { window.parent.postMessage({ atelier: "choisir", cle: R.pieces[choisie].cle }, "*"); } catch (e) { }
+    });
+  })();
+</script>
+</body>
+</html>

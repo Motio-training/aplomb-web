@@ -1,0 +1,2 @@
+// Fabriqué par 3d/schemas (Blender) : ne pas modifier à la main.
+Aplomb3D.definir("../schemas/plafond_raccord", {"id":"plafond_raccord","legende":"Le raccord de fourrure.","vue":{"az":-125.2,"el":35.8,"cible":[-0.014,0.0013,-0.004],"l":0.184,"h":0.138,"fov":39.6},"taille_image":[600,450],"ombre":true,"pieces":[{"id":"raccord_f530","m":[0.9988899,0.0471065,0.0,0.0,-0.0471065,0.9988899,0.0,0.0,0.0,0.0,1.0,0.0],"photo":0}],"centre":[0.0,0.0,0.0094],"taille":0.17231});

@@ -1,0 +1,411 @@
+/* L'atelier sur mesure : projet.js, atelier.html, agencement.html. S'ajoute à guide.css (mêmes jetons de couleur). */
+/* En-tête des pages d'outil : le bouton retour carré des écrans natifs, puis le titre. */
+header .entete { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+header .entete h1 { font-size: 20px; line-height: 1.3; margin: 0; }
+.gratuit { font-size: 13px; color: var(--valide-texte); margin: 6px 0 0; }
+.vue { position: relative; background: #FFFFFF; border: 1px solid var(--trait); border-radius: 8px; margin: 12px 0 8px; overflow: hidden; }
+.vue canvas { display: block; width: 100%; height: auto; }
+.vue-boutons { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; gap: 6px; justify-content: flex-end; }
+/* Boutons : rectangles à trait fin ; le jaune pour l'action principale, l'encre pour ce qui est choisi. */
+button, .bouton { font: inherit; color: var(--texte); border: 1px solid var(--champ); background: var(--surface); border-radius: 8px; padding: 6px 12px;
+  min-width: 48px; min-height: 48px; justify-content: center; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+/* Le choix en cours est jaune, comme dans les écrans natifs (« noir » est l'ancien nom de cette classe). */
+button.actif, button.noir { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: 700; }
+button.plein, .bouton.plein { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: 700; }
+button.leger, .bouton.leger { border-color: var(--trait); font-weight: 600; }
+button.danger { border-color: var(--alerte); color: var(--alerte); }
+button:disabled { opacity: .35; }
+.vue-boutons button { background: rgba(255, 255, 255, .94); color: #222420; border-color: #E3E1DA; }
+.vue-boutons button.actif, .vue-boutons button.noir { background: #FFC93C; color: #222420; border-color: #FFC93C; }
+.panneau-cotes { background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 10px 14px; }
+.ligne { display: flex; align-items: center; gap: 8px; margin: 7px 0; flex-wrap: wrap; }
+.ligne label { flex: 1 1 100px; font-size: 14px; color: var(--texte2); }
+.ligne label small { display: block; font-size: 12px; }
+.ligne input, .ligne select { font: inherit; color: var(--texte); flex: 1 1 140px; min-width: 0; min-height: 48px; border: 1px solid var(--champ); border-radius: 8px; padding: 7px 9px; background: var(--surface); }
+.ligne input[type=number] { flex: 0 1 100px; text-align: right; }
+.ligne select { flex: 2 1 228px; }   /* le nom d'un panneau se lit en entier */
+.unite { font-size: 13px; color: var(--texte2); }
+label.case { display: flex; gap: 10px; align-items: center; font-size: 15px; margin: 8px 0; min-height: 48px; }
+label.case input { width: 20px; height: 20px; accent-color: var(--valide); }
+#facesvg { width: 100%; height: auto; max-height: 62vh; display: block; touch-action: none; user-select: none; -webkit-user-select: none; margin: 6px 0; background: var(--papier); border-radius: 8px; }
+.tete-cases { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.tete-cases b { font-size: 16px; white-space: nowrap; }
+.tete-cases small { color: var(--texte2); font-size: 13px; }
+.tete-cases button { margin-left: auto; min-height: 44px; font-size: 14px; }
+.actions-face.poser-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); }
+.poser-cases button { min-height: 52px; }
+.etendre button { flex: 1 1 auto; font-size: 14px; }
+#facesvg.sans-glisse { touch-action: pan-y; }
+#facesvg [data-c] { cursor: pointer; outline: none; }
+#facesvg [data-c]:focus-visible { stroke: #222420; stroke-width: 6; }
+.actions-face, .actions-cotes { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+.choix-titre { font-size: 14px; font-weight: 700; margin-top: 4px; }
+.note { font-size: 14px; color: var(--texte2); }
+.pastille { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: transparent; border: 1.5px solid var(--texte2); color: var(--texte);
+  font-size: 12px; font-weight: 700; align-items: center; justify-content: center; }
+canvas.petite, canvas.etape { display: block; width: 100%; height: auto; background: #FFFFFF; border-radius: 8px; border: 1px solid var(--trait); margin: 8px 0; }
+ol.etapes > li > b { display: block; font-size: 16px; }
+.panneau-plan { display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 6px; background: none; }
+.panneau-grand { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.panneau-grand ul { flex: 1 1 150px; list-style: none; margin: 0; padding: 0; }
+.panneau-grand li { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--trait); font-size: 15px; }
+.panneau-grand li small { grid-column: 2; color: var(--texte2); font-size: 14px; }
+.panneau-grand svg { display: block; flex: none; max-width: 100%; height: auto; border-radius: 6px; background: #FFFFFF; font-family: system-ui, sans-serif; }
+figure.plan svg { width: 100%; height: auto; font-family: system-ui, sans-serif; }
+ul.cases small { color: var(--texte2); }
+ul.avec-prix li { display: flex; gap: 8px; align-items: flex-start; }
+ul.avec-prix li > span { flex: 1; min-width: 0; }
+.pied-projet { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 28px 0 10px; }
+.pied-projet button, .pied-projet .bouton { min-height: 48px; padding: 10px 18px; font-size: 15px; }
+.chiffres div b { font-size: 15px; }
+/* Vue principale qui tourne au doigt, pièce choisie, chat du mode création. */
+.vue canvas { touch-action: none; cursor: grab; }
+.aide-vue { margin: 0 0 6px; font-size: 13px; }
+.panneau-piece { background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; padding: 8px 12px 10px; margin: 6px 0 10px; }
+.tete-piece { display: flex; align-items: center; gap: 8px; }
+.tete-piece b { flex: 1; font-size: 16px; }
+.tete-piece button { min-height: 48px; padding: 4px 10px; }
+.ligne .valeur { font-size: 14px; color: var(--texte2); }
+.teintes, .deplacer { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.teintes .note, .deplacer .note { flex-basis: 100%; margin: 0; font-size: 13px; }
+.pastille-teinte { width: 48px; min-height: 48px; padding: 0; border: 1px solid var(--champ); }
+.pastille-teinte.actif { outline: 3px solid var(--accent); outline-offset: 1px; }
+.deplacer button { min-width: 48px; justify-content: center; }
+.discussion { background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 0 12px; margin: 6px 0 10px; }
+.discussion summary { cursor: pointer; font-weight: 700; padding: 12px 0; list-style: none; }
+.discussion summary::-webkit-details-marker { display: none; }
+.discussion summary::after { content: ""; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--pic-suivant) center / contain no-repeat; mask: var(--pic-suivant) center / contain no-repeat; float: right; margin-top: .2em; color: var(--texte2); transition: transform .15s; }
+.discussion[open] summary::after { transform: rotate(90deg); }
+.discussion summary small { font-weight: 500; color: var(--texte2); margin-left: 4px; }
+.messages { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-bottom: 4px; }
+.msg { margin: 0; padding: 8px 10px; border-radius: 8px; font-size: 14px; max-width: 88%; }
+.msg b { display: block; font-size: 12px; color: var(--texte2); }
+.msg.lui { background: var(--doux); align-self: flex-start; }
+.msg.moi { background: var(--surligne); align-self: flex-end; }
+.ecrire { display: flex; gap: 6px; margin: 8px 0 4px; }
+.ecrire input { flex: 1; min-width: 0; font: inherit; color: var(--texte); min-height: 48px; border: 1px solid var(--champ); border-radius: 8px; padding: 8px 10px; background: var(--surface); }
+
+/* Fenêtre de choix (enregistrer avant de quitter, supprimer) */
+.dialogue-fond { position: fixed; inset: 0; z-index: 30; background: rgba(20, 21, 18, .48); display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+.dialogue { width: 100%; max-width: 460px; background: var(--surface); color: var(--texte); border: 1px solid var(--trait); border-radius: 14px; padding: 18px 18px 14px; box-shadow: 0 8px 30px rgba(0, 0, 0, .22); }
+.dialogue h3 { margin: 0 0 6px; font-size: 18px; }
+.dialogue p { margin: 0 0 14px; color: var(--texte2); font-size: 15px; line-height: 1.45; }
+.dialogue-boutons { display: flex; flex-direction: column; gap: 8px; }
+.dialogue-boutons button { min-height: 48px; font-size: 15px; width: 100%; }
+/* Barre du haut d'un projet : retour, état, enregistrer */
+.barre-projet { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; gap: 8px; margin: 0 -20px; padding: 8px 20px; background: var(--fond); border-bottom: 1px solid var(--trait); }
+.barre-projet .retour { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; min-width: 48px; min-height: 48px; font-size: 17px; line-height: 1; padding: 0; }
+.barre-projet .etat { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--texte2); }
+.barre-projet .etat.modifie { color: var(--texte); font-weight: 700; }
+.barre-projet .etat.modifie::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
+.barre-projet button.plein { min-height: 48px; padding: 6px 16px; }
+
+/* 0.55 : portes, assemblages, plans de perçage. Les plans restent sur papier clair, comme les dessins. */
+.raccourcis { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.raccourcis .bouton { font-size: 14px; padding: 8px 12px; }
+.reglages-porte { border-top: 1px solid var(--trait); margin-top: 10px; padding-top: 10px; }
+.opt-porte { margin: 8px 0; }
+.groupe-options { border-top: 1px solid var(--trait); }
+.groupe-options summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; cursor: pointer; list-style: none; font-weight: 600; }
+.groupe-options summary::-webkit-details-marker { display: none; }
+.groupe-options summary small { margin-left: auto; color: var(--texte2); font-size: 14px; font-weight: 400; text-align: right; }
+.groupe-options summary::after { content: ""; flex: none; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--pic-suivant) center / contain no-repeat; mask: var(--pic-suivant) center / contain no-repeat; }
+.groupe-options[open] summary::after { transform: rotate(90deg); }
+.opt-porte > .note { display: block; margin: 0; font-size: 13px; }
+.opt-porte select { width: 100%; margin-top: 4px; padding: 10px; border-radius: 8px; border: 1px solid var(--trait); background: var(--champ); color: var(--texte); font: inherit; }
+.conseil-assemblage p { margin: 4px 0 0; }
+.techniques { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; margin: 10px 0; }
+.technique { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; padding: 10px 12px; border: 1px solid var(--trait); border-radius: 8px; background: transparent; color: var(--texte); }
+.technique small { color: var(--texte2); font-size: 12px; font-weight: 600; }
+.technique.actif { border: 2px solid var(--accent); background: var(--surface); color: var(--texte); }
+.technique.actif small { color: var(--texte2); }
+.technique:disabled { opacity: .4; }
+.fiche-technique { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 10px 0; }
+.fiche-technique p { margin: 6px 0; }
+.piece-plan { border-bottom: 1px solid var(--trait); padding: 8px 0; }
+.piece-plan summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 48px; }
+.piece-plan summary small { color: var(--texte2); font-weight: 600; }
+.plan-percage { margin: 12px 0; }
+.plan-percage figcaption { font-size: 13px; color: var(--texte2); margin-bottom: 6px; }
+.plan-percage figcaption b { color: var(--texte); }
+.plan-percage svg { width: 100%; height: auto; background: #FBF9F4; border-radius: 8px; }
+table.trous { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+table.trous th, table.trous td { padding: 4px 6px; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; }
+table.trous td:nth-child(n+3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plan-percage svg { display: block; width: auto; max-width: 100%; margin: 0 auto; }
+.legende-trous { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.legende-trous li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.35; padding: 0; margin: 0; }
+.legende-trous li::before { content: none; }
+.legende-trous svg { flex: none; width: 18px; height: 18px; margin: 1px 0 0; background: #FBF9F4; border-radius: 4px; }
+.vers-a4 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 14px 0; } .vers-a4 small { color: var(--texte2); font-size: 14px; }
+.liste-trous { margin-top: 10px; } .liste-trous summary { cursor: pointer; font-size: 14px; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+/* Vues de côté et de dessus. */
+.vues-onglets { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.vues-onglets button { flex: 1 1 auto; padding-left: 4px; padding-right: 4px; font-size: 14px; }
+.a-forme { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #E8A400; vertical-align: middle; margin-left: 2px; }
+.formes-pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 10px; }
+.forme-piece { margin: 0; padding: 8px; border: 1px solid var(--trait); border-radius: 8px; }
+.forme-piece figcaption { font-size: 14px; margin-bottom: 4px; }
+.forme-piece svg { display: block; width: 100%; height: auto; max-height: 300px; background: #FBF9F4; border-radius: 6px; }
+/* Outils du projet comparés à la caisse. */
+ul.outils-caisse { list-style: none; padding: 0; margin: 6px 0; }
+ul.outils-caisse li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--trait); }
+ul.outils-caisse small { color: var(--texte2); font-size: 13px; white-space: nowrap; }
+ul.outils-caisse li.la small { color: var(--accent); font-weight: 700; }
+ul.outils-caisse li.la span::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .3em; vertical-align: -.14em; background: currentColor; -webkit-mask: var(--pic-coche) center / contain no-repeat; mask: var(--pic-coche) center / contain no-repeat; }
+
+/* ---- la feuille des versions et des fichiers, les notes du projet (1.48) */
+.dialogue.feuille { display: flex; flex-direction: column; max-height: 88vh; padding: 0; }
+.tete-feuille { display: flex; align-items: center; gap: 8px; padding: 12px 12px 8px 18px; }
+.tete-feuille h3 { flex: 1; margin: 0; }
+.tete-feuille button { min-width: 48px; min-height: 48px; }
+.tete-feuille [data-fermer] i { font-size: 22px; }
+.corps-feuille { overflow-y: auto; padding: 0 18px 18px; }
+.corps-feuille h4 { margin: 16px 0 8px; font-size: 16px; }
+.corps-feuille .elements { display: grid; gap: 8px; }
+.corps-feuille .element { padding: 12px 14px; border: 1px solid var(--trait); border-radius: 10px; }
+.corps-feuille .element p { margin: 4px 0; font-size: 15px; color: var(--texte); }
+.corps-feuille p.note, .corps-feuille .element p.note { font-size: 14px; color: var(--texte2); }
+.corps-feuille .actions-face button { flex: 1 1 auto; min-height: 48px; }
+.diffs { margin: 6px 0; padding: 0; list-style: none; font-size: 15px; }
+.diffs li { padding: 3px 0; }
+.diffs li span { color: var(--texte2); }
+.choisir-fichier { display: inline-flex; align-items: center; min-height: 48px; cursor: pointer; }
+.titre-notes { margin-top: 18px; }
+.note-projet .tete-element small { margin-left: auto; font-size: 13px; color: var(--texte2); }
+
+
+/* ---- plans 2D : le plan se touche, une seule ligne donne la mesure choisie (1.55) */
+.toile-plan { position: relative; margin: 8px 0; border: 1px solid var(--trait); border-radius: 10px; background: #FBF9F4; overflow: hidden; }
+.toile-plan svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.unite-plan { position: absolute; right: 10px; bottom: 6px; font-size: 12px; color: #6E6B62; pointer-events: none; }
+.toile-plan [data-x] { cursor: pointer; outline: none; }
+.toile-plan [data-x]:focus-visible { stroke: rgba(232, 164, 0, .35); }
+.poignee-coin { position: absolute; width: 48px; height: 48px; border-radius: 50%; touch-action: none; cursor: move; }
+.poignee-coin[hidden] { display: none; }
+.poignee-coin.non { box-shadow: inset 0 0 0 2px var(--alerte); }
+.outils-plan { position: absolute; left: 6px; right: 6px; top: 6px; display: flex; gap: 6px; pointer-events: none; }
+.outils-plan button { pointer-events: auto; background: rgba(255, 255, 255, .94); color: #222420; border-color: #E3E1DA; min-width: 44px; min-height: 44px; padding: 4px 10px; }
+.outils-plan button[hidden] { display: none; }
+.outils-plan button:disabled { opacity: 1; color: #A9A79E; }
+.passage { border-top: 1px solid var(--trait); margin-top: 12px; padding-top: 4px; }
+.outils-plan [data-a="grand"] { margin-left: auto; }
+.ligne-mesure { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.ligne-mesure span b, .ligne-mesure span small { display: block; }
+.ligne-mesure span small { color: var(--texte2); font-size: 13px; }
+button.valeur { font-size: 18px; font-weight: 700; border-color: var(--champ); white-space: nowrap; }
+.mesure-plan .actions-face .note { align-self: center; }
+.mesure-plan .fait { margin: 4px 0; }
+/* Le plan en grand, ou posé au-dessus du pavé pendant la saisie. */
+.plan2d.plan-grand, .plan2d.saisie { position: fixed; z-index: 60; left: 0; right: 0; top: 0; bottom: var(--haut-feuille, 0px); background: var(--fond); padding: 8px 12px; display: flex; flex-direction: column; }
+.plan2d.plan-grand .toile-plan, .plan2d.saisie .toile-plan { flex: 1 1 0; min-height: 0; }
+.plan2d.saisie .vues-onglets, .plan2d.saisie .mesure-plan, .plan2d.saisie .outils-plan { display: none; }
+body.plan-ouvert, body.avec-feuille { overflow: hidden; }
+/* La feuille du bas : le pavé numérique, ou ce qu'une mesure change. */
+.feuille-bas { position: fixed; z-index: 80; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 640px; max-height: 72vh; overflow-y: auto; box-sizing: border-box; background: var(--surface); color: var(--texte);
+  border-top: 1px solid var(--trait); border-radius: 14px 14px 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(0, 0, 0, .14); }
+.tete-pave { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.tete-pave b { display: block; font-size: 16px; }
+.tete-pave small { color: var(--texte2); font-size: 14px; }
+.ecran-pave { display: flex; align-items: center; justify-content: flex-end; gap: 10px; border-bottom: 2px solid var(--accent); margin: 6px 0 4px; padding: 2px 0 6px; }
+.ecran-pave output { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ecran-pave output.ancien { color: var(--texte2); }
+.ecran-pave span { font-size: 18px; }
+.erreur-pave { color: var(--alerte); font-size: 14px; margin: 4px 0; min-height: 0; }
+.touches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
+.touches button { font-size: 21px; min-height: 48px; }
+.bas-pave .leger { border-color: transparent; background: none; color: var(--texte2); }
+.bas-pave { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 8px; }
+.choix-portee { display: grid; gap: 6px; margin: 10px 0; }
+.choix-portee button { display: block; text-align: left; padding: 10px 12px; font-weight: 400; border-color: var(--trait); }
+.choix-portee button b, .choix-portee button small { display: block; }
+.choix-portee button small { color: var(--texte2); font-size: 14px; margin-top: 2px; }
+.choix-portee button[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.titre-refs { margin: 10px 0 4px; font-size: 14px; font-weight: 600; }
+.feuille-bas .refs button { flex: 1 1 auto; font-size: 13px; }
+/* Le plan de découpe : comment acheter les panneaux. */
+.decoupe { border-top: 1px solid var(--trait); padding-top: 10px; margin-top: 14px; }
+.decoupe h4 { margin: 0 0 8px; font-size: 16px; }
+.variantes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin-bottom: 10px; }
+.variantes button, .puces button { display: block; text-align: left; border-color: var(--trait); }
+.variantes button b, .variantes button small, .puces button small { display: block; }
+.variantes button small, .puces button small { font-weight: 400; font-size: 13px; color: var(--texte2); }
+.variantes button[aria-pressed="true"], .puces button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+.variantes button[aria-pressed="true"] small, .puces button[aria-pressed="true"] small { color: var(--sur-accent); }
+.mes-panneaux { margin: 4px 0 12px; }
+.mes-panneaux summary { cursor: pointer; font-weight: 600; min-height: 48px; display: flex; align-items: center; }
+.puces { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; }
+.mon-format { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.mon-format button.valeur { display: block; font-size: 15px; text-align: left; white-space: normal; }
+.mon-format button.valeur small, .mon-format button.valeur b { display: block; }
+.mon-format button.valeur small { font-weight: 400; font-size: 13px; color: var(--texte2); }
+
+/* ---- les quatre étapes d'un meuble (1.55) */
+.parcours button { font-size: 14px; padding: 6px 4px; min-height: 48px; }
+#parcours .onglets-atelier { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; padding: 4px; border-radius: 10px; background: var(--doux); }
+#parcours .onglets-atelier button { flex: 1 1 auto; min-width: min-content; border-color: transparent; background: none; }
+#parcours .onglets-atelier button[aria-selected="true"] { background: var(--accent); color: var(--sur-accent); font-weight: 700; }
+/* La page d'un projet : une barre basse avec son nom, et des boutons sans cadre (1.78). */
+.avec-etapes .barre-projet { gap: 4px; padding: 3px 12px 3px 6px; }
+.avec-etapes .barre-projet .retour { width: 44px; min-width: 44px; min-height: 44px; border: none; background: none; }
+.avec-etapes .barre-projet button.plein { min-height: 42px; padding: 5px 13px; font-size: 14.5px; }
+.avec-etapes .barre-projet .qui { flex: 1; min-width: 0; } .avec-etapes .barre-projet .qui h1 { margin: 0; font-size: 16px; line-height: 1.2; } .avec-etapes .barre-projet .qui .etat { display: block; font-size: 12.5px; line-height: 1.3; white-space: normal; }
+.avec-etapes .outils-scene { gap: 0; border-radius: 10px; background: rgba(255, 255, 255, .86); flex-wrap: nowrap; }
+.avec-etapes .outils-scene button { border: none; background: none; border-radius: 9px; min-width: 50px; min-height: 46px; padding: 3px 4px; }
+.avec-etapes .outils-scene:not(.droite) button { min-width: 42px; min-height: 42px; } .avec-etapes .outils-scene:not(.droite) button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.avec-etapes .outils-scene button[aria-pressed="true"] { background: #FFC93C; }
+/* Au téléphone, les quatre étapes restent en bas, sous le pouce, à la même place sur les deux pages. */
+@media (max-width: 700px) {
+  .studio:not(.plein-ecran) .parcours, #parcours .parcours { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; margin: 0; padding: 4px 10px; border-radius: 0; border-top: 1px solid var(--trait); background: var(--fond); }
+  .clavier-ouvert .parcours { display: none; }
+  body.avec-etapes #app { padding-bottom: 76px; }
+  /* L'image du meuble va d'un bord à l'autre ; il reste dessous de quoi faire défiler la page. */
+  body.avec-etapes .studio { margin-top: 0; } body.avec-etapes .studio[data-mode="tester"] { top: 50px; padding-top: 0; }
+  body.avec-etapes .scene { height: 72vh; height: 72svh; max-height: 760px; margin: 0 -20px; border-radius: 0; }
+}
+@media (max-width: 310px) { body.avec-etapes #app { padding-bottom: 130px; } }
+[data-groupe="concevoir"] [data-pour="equiper"], [data-groupe="equiper"] [data-pour="concevoir"] { display: none; }
+.suite-etape { margin: 22px 0 0; }
+.suite-etape button { width: 100%; min-height: 48px; }
+/* ---- la page de dessin : la feuille d'abord, tout sous le pouce, rien ne défile (1.62) */
+#dessin { position: fixed; z-index: 5; left: 0; right: 0; top: 0; bottom: 0; margin: 0 auto; max-width: 860px; padding: 0 10px env(safe-area-inset-bottom); box-sizing: border-box; background: var(--fond); overflow-x: hidden; overflow-y: auto;
+  grid-template: "tete" auto "vues" auto "toile" minmax(190px, 1fr) "dire" auto "outils" auto "pas" auto / minmax(0, 1fr); row-gap: 6px; }
+#surface { display: contents; }
+#dessin header { grid-area: tete; display: flex; align-items: center; gap: 6px; padding: 4px 0 0; }
+.lu-seul { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#dessin #generer { min-height: 42px; padding: 5px 13px; font-size: 14.5px; flex: none; }
+.retour-dessin { border: none; background: none; min-width: 42px; min-height: 44px; padding: 0; margin-left: -8px; flex: none; }
+/* Le contour, puis l'intérieur : deux temps, toujours en haut (1.78). */
+.etapes-dessin { flex: 1; min-width: 0; display: flex; padding: 2px; gap: 2px; border-radius: 10px; background: var(--doux); }
+.etapes-dessin button { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 2px 4px; border: none; background: none; border-radius: 8px; font-size: 14px; color: var(--texte2); white-space: nowrap; gap: 5px; }
+.etapes-dessin button b { font-size: 12px; min-width: 18px; height: 18px; line-height: 18px; border-radius: 9px; text-align: center; background: var(--trait); color: var(--texte); }
+.etapes-dessin button[aria-selected="true"] { background: var(--surface); color: var(--texte); font-weight: 700; box-shadow: 0 0 0 1px var(--texte); }
+.etapes-dessin button[aria-selected="true"] b { background: #FFC93C; color: #222420; }
+#dessin #parcours { grid-area: pas; margin: 0 -10px; }
+#dessin #parcours .parcours { position: static; margin: 0; padding: 3px 8px; } #dessin #parcours button { min-height: 42px; font-size: 13.5px; padding: 2px 4px; }
+/* Les faces sur une seule ligne, sans cadre : la feuille garde la place. */
+.vues-dessin { grid-area: vues; display: flex; gap: 0; }
+.vues-dessin button { position: relative; flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 4px 3px; font-size: 13.5px; }
+.vues-dessin:not(.zones) button { border: none; border-radius: 0; background: none; color: var(--texte2); font-weight: 500; white-space: nowrap; }
+.vues-dessin:not(.zones) button[aria-selected="true"] { color: var(--texte); font-weight: 700; box-shadow: inset 0 -3px 0 #E8A400; }
+/* Une face déjà dessinée a son point ; dans le coin, il ne change pas la largeur de l'onglet. */
+.vues-dessin .fait, .vues-dessin .faite::after { content: ""; position: absolute; top: 5px; right: 2px; width: 6px; height: 6px; border-radius: 50%; background: #E8A400; }
+.vues-dessin .noir .fait { background: currentColor; }
+.toile { grid-area: toile; position: relative; margin: 0 -10px; background: #FFFFFF; border: solid #DDDACF; border-width: 1px 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.toile canvas { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+.toile .indice { position: absolute; left: 50%; transform: translateX(-50%); width: max-content; max-width: 230px; top: 42%; padding: 6px 10px; box-sizing: border-box; background: #FFFFFF; font-size: 14px; color: #5E6058; text-align: center; pointer-events: none; margin: 0; }
+.toile .indice:empty { display: none; }
+/* Posés sur la feuille, toujours claire, petits et pâles : à plat ou en 3D, les aides, les cotes, annuler et rétablir. */
+.toile button { background: rgba(255, 255, 255, .9); color: #222420; border-color: #DDDACF; }
+.modes-toile, .aides-toile, .retours-toile { position: absolute; display: flex; gap: 0; border-radius: 9px; background: rgba(255, 255, 255, .9); border: 1px solid #DDDACF; }
+.modes-toile button, .aides-toile button, .retours-toile button { border: none; background: none; border-radius: 8px; min-width: 38px; min-height: 38px; padding: 0; font-size: 14px; }
+.modes-toile { left: 6px; top: 6px; } .aides-toile { left: 90px; top: 6px; } .retours-toile { right: 6px; bottom: 6px; }
+.aides-toile button i, .retours-toile button i { font-size: 18px; }
+.aides-toile button { color: #8A8C84; } .modes-toile button { color: #73756D; }
+.modes-toile button[aria-pressed="true"] { color: #222420; background: #EFECE3; font-weight: 700; }
+.aides-toile button[aria-pressed="true"] { color: #6B4A00; background: #FFEDC2; }
+.retours-toile button { min-width: 42px; min-height: 42px; } .retours-toile button:disabled { opacity: .3; }
+.toile .cotes-toile { position: absolute; right: 6px; top: 6px; min-height: 40px; padding: 2px 9px; border-radius: 9px; font-size: 13px; font-variant-numeric: tabular-nums; }
+/* Les niveaux et les colonnes prennent la place des onglets des faces : le choix en haut, une puce par zone dessous. */
+.vues-dessin.zones { gap: 4px; }
+.vues-dessin button.actif { background: #FFEDC2; border-color: #C99A1E; color: #222420; font-weight: 700; }
+.vues-dessin [data-a="plan-niveaux"] { flex: 0 0 auto; min-width: 46px; font-size: 20px; }
+.puces-zones { position: relative; flex: 1 0 100%; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; } .puces-zones::-webkit-scrollbar { display: none; }
+.vues-dessin .puces-zones button { flex: 1 0 auto; flex-direction: column; gap: 0; min-height: 44px; padding: 3px 14px; line-height: 1.2; white-space: nowrap; }
+.puces-zones b { font-size: 14px; } .puces-zones small { font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.deux-choix { display: flex; flex: none; padding: 2px; gap: 2px; border: 1px solid var(--trait); border-radius: 10px; } .dire .deux-choix button { border: none; background: none; min-height: 38px; padding: 2px 10px; border-radius: 8px; }
+.deux-choix button[aria-checked="true"] { background: #FFEDC2; color: #222420; box-shadow: 0 0 0 1px #C99A1E; font-weight: 700; }
+/* Le repère du point (rond) ou de l'arête (carré) qu'on a choisi, comme sur la feuille. */
+.nom-repere { flex: none; min-width: 30px; height: 30px; padding: 0 6px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid currentColor; border-radius: 15px; font-size: 15px; white-space: nowrap; } .nom-repere.arete { border-radius: 7px; background: #FFEDC2; color: #6B4A00; }
+.tranches { position: relative; margin: 10px auto 4px; }
+.tranches button { position: absolute; min-width: 0; min-height: 0; padding: 0; border: 1px solid transparent; border-radius: 0; background: #FFFFFF; }
+.tranches button span { font-size: 12px; font-weight: 700; color: #6B4A00; background: rgba(255, 255, 255, .85); border-radius: 4px; padding: 0 4px; } .tranches button.formee { background: #F3E3CC; }
+.tranches button.rayee { background: repeating-linear-gradient(135deg, #FFFFFF 0 6px, #D9D6CE 6px 7.5px); }
+.tranches button[aria-pressed="true"] { background-color: #FFD873; box-shadow: inset 0 0 0 2px #C99A1E; }
+.tranches svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.tranches polyline { fill: none; stroke: #222420; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.tranches { box-shadow: 0 0 0 6px #FFFFFF; border-radius: 1px; }
+.choix-pas.puces-tranches { margin-top: 18px; } .puces-tranches button { flex: 0 1 auto; font-size: 14px; } .puces-tranches button[aria-pressed="true"] { background: #FFEDC2; border-color: #C99A1E; color: #222420; font-weight: 700; }
+.niveaux-dessin .note { margin: 8px 0 4px; font-size: 14px; }
+.niveaux-dessin .actions-face { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; } .niveaux-dessin .actions-face button { flex: 1 1 auto; min-height: 46px; }
+.toile .recentrer { position: absolute; left: 6px; bottom: 40px; min-width: 42px; min-height: 42px; padding: 0; border-radius: 9px; }
+.toile .recentrer i { font-size: 21px; }
+.toile .copier { position: absolute; left: 6px; bottom: 50px; min-height: 42px; font-size: 14px; }
+.toile .recentrer[hidden], .toile .copier[hidden] { display: none; }
+/* Une ligne sous la feuille : de quel côté on est, et ce qu'on peut faire maintenant. Sa hauteur ne bouge pas. */
+.dire { grid-area: dire; display: flex; align-items: center; gap: 8px; height: 42px; }
+.repere-face { flex: none; width: 32px; height: 32px; }
+.dire.au-point .repere-face { display: none; }
+.dire .lu { flex: 1; min-width: 0; }
+.dire .lu p { margin: 0; font-size: 14px; line-height: 1.3; }
+.dire .pic-coche { color: var(--valide-texte); }
+.dire .actions-face { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin: 0; }
+.dire .actions-face p { flex: 1; min-width: 0; }
+.dire .actions-face .place { flex-direction: column; gap: 0; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.dire .actions-face .place small { font-size: 12.5px; font-weight: 400; color: var(--texte2); }
+.dire .actions-face .place b { font-size: 15px; }
+@media (min-width: 380px) { .dire .actions-face .place { flex: 1 1 auto; } }
+.dire .actions-face .place + .leger { margin-left: auto; }
+.dire .actions-face button { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: 4px 10px; font-size: 13.5px; white-space: nowrap; }
+.outils-dessin { grid-area: outils; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+.outils-dessin button { flex-direction: column; gap: 2px; min-width: 0; min-height: 48px; padding: 3px 0; font-size: 12.5px; border: none; background: none; border-radius: 9px; }
+.outils-dessin button span { white-space: nowrap; }
+.outils-dessin button i { font-size: 21px; }
+.outils-dessin [aria-pressed="true"] { background: var(--accent); color: var(--sur-accent); font-weight: 700; }
+.outils-dessin button:disabled { opacity: .42; }
+.volume { display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 6px; margin: 12px 0 4px; }
+.volume button { display: block; min-height: 56px; padding: 6px 10px; text-align: left; }
+.volume small, .volume b { display: block; }
+.volume small { font-weight: 400; font-size: 13px; color: var(--texte2); }
+.volume b { font-size: 16px; white-space: nowrap; }
+.lignes-plus { display: grid; gap: 2px; margin: 8px 0 2px; }
+.lignes-plus button { justify-content: flex-start; gap: 12px; min-height: 54px; padding: 6px 4px; border: none; border-radius: 8px; text-align: left; }
+.lignes-plus button i { font-size: 22px; } .lignes-plus b, .lignes-plus small { display: block; } .lignes-plus b { font-size: 15px; } .lignes-plus small { font-size: 13px; font-weight: 400; color: var(--texte2); } .lignes-plus button:disabled { opacity: .42; }
+.choix-pas { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+.choix-pas button { flex: 1 1 auto; min-height: 44px; padding: 4px 10px; border-color: var(--trait); }
+.choix-pas button[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+.aides-dessin label.case { margin: 0; }
+.aides-dessin .actions-face { margin-top: 10px; }
+/* Un petit téléphone : quelques points repris partout pour que le dessin soit plus grand. */
+@media (max-height: 700px) { .outils-dessin button { min-height: 44px; gap: 1px; } .outils-dessin button i { font-size: 19px; } .vues-dessin button { min-height: 36px; } .dire { height: 40px; } .dire .lu p { font-size: 13.5px; line-height: 1.22; }
+  .dire .actions-face button { min-height: 38px; padding: 2px 9px; } #dessin { row-gap: 3px; } #dessin #parcours button { min-height: 38px; } }
+@media (max-width: 379px) { .vues-dessin button { font-size: 13px; padding: 4px 1px; } #dessin #generer { padding: 5px 9px; font-size: 14px; } .etapes-dessin button { font-size: 13px; gap: 3px; } }
+@media (max-width: 349px) { .aides-toile { left: 82px; } .modes-toile button, .aides-toile button { min-width: 34px; } .toile .cotes-toile { padding: 2px 5px; font-size: 12px; } .dire { height: 48px; } .dire .actions-face button { padding: 2px 7px; } #dessin #generer { padding: 5px 7px; font-size: 13px; }
+  .etapes-dessin button b { display: none; } .etapes-dessin button { font-size: 12.5px; } .vues-dessin button { font-size: 12px; } .dire .lu p { font-size: 13px; } .dire .actions-face .place small { font-size: 11.5px; } .outils-dessin button { font-size: 11.5px; letter-spacing: -.02em; } }
+@media (max-width: 299px) { .toile .cotes-toile { top: 48px; } .vues-dessin button { font-size: 11px; letter-spacing: -.03em; } .etapes-dessin button { font-size: 11.5px; } #dessin header { gap: 3px; } .retour-dessin { min-width: 34px; } #dessin #generer { padding: 5px; font-size: 12px; } .dire .actions-face .place small { white-space: normal; font-size: 11px; }
+  .outils-dessin button { font-size: 10.5px; } .dire .actions-face [data-a="copier"] { white-space: normal; line-height: 1.15; } }
+/* Un téléphone couché : la feuille à gauche sur toute la hauteur, le reste à droite. */
+@media (max-height: 520px) and (min-width: 560px) {
+  #dessin { max-width: none; column-gap: 10px; padding-bottom: 4px; grid-template: "toile tete" auto "toile vues" auto "toile dire" minmax(46px, 1fr) "toile outils" auto "toile pas" auto / minmax(0, 1fr) 300px; }
+  #dessin .toile { margin: 0 0 0 -10px; border-width: 0 1px 0 0; } .outils-dessin button { min-height: 44px; font-size: 12px; letter-spacing: -.01em; } .outils-dessin button i { font-size: 18px; }
+  #dessin header { padding-top: 4px; gap: 4px; } #dessin #generer { padding: 5px 8px; font-size: 13px; } .retour-dessin { min-width: 36px; } .etapes-dessin button { font-size: 12.5px; gap: 3px; padding: 2px; } .etapes-dessin button b { display: none; }
+  .vues-dessin button { min-height: 38px; padding: 4px 1px; font-size: 12px; }
+  .dire .lu p { font-size: 13px; }
+  #dessin #parcours { margin: 0; } #dessin #parcours .parcours { padding: 0; border: 0; } #dessin #parcours button { font-size: 12.5px; padding: 2px; }
+}
+/* Les niveaux et les colonnes gardent leurs deux lignes, même sur un petit écran. */
+.vues-dessin.zones { flex-wrap: wrap; } .vues-dessin.zones > button { padding: 4px 8px; }
+@media (max-height: 700px) { .vues-dessin.zones > button { min-height: 38px; } .vues-dessin .puces-zones button { min-height: 40px; padding: 2px 10px; } }
+@media (max-width: 299px) { .vues-dessin.zones > button { padding: 4px 2px; } .vues-dessin [data-a="plan-niveaux"] { min-width: 36px; } }
+.mes-panneaux summary { list-style: none; justify-content: space-between; }
+.mes-panneaux summary::-webkit-details-marker { display: none; }
+.mes-panneaux summary::after { content: ""; flex: none; width: 1em; height: 1em; margin-right: 4px; background: currentColor; -webkit-mask: var(--pic-suivant) center / contain no-repeat; mask: var(--pic-suivant) center / contain no-repeat; }
+.mes-panneaux[open] summary::after { transform: rotate(90deg); }
+
+/* ---- le didacticiel : ce qu'on montre reste clair, le reste s'assombrit, une petite carte explique (1.78) */
+.didacticiel { position: fixed; inset: 0; z-index: 40; overflow: hidden; touch-action: none; }
+.didacticiel .halo { position: absolute; box-sizing: border-box; border-radius: 12px; box-shadow: 0 0 0 3px #FFC93C, 0 0 0 200vmax rgba(20, 21, 18, .66); transition: left .25s, top .25s, width .25s, height .25s; overflow: visible; }
+.didacticiel .halo svg { position: absolute; left: 0; top: 0; }
+.didacticiel .trace { fill: none; stroke: #222420; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: trace-doigt linear forwards; }
+.didacticiel .deja { fill: none; stroke: #9A9C93; stroke-width: 3; stroke-linejoin: round; } .didacticiel .doigt { fill: rgba(255, 201, 60, .85); stroke: #222420; stroke-width: 2; opacity: 0; }
+@keyframes trace-doigt { to { stroke-dashoffset: 0; } }
+.carte-didacticiel { position: absolute; width: min(350px, calc(100vw - 24px)); box-sizing: border-box; padding: 14px 16px 12px; border-radius: 14px; background: var(--surface); color: var(--texte); box-shadow: 0 8px 30px rgba(0, 0, 0, .28); }
+.carte-didacticiel small { color: var(--texte2); font-size: 13px; } .carte-didacticiel h3 { margin: 2px 0 4px; font-size: 18px; line-height: 1.25; } .carte-didacticiel p { margin: 0 0 12px; font-size: 15px; line-height: 1.42; }
+.pied-didacticiel { display: flex; align-items: center; gap: 6px; } .pied-didacticiel button { min-height: 46px; font-size: 15px; white-space: nowrap; } .pied-didacticiel .leger { border: none; background: none; padding: 6px 8px; margin-left: -6px; } .pied-didacticiel [data-d="avant"] { min-width: 44px; margin-left: auto; } .pied-didacticiel .plein { padding: 6px 18px; } .pied-didacticiel [data-d="avant"][hidden] + .plein { margin-left: auto; }
+.lien-didacticiel { border: none; background: none; padding: 8px 0; min-height: 44px; font-size: 14px; color: var(--texte2); gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .didacticiel .halo { transition: none; } .didacticiel .trace { animation: none; stroke-dashoffset: 0; } }
+/* Trois boutons sur une ligne étroite : « Ajouter un point » passe sur deux lignes plutôt que de toucher ses bords. */
+@media (max-width: 349px), (max-height: 520px) and (min-width: 560px) { .dire .actions-face:not(.place) button:not(.place) { white-space: normal; line-height: 1.12; font-size: 13px; padding: 2px 6px; min-width: min-content; } }
+@media (max-width: 299px) { .dire .actions-face { gap: 4px; } .dire .actions-face:not(.place) button:not(.place) { font-size: 11.5px; padding: 2px 3px; } }
+@media (max-height: 520px) and (min-width: 560px) { .carte-didacticiel { width: 250px; } }
+@media (max-height: 520px) { .carte-didacticiel { padding: 10px 14px 8px; } .carte-didacticiel p { margin-bottom: 6px; font-size: 14px; line-height: 1.35; } .carte-didacticiel h3 { font-size: 16px; } .pied-didacticiel button { min-height: 42px; } }

@@ -1,0 +1,159 @@
+/* Le nouvel atelier : la scène en 3D, ses boutons posés dessus et les trois onglets (studio.js). */
+:root { --scene1: #D9D8D3; --scene2: #C2C0BA; --scene3: #A19F98;
+  --ic-lecture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12.5-7.5z' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ic-pause: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ic-plein: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E");
+  --ic-reduire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'/%3E%3C/svg%3E");
+  --ic-porte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v16H4zM4 4l8 3v16l-8-3M9.5 14v1'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root { --scene1: #B9B5AD; --scene2: #96928B; --scene3: #6B6863; } }
+[class^="ic-"] { display: inline-block; flex: none; width: 1.15em; height: 1.15em; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.ic-lecture { --ic: var(--ic-lecture); } .ic-pause { --ic: var(--ic-pause); } .ic-plein { --ic: var(--ic-plein); } .ic-reduire { --ic: var(--ic-reduire); } .ic-porte { --ic: var(--ic-porte); }
+
+.studio { margin: 12px 0 14px; }
+.scene { position: relative; height: 58vh; height: 58svh; min-height: 360px; max-height: 620px; overflow: hidden; border-radius: 12px; color: #222420;
+  background: radial-gradient(120% 90% at 50% 38%, var(--scene1) 0%, var(--scene2) 60%, var(--scene3) 100%); }
+.scene canvas { position: absolute; display: block; }
+#vue { left: 0; width: 100%; height: auto; top: 50%; transform: translateY(-50%); cursor: grab; }
+#vue3d { inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px; }
+.studio:not(.en-3d) #vue3d { opacity: 0; }   /* le dessin au trait reste seul à l'image tant que la 3D n'est pas prête */
+.scene [hidden] { display: none; }
+#traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#traits line { stroke: #222420; stroke-width: 1.5; stroke-linecap: round; opacity: .7; }
+#traits .actif line { stroke: #8A5A00; stroke-width: 2.5; opacity: 1; }
+#notesFilm { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.note-film { position: absolute; transform: translate(-50%, -50%); padding: 3px 9px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(34, 36, 32, .3); font-size: 13px; line-height: 1.25; white-space: nowrap; color: #222420; }
+.note-film.lettre { min-width: 24px; padding: 3px 0; text-align: center; background: #FFC93C; font-weight: 600; }
+#poignees { position: absolute; inset: 0; pointer-events: none; }
+.scene button { background: rgba(255, 255, 255, .94); color: #222420; border-color: rgba(34, 36, 32, .14); }
+.scene button.plein, .scene button[aria-pressed="true"], .scene button.noir { background: #FFC93C; border-color: #FFC93C; }
+/* Une cote : l'étiquette est petite, la zone à toucher garde 48 px. */
+.scene .poignee { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; touch-action: none; min-height: 48px; padding: 0 4px; border: 0; background: none; font-size: 14px; white-space: nowrap; cursor: grab; }
+.poignee::before { content: ""; position: absolute; z-index: -1; inset: 7px 0; border-radius: 17px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(34, 36, 32, .3); }
+.poignee { isolation: isolate; }
+.poignee i { font-size: 13px; opacity: .55; }
+.poignee.piece::before, .poignee.actif::before { background: #FFC93C; }
+.scene-haut { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; pointer-events: none; }
+.outils-scene { display: flex; gap: 6px; pointer-events: auto; }
+.outils-scene button { flex-direction: column; gap: 1px; padding: 4px 6px; min-width: 52px; font-size: 11px; line-height: 1.2; }
+.outils-scene button i { font-size: 18px; }
+.outils-scene button:disabled { opacity: 1; color: rgba(34, 36, 32, .38); }
+.scene-bas { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+.scene-mot { position: absolute; left: 8px; right: 8px; bottom: 74px; margin: 0; text-align: center; pointer-events: none; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.scene-mot:empty { display: none; }
+.film-vite { position: absolute; left: 8px; top: 68px; display: inline-flex; align-items: center; gap: 2px; padding: 5px 10px 5px 8px; border-radius: 16px; background: rgba(255, 255, 255, .94); border: 1px solid #E3E1DA; color: #222420; font-size: 13px; font-weight: 600; pointer-events: none; }
+.film-vite[hidden] { display: none; }
+.film-vite i { font-size: 12px; margin-right: -5px; }
+.film-vite span { margin-left: 9px; }
+.scene-mot { width: fit-content; margin: 0 auto; padding: 5px 12px; border-radius: 16px; background: rgba(255, 255, 255, .92); }
+.scene.au-stylo .scene-mot { bottom: 132px; }
+/* Pendant qu'on annote, seuls « Annoter » et « Agrandir » restent sur l'image. */
+.scene.au-stylo .outils-scene:not(.droite), .scene.au-stylo #sTester, .scene.au-stylo #sDecor, .scene.au-stylo #sPortes { display: none; }
+.scene.au-stylo .outils-scene.droite { margin-left: auto; }
+.glissiere, .lecteur { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 12px; border-radius: 10px; background: rgba(255, 255, 255, .92); font-size: 13px; font-weight: 600; }
+.lecteur { padding: 2px 6px; gap: 4px; }
+.lecteur button { padding: 4px; font-size: 16px; }
+.lecteur button:not(.plein) { background: none; border-color: transparent; }
+#fVite { font-size: 14px; }
+.scene input[type=range] { flex: 1; min-width: 0; width: 100%; height: 48px; margin: 0; accent-color: #222420; touch-action: pan-y; }
+.piste { position: relative; flex: 1; min-width: 0; display: flex; }
+#fMarques { position: absolute; left: 8px; right: 8px; top: 31px; height: 5px; pointer-events: none; }
+#fMarques i { position: absolute; width: 2px; height: 5px; background: #5E6058; }
+.scene-legende { margin: 0 auto; width: fit-content; padding: 5px 12px; border-radius: 14px; background: rgba(255, 255, 255, .92); font-size: 13px; }
+.scene-legende:empty { display: none; }
+.scene-piece { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .96); font-size: 15px; }
+.scene-piece small { display: block; font-size: 13px; color: #5E6058; }
+.scene-piece .pastille { color: #222420; border-color: #5E6058; }
+.scene.piece-choisie #barreScene { display: none; }
+.chip-boutons { display: flex; gap: 6px; margin-left: auto; }
+.scene.charge::after { content: "La 3D arrive"; position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 5px 12px; border-radius: 14px; background: rgba(255, 255, 255, .92); font-size: 13px; }
+.saisie-cote { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(300px, calc(100% - 24px)); padding: 14px; border-radius: 12px; background: var(--surface); color: var(--texte); box-shadow: 0 6px 24px rgba(0, 0, 0, .3); }
+.saisie-cote b small { display: block; font-weight: 400; font-size: 13px; color: var(--texte2); }
+.saisie-cote > div { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.saisie-cote > div:last-child button { flex: 1; }
+.scene .saisie-cote button:not(.plein) { background: var(--surface); color: var(--texte); border-color: var(--champ); }
+.saisie-cote input { flex: 1; min-width: 0; min-height: 48px; font: inherit; font-size: 18px; text-align: right; color: var(--texte); background: var(--surface); border: 1px solid var(--champ); border-radius: 8px; padding: 6px 8px; }
+
+.onglets-atelier { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; padding: 4px; border-radius: 10px; background: var(--doux); }
+.onglets-atelier button { flex: 1 1 auto; min-width: min-content; padding: 6px 4px; border-color: transparent; background: none; font-size: 15px; }
+.onglets-atelier button[aria-selected="true"] { background: var(--accent); color: var(--sur-accent); font-weight: 700; }
+/* En testant, l'image reste en vue pendant qu'on change le poids. */
+.studio[data-mode="tester"] { position: sticky; top: 65px; z-index: 5; padding: 6px 0; background: var(--fond); }
+.studio[data-mode="tester"] .scene { height: 38vh; height: 38svh; min-height: 230px; }
+.studio.plein-ecran { position: fixed; inset: 0; z-index: 40; margin: 0; padding: 0 0 8px; display: flex; flex-direction: column; background: var(--fond); }
+.studio.plein-ecran .scene { flex: 1; height: auto; min-height: 0; max-height: none; margin: 0; border-radius: 0; }
+.studio.plein-ecran .onglets-atelier { margin: 8px 8px 0; }
+html.avec-studio, html.avec-studio body { overflow: hidden; }
+
+.titre-rapide { margin: 10px 0 6px; font-size: 14px; font-weight: 700; }
+.matieres { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; }
+.matieres button { flex: none; gap: 8px; border-color: var(--trait); white-space: nowrap; }
+.matieres button i { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(34, 36, 32, .25); }
+.matieres button[aria-pressed="true"] { border: 2px solid var(--texte); }
+
+.verdict { margin: 14px 0; padding: 12px 14px; border-radius: 10px; border-left: 5px solid var(--champ); background: var(--surface); }
+.verdict > b { font-size: 18px; } .verdict p { margin: 2px 0 0; }
+.verdict.bien { border-color: #3E8A5C; } .verdict.plie { border-color: #E09A10; } .verdict.trop { border-color: var(--alerte); background: var(--alerte-fond); }
+.solutions, .elements { display: grid; gap: 8px; }
+.solution, .element { padding: 12px 14px; border: 1px solid var(--trait); border-radius: 10px; background: var(--surface); }
+.solution p, .element p { margin: 4px 0; font-size: 15px; }
+.solution .gain { color: var(--texte2); } .solution .gain strong { color: var(--texte); }
+.element .note { font-size: 14px; }
+.tete-element { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.tete-element b { flex: 1 1 auto; font-size: 16px; }
+.etat-charge { padding: 3px 10px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #FFFFFF; background: #35654F; }
+.etat-charge.plie { background: #F0B030; color: #222420; } .etat-charge.trop { background: #A33A22; }
+.reglage-kg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0; }
+.reglage-kg button { font-size: 20px; } .reglage-kg b { min-width: 4.2em; text-align: center; font-size: 18px; } .reglage-kg small { color: var(--texte2); }
+.jauge { position: relative; display: flex; height: 8px; margin: 10px 0; border-radius: 4px; overflow: visible; background: #C8402C; }
+.jauge .droit { background: #4E9A6B; border-radius: 4px 0 0 4px; } .jauge .plie { background: #F0A818; }
+.jauge i { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--texte); box-shadow: 0 0 0 2px var(--surface); }
+.fort { font-weight: 700; }
+.hypotheses { margin: 16px 0; } .hypotheses summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.charges { margin-top: 10px; }
+
+.etape-film { padding: 12px 14px; border: 1px solid var(--trait); border-radius: 10px; background: var(--surface); }
+.etape-film:empty { display: none; }
+.vers-guide { margin: 14px 0 0; } .vers-guide button { width: 100%; } .vers-guide span { display: block; margin-top: 6px; color: var(--texte2); font-size: 14px; }
+.etape-film > small { color: var(--texte2); font-size: 13px; } .etape-film > b { display: block; font-size: 18px; }
+.etape-film p { margin: 6px 0 0; }
+.besoins { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.besoin { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px; background: var(--doux); font-size: 14px; font-weight: 600; }
+.besoin.outil { background: none; border: 1px solid var(--champ); }
+#etapes button { margin: 0 0 6px; }
+@media (min-width: 900px) and (min-height: 700px) { .scene { height: 62vh; } }
+.outils-scene { flex-wrap: wrap; } .outils-scene.droite { justify-content: flex-end; }
+#partie-tester > h2:first-child { margin-top: 18px; }
+/* Très petit écran : les boutons de l'image gardent leur dessin, leur nom reste lu à voix haute. */
+@media (max-width: 350px) { .outils-scene, .scene-haut { gap: 4px; } .outils-scene button { min-width: 46px; } .outils-scene button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* ---- notes, croquis au stylo, comparaison, objet à ranger (1.48) */
+#marques { position: absolute; inset: 0; pointer-events: none; }
+.scene .marque { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; min-width: 34px; min-height: 34px; padding: 0 6px; border: 0; border-radius: 17px; background: #FFC93C; color: #222420; box-shadow: 0 1px 4px rgba(34, 36, 32, .35); font-size: 14px; gap: 2px; }
+.scene .marque::after { content: ""; position: absolute; inset: -7px; }
+.scene .marque i { font-size: 16px; }
+#croquis { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: none; }
+#croquis polyline { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.scene.au-stylo #croquis { pointer-events: auto; cursor: crosshair; }
+.outils-stylo, .comparaison { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, .96); pointer-events: auto; }
+.outils-stylo .encres { display: flex; gap: 2px; margin-right: auto; }
+.scene .outils-stylo .outil-stylo { min-height: 44px; min-width: 44px; padding: 4px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; line-height: 1.2; }
+.scene .outils-stylo .outil-stylo[aria-pressed="true"] { background: #FFC93C; border-color: #FFC93C; color: #222420; }
+.outils-stylo .rang-stylo { flex: 1 1 100%; display: flex; gap: 6px; }
+.outils-stylo .rang-stylo button { flex: 1 1 auto; white-space: nowrap; }
+.scene .encre { width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; border: 0; background: none; position: relative; }
+.scene .encre::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--encre); box-shadow: 0 0 0 1px rgba(34, 36, 32, .35); }
+.scene .encre[aria-pressed="true"]::before { inset: 5px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #222420; }
+.outils-stylo .legende-croquis { flex: 1 1 120px; font-size: 14px; color: #222420; }
+.comparaison button[data-v="avant"], .comparaison button[data-v="apres"] { flex: 1 1 96px; }
+.scene .comparaison button[aria-pressed="true"] { background: #222420; color: #fff; border-color: #222420; }
+.saisie-note textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; min-height: 84px; font: inherit; font-size: 16px; color: var(--texte); background: var(--surface); border: 1px solid var(--champ); border-radius: 8px; padding: 8px; resize: none; }
+.scene-piece .chip-note { flex: 1 1 100%; order: 3; margin: 0; font-size: 14px; color: #222420; }
+.scene-piece .chip-note i { font-size: 13px; opacity: .6; }
+.astuce.ta-note { border-color: #FFC93C; }
+.actions-face.objets button { flex: 1 1 auto; }
+.saisie-objet .trois-cotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.saisie-objet .trois-cotes label { display: grid; gap: 4px; font-size: 14px; }
+.saisie-objet .trois-cotes input { min-height: 48px; min-width: 0; width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; text-align: right; color: var(--texte); background: var(--surface); border: 1px solid var(--champ); border-radius: 8px; padding: 6px 8px; }
+.saisie-objet .case { display: flex; align-items: center; gap: 8px; margin: 8px 0 10px; min-height: 44px; }
+.saisie-objet .choisir-fichier { display: inline-flex; align-items: center; min-height: 48px; cursor: pointer; }
+

@@ -1,0 +1,105 @@
+// Film du tutoriel « Déboucher des WC ». Langage : docs/films-tutoriels.md.
+Film.definir("deboucher-wc", {
+  titre: "Déboucher des WC",
+  lieu: { sorte: "piece", sur: "sol", mur: "mur|#E6E9E6", sol: "carrelage|#C9C4BA" },
+  elements: {
+    // Les WC, abattant relevé contre le réservoir : l'intérieur de la cuvette et son eau, du plus bas au plus haut niveau.
+    wc: { f: "objet", b: "pack_wc", en: [0, 662] },
+    abattant: { f: "disque", sur: "mur", en: [-18, 636, 214], d: 362, ep: 16, mat: "plastique|#F3F3F0" },
+    cuvette: { f: "zone", rond: true, net: true, fait: true, en: [-18, 548, 452], l: 250, h: 320, mat: "ceramique|#DDDDD6" },
+    fond: { f: "zone", rond: true, net: true, fait: true, en: [-18, 540, 453], l: 120, h: 160, mat: "laque|#8FA6AB" },
+    eau: { f: "zone", rond: true, net: true, fait: true, en: [-18, 546, 454], l: 196, h: 262, mat: "laque|#8FA6AB" },
+    eau_haute: { f: "zone", rond: true, net: true, fait: true, en: [-18, 548, 455], l: 240, h: 310, mat: "laque|#8FA6AB" },
+    rincage: { f: "zone", rond: true, net: true, en: [-18, 546, 456], l: 196, h: 262, mat: "laque|#A9C0C6" },
+    // Le matériel, par terre de part et d'autre.
+    serpilliere: { f: "objet", b: "serpilliere", ech: 0.8, en: [0, 60] },
+    seau: { f: "objet", b: "seau", la: true, en: [-440, 620] },
+    seau_verse: { f: "objet", b: "seau", cache: true, tourne: [0, 100, 0], en: [-200, 548, 475] },
+    recipient: { f: "objet", b: "recipient", k: 0, en: [-300, 400] },
+    gant_g: { f: "objet", b: "gants_jetables", k: 0, en: [-640, 180] },
+    gant_d: { f: "objet", b: "gants_jetables", k: 1, en: [-470, 120] },
+    lunettes: { f: "objet", b: "lunettes", en: [-560, 380] },
+    ventouse_sol: { f: "objet", b: "ventouse", en: [520, 240] },
+    furet_sol: { f: "objet", b: "furet", en: [520, 620] },
+    furet: { f: "objet", b: "furet", tourne: [0, 0, 180], en: [-185, 288, 445] },
+    spray: { f: "objet", b: "spray_desinfectant", en: [380, 880] }
+  },
+  etapes: [
+    { titre: "Vérifier qu'aucun produit n'a été versé", gestes: [
+      { g: "cadre", vers: [0, 450, 380], large: 1900 },
+      { g: "dit", dit: "Demande à chaque personne du foyer si un produit a été versé.", duree: 4 },
+      { g: "poser", quoi: "serpilliere", de: [0, -300, 0], duree: 2 },
+      { g: "cadre", vers: [-18, 548, 452], large: 800, el: 50 },
+      { g: "dit", dit: "Produit versé, ou tu ne sais pas : ne verse rien, ne pompe pas, ne passe pas le furet.", duree: 5 },
+      { g: "attendre", duree: 4, dit: "Appelle un plombier et dis-lui quel produit a été versé." }
+    ] },
+    { titre: "Baisser le niveau", gestes: [
+      { g: "cadre", vers: [-210, 520, 330], large: 980, el: 46 },
+      { g: "retirer", quoi: ["gant_g", "gant_d"], vers: [0, -160, 260], duree: 2.6 },
+      { g: "changer", quoi: "recipient", pos: [282, 148, 395], duree: 2.2, dit: "Retire de l'eau si la cuvette est presque pleine." },
+      { g: "attendre", duree: 2.6 },
+      { g: "changer", quoi: "recipient", pos: [-140, 220, 330], duree: 2 },
+      { g: "changer", quoi: "recipient", pos: [282, 148, 395], duree: 2 },
+      { g: "changer", quoi: "recipient", pos: [-140, 220, 330], duree: 2 },
+      { g: "changer", quoi: "eau_haute", alpha: 0, duree: 1.5 },
+      { g: "changer", quoi: "recipient", pos: [0, 0, 0], duree: 1.8 },
+      { g: "cadre", vers: [-18, 548, 452], large: 700, el: 52 },
+      { g: "attendre", duree: 8, dit: "Garde-en assez pour couvrir la ventouse." }
+    ] },
+    { titre: "Ventouser", gestes: [
+      { g: "cadre", vers: [0, 400, 300], large: 1250, el: 44 },
+      { g: "retirer", quoi: "lunettes", vers: [0, -160, 300], duree: 1.6, dit: "Mets tes lunettes, puis place la cloche bien au fond, immergée." },
+      { g: "retirer", quoi: "ventouse_sol", vers: [-200, 0, 300], duree: 1.2 },
+      { g: "cadre", vers: [-18, 548, 520], large: 800, el: 40 },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 430], duree: 1.2, garde: true },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 385], duree: 2, garde: true, dit: "Enfonce doucement la première fois pour chasser l'air." },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 440], duree: 0.3, garde: true, dit: "Puis de grands coups réguliers, une vingtaine." },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 385], duree: 0.3, garde: true },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 440], duree: 0.3, garde: true },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 385], duree: 0.3, garde: true },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 440], duree: 0.3, garde: true },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 385], duree: 0.3, garde: true },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 440], duree: 0.3, garde: true },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 385], duree: 0.3, garde: true },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 440], duree: 0.3, garde: true },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 385], duree: 0.3, garde: true },
+      { g: "tenir", avec: "ventouse", en: [-18, 546, 480], duree: 3, lent: false, dit: "Après une vingtaine de coups, rien : le bouchon est coincé dans le coude. Passe au furet." },
+      { g: "attendre", duree: 0.2 },
+      { g: "cadre", vers: [150, 420, 300], large: 1200, el: 44 },
+      { g: "poser", quoi: "ventouse_sol", de: [-200, 0, 300], duree: 1.4 }
+    ] },
+    { titre: "Passer le furet", gestes: [
+      { g: "cadre", vers: [100, 480, 300], large: 1400, el: 44 },
+      { g: "retirer", quoi: "furet_sol", vers: [-300, -100, 400], duree: 1.4 },
+      { g: "cadre", vers: [-80, 480, 500], large: 800, el: 40 },
+      { g: "poser", quoi: "furet", de: [-120, -160, 160], duree: 2.2, dit: "Engage la tête du furet au fond de la cuvette." },
+      { g: "changer", quoi: "furet", depl: [10, 14, -12], duree: 1.8, dit: "Tourne en poussant doucement ; si ça bute, recule un peu et tourne." },
+      { g: "changer", quoi: "furet", depl: [-6, -8, 8], duree: 1.2 },
+      { g: "changer", quoi: "furet", depl: [10, 14, -12], duree: 1.8 },
+      { g: "changer", quoi: "furet", depl: [-6, -8, 8], duree: 1.2 },
+      { g: "changer", quoi: "furet", depl: [10, 14, -12], duree: 1.8, dit: "Quand tu sens le bouchon, tourne pour l'accrocher ou le percer, puis retire." },
+      { g: "retirer", quoi: "furet", vers: [-120, -180, 220], duree: 2.2 },
+      { g: "changer", quoi: "eau", alpha: 0, duree: 1.6 },
+      { g: "cadre", vers: [100, 480, 300], large: 1400, el: 44 },
+      { g: "poser", quoi: "furet_sol", de: [-300, -100, 400], duree: 1.4 }
+    ] },
+    { titre: "Rincer et vérifier", gestes: [
+      { g: "cadre", vers: [-150, 520, 420], large: 1150, el: 40 },
+      { g: "changer", quoi: "seau", pos: [240, -72, 480], duree: 2.4, dit: "Verse un seau d'eau d'un coup." },
+      { g: "retirer", quoi: "seau", vers: [0, 0, 0], duree: 0.05 },
+      { g: "montrer", quoi: "seau_verse", de: [0, 0, 0], duree: 0.05 },
+      { g: "poser", quoi: "rincage", duree: 0.6 },
+      { g: "changer", quoi: "rincage", alpha: 0, duree: 2 },
+      { g: "retirer", quoi: "seau_verse", vers: [0, 0, 0], duree: 0.05 },
+      { g: "poser", quoi: "seau", de: [240, -72, 480], duree: 2 },
+      { g: "cadre", vers: [27, 880, 800], large: 460, el: 58 },
+      { g: "dit", dit: "Si tout part, tire la chasse.", duree: 3 },
+      { g: "cadre", vers: [0, 230, 60], large: 1000, el: 46 },
+      { g: "attendre", duree: 3, dit: "Regarde le sol au pied de la cuvette." },
+      { g: "cadre", vers: [470, 430, 150], large: 950, el: 46 },
+      { g: "changer", quoi: "spray", pos: [-50, -680, 230], duree: 2, dit: "Désinfecte les outils." },
+      { g: "changer", quoi: "spray", pos: [90, -240, 280], duree: 1.6 },
+      { g: "changer", quoi: "spray", pos: [0, 0, 0], duree: 1.8 }
+    ] }
+  ]
+});

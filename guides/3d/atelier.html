@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Mon projet en 3D</title>
+<link rel="stylesheet" href="../couleurs.css">
+<link rel="stylesheet" href="../polices.css">
+<style>
+  /* L'image en haut, rien dessus ; les commandes dans une barre en dessous. Ce qui sert peu est derrière « Réglages ». */
+  html, body { margin: 0; height: 100%; background: var(--fond); color: var(--texte); font-family: Manrope, system-ui, Roboto, sans-serif; overflow: hidden; }
+  body { display: flex; flex-direction: column; gap: 8px; }
+  button { font: inherit; font-size: 14px; font-weight: 600; color: inherit; margin: 0; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible { outline: 2px solid var(--texte); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .scene { position: relative; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; background: #E9E6DE; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  .barre { flex: none; display: flex; gap: 8px; }
+  .choix { flex: 1; display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--doux); }
+  .choix button { flex: 1 1 auto; min-width: 48px; min-height: 48px; padding: 4px 6px; border: none; background: none; border-radius: 9px; white-space: nowrap; }
+  .choix button[aria-pressed="true"] { background: #FFEDC2; color: #222420; box-shadow: inset 0 0 0 1px #C99A1E; }
+  .choix span { flex: 2 1 auto; align-self: center; text-align: center; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  #regler { flex: none; width: 54px; border: 1px solid var(--champ); border-radius: 12px; background: var(--surface); }
+  #regler i { font-size: 20px; }
+  #regler[aria-expanded="true"] { background: #FFEDC2; border-color: #C99A1E; color: #222420; }
+  /* Dans un chantier, la page s'allonge et les réglages viennent sous la barre : on voit ce qu'on change. Ailleurs, ils passent devant l'image. */
+  .feuille { position: fixed; left: 0; right: 0; bottom: 64px; max-height: calc(100% - 64px); overflow-y: auto; box-sizing: border-box; padding: 6px 12px; background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; }
+  .allonge .feuille { position: static; flex: none; max-height: none; }
+  .feuille > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; padding: 3px 0; font-size: 14px; }
+  .feuille .choix { flex: none; padding: 2px; }
+  .feuille .choix button { min-height: 44px; padding: 4px 10px; font-size: 13.5px; }
+  .piece { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 12px; background: var(--surface); border-radius: 12px; box-shadow: 0 1px 5px rgba(34, 36, 32, .18); }
+  .piece div { flex: 1; font-size: 14px; line-height: 1.3; }
+  .piece b { font-weight: 700; }
+  .piece small { display: block; color: var(--texte2); font-size: 13px; }
+  .piece button { flex: none; width: 48px; height: 48px; border: none; background: none; }
+  .sans { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; margin: 0; padding: 32px; text-align: center; color: #222420; }
+  .attente { inset: auto auto 10px 10px; padding: 7px 12px; border-radius: 10px; background: var(--surface); color: var(--texte2); font-size: 14px; pointer-events: none; }
+</style>
+</head>
+<body>
+<!-- Un projet sur mesure (atelier.js), passé dans l'adresse : atelier.html#<projet en JSON>, ou lu dans l'atelier (?id=<projet>&etape=<n>, Atelier.demande). C'est la vue « Ton meuble en 3D »
+     d'un chantier (Chantiers.kt), et la photo de couverture d'un projet (?miniature=1). Toucher une pièce dit son nom et ses cotes. -->
+<div class="scene">
+  <canvas id="toile"></canvas>
+  <div class="piece" id="piece" aria-live="polite" hidden><div id="quoi"></div><button type="button" id="lacher" aria-label="Fermer"><i class=pic-fermer></i></button></div>
+  <p class="sans" id="sans">Ce téléphone n'affiche pas la 3D (WebGL).</p>
+  <p class="sans attente" id="attente" style="display:flex">Je prépare la 3D…</p>
+</div>
+<div class="barre">
+  <div class="choix" id="vues"><button type="button" data-v="fini" aria-pressed="true">Fini</button><button type="button" data-v="eclate" aria-pressed="false">Éclaté</button><button type="button" data-v="montage" aria-pressed="false">Montage</button></div>
+  <div class="choix" id="pas" hidden><button type="button" data-v="moins" aria-label="Étape précédente"><i class=pic-retour></i></button><span id="etape" aria-live="polite"></span><button type="button" data-v="plus" aria-label="Étape suivante"><i class=pic-suivant></i></button><button type="button" data-v="fini">Fini</button></div>
+  <button type="button" id="regler" aria-label="Réglages de la vue" aria-expanded="false" aria-controls="feuille"><i class=pic-reglages></i></button>
+</div>
+<div class="feuille" id="feuille" hidden>
+  <div><span>Décor</span><div class="choix" id="decors"></div></div>
+  <div id="l-portes"><span>Portes et tiroirs</span><div class="choix"><button type="button" data-portes="0" aria-pressed="true">Fermés</button><button type="button" data-portes="1" aria-pressed="false">Ouverts</button></div></div>
+  <div id="l-objets"><span>Objets autour</span><div class="choix"><button type="button" data-objets="1" aria-pressed="true">Avec</button><button type="button" data-objets="0" aria-pressed="false">Sans</button></div></div>
+  <div><span>Qualité</span><div class="choix" id="qualites"></div></div>
+</div>
+<script src="moteur/three.js"></script>
+<script src="moteur/aplomb3d.js"></script>
+<script src="moteur/modeles.js"></script>
+<script src="moteur/meubles.js"></script>
+<script src="moteur/rebonds.js"></script>
+<script src="moteur/piece.js"></script>
+<script src="mobilier.js"></script>
+<script src="moteur/atelier3d.js"></script>
+<script src="biblio/biblio.js"></script>
+<script src="moteur/univers.js"></script>
+<script src="moteur/decor.js"></script>
+<script src="../atelier.js"></script>
+<script>
+  (function () {
+    var q0 = new URLSearchParams(location.search), pr = null; try { pr = location.hash.length > 1 ? JSON.parse(decodeURIComponent(location.hash.slice(1))) : Atelier.demande(q0); } catch (e) { }
+    var sans = document.getElementById("sans"), A = Atelier;
+    function finAttente() { document.getElementById("attente").style.display = "none"; }
+    if (!pr) { sans.textContent = "Projet introuvable."; sans.style.display = "flex"; finAttente(); return; }
+    var R = A.calculer(pr), M = A.modele3D(R, { decors: true });
+    var mini = /[?&]miniature=1/.test(location.search); M.projet = R; M.miniature = mini;   // le décor du projet (decor.js) en a besoin
+    // La miniature sert de couverture au chantier : le meuble entier dans son décor, pas un plan serré.
+    var sc = document.querySelector(".scene"); if (!mini) M.camera.d *= Math.max(1, 0.6 * sc.clientHeight / sc.clientWidth);   // écran en hauteur : on recule pour tout voir
+    var V = window.Aplomb3D && Aplomb3D.Projet ? Aplomb3D.Projet.ouvrir(document.getElementById("toile"), M) : null;
+    if (!V) { sans.style.display = "flex"; finAttente(); return; }
+    window.V3D = V;
+    V.premiere(finAttente);
+    // Mode miniature (atelier.js, miniature) : pas de boutons, une photo envoyée à la page qui l'a demandée.
+    if (mini) {
+      document.querySelector(".barre").hidden = true;
+      document.getElementById("attente").style.display = "none";
+      V.charge(function () {   // la photo part quand les matières et la plante sont chargées
+        var url = ""; try { url = V.photo(800, 600); } catch (e) { }
+        try { window.parent.postMessage({ atelier: "miniature", id: pr.id, url: url }, "*"); } catch (e) { }
+      }, 9000);
+      return;
+    }
+    // Dans un chantier, l'appli peut demander l'aperçu qui manque (projet jamais réenregistré depuis la 0.54).
+    try { if (window.AplombApercu && window.AplombApercu.manque(pr.id)) V.charge(function () { window.AplombApercu.photo(pr.id, V.photo(800, 600)); }, 9000); } catch (e) { }
+    var max = 0; R.pieces.forEach(function (q) { max = Math.max(max, q.etape); });
+    function un(id) { return document.getElementById(id); }
+    function appuye(liste, oui) { liste.forEach(function (b) { b.setAttribute("aria-pressed", oui(b) ? "true" : "false"); }); }
+    function tous(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+    // La vue : le meuble fini, ses pièces écartées, ou le montage étape par étape (la barre devient alors « précédente / suivante »).
+    var FINI = 99, ECLATE = 100, n = FINI, ouvertes = false, choisie = -1, zd = un("decors");
+    function montrer(k) {
+      if (ouvertes && k !== FINI) ouvrir(false);
+      n = k; V.etape(k);
+      un("vues").hidden = k <= max; un("pas").hidden = k > max;
+      appuye(tous("#vues button"), function (b) { return b.dataset.v === (k === ECLATE ? "eclate" : "fini"); });
+      un("etape").textContent = "Étape " + k + " sur " + max;
+      if (choisie >= 0) lacher();
+    }
+    tous("[data-v]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.dataset.v; if (!hote) regler(false);
+        montrer(v === "fini" ? FINI : v === "eclate" ? ECLATE : v === "montage" ? 1 : v === "plus" ? (n >= max ? FINI : n + 1) : Math.max(1, n - 1));
+      });
+    });
+    // Les réglages : décor, portes, objets, qualité de l'image.
+    var hote = window.AplombApercu && typeof window.AplombApercu.allonger === "function" ? window.AplombApercu : null;
+    if (hote) document.body.classList.add("allonge");
+    function regler(oui) {
+      var f = un("feuille"); if (f.hidden !== oui) return;
+      // L'image garde sa taille pendant que la page s'allonge ou se raccourcit.
+      if (hote && oui) { sc.style.height = sc.clientHeight + "px"; sc.style.flex = "none"; }
+      f.hidden = !oui; un("regler").setAttribute("aria-expanded", oui ? "true" : "false");
+      if (hote) hote.allonger(oui ? f.offsetHeight + 8 : 0);
+      if (oui && choisie >= 0) lacher();
+    }
+    window.addEventListener("resize", function () { if (un("feuille").hidden) { sc.style.flex = ""; sc.style.height = ""; } });
+    un("regler").addEventListener("click", function () { regler(un("feuille").hidden); });
+    zd.innerHTML = (M.decors || []).map(function (d) { return '<button type="button" data-decor="' + d.nom + '" aria-pressed="' + (d.nom === M.decor) + '">' + d.titre + "</button>"; }).join("");
+    zd.parentNode.hidden = (M.decors || []).length < 2;
+    un("qualites").innerHTML = V.niveaux().map(function (q, i) { return '<button type="button" data-qualite="' + i + '">' + q + "</button>"; }).join("");
+    function majOptions() {
+      un("l-portes").hidden = !V.aDesPortes(); un("l-objets").hidden = !V.aDesObjets();
+      appuye(tous("[data-qualite]"), function (b) { return +b.dataset.qualite === V.qualite(); });
+    }
+    function ouvrir(oui) { ouvertes = oui; V.portes(oui); appuye(tous("[data-portes]"), function (b) { return (b.dataset.portes === "1") === oui; }); }
+    tous("[data-decor]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = M.decors.filter(function (x) { return x.nom === b.dataset.decor; })[0];
+        V.decor(d.nom, d); majOptions(); appuye(tous("[data-decor]"), function (x) { return x === b; });
+      });
+    });
+    tous("[data-portes]").forEach(function (b) { b.addEventListener("click", function () { var oui = b.dataset.portes === "1"; if (oui && n !== FINI) montrer(FINI); ouvrir(oui); }); });
+    tous("[data-objets]").forEach(function (b) { b.addEventListener("click", function () { V.objets(b.dataset.objets === "1"); appuye(tous("[data-objets]"), function (x) { return x === b; }); }); });
+    tous("[data-qualite]").forEach(function (b) { b.addEventListener("click", function () { V.qualite(+b.dataset.qualite); majOptions(); }); });
+    V.quandQualite(majOptions);
+    majOptions();
+    // La pièce sous le doigt : le premier triangle touché par le rayon (Möller-Trumbore), en millimètres.
+    function touche(ray) {
+      var o = [ray.o[0] * 1000, ray.o[1] * 1000, ray.o[2] * 1000], d = ray.d, best = 1e18, qui = -1;
+      R.pieces.forEach(function (q, i) {
+        if (n <= 99 && q.etape > n) return;
+        var mm = A.maille(q, n === 100 ? q.ex : [0, 0, 0]);
+        mm.faces.forEach(function (f) {
+          f.tris.forEach(function (t) {
+            var e1 = [t[1][0] - t[0][0], t[1][1] - t[0][1], t[1][2] - t[0][2]], e2 = [t[2][0] - t[0][0], t[2][1] - t[0][1], t[2][2] - t[0][2]];
+            var p = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]], det = e1[0] * p[0] + e1[1] * p[1] + e1[2] * p[2];
+            if (Math.abs(det) < 1e-9) return;
+            var s = [o[0] - t[0][0], o[1] - t[0][1], o[2] - t[0][2]], u = (s[0] * p[0] + s[1] * p[1] + s[2] * p[2]) / det; if (u < 0 || u > 1) return;
+            var qv = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]], v = (d[0] * qv[0] + d[1] * qv[1] + d[2] * qv[2]) / det; if (v < 0 || u + v > 1) return;
+            var tt = (e2[0] * qv[0] + e2[1] * qv[1] + e2[2] * qv[2]) / det;
+            if (tt > 0 && tt < best) { best = tt; qui = i; }
+          });
+        });
+      });
+      return qui;
+    }
+    function lacher() { choisie = -1; V.surligner(-1); un("piece").hidden = true; }
+    V.toucher(function (ray) {
+      if (!ray) return;
+      if (!hote && !un("feuille").hidden) { regler(false); return; }
+      choisie = touche(ray);
+      if (choisie < 0) { lacher(); return; }
+      V.surligner(choisie);
+      var q = R.pieces[choisie], c = A.cotes(q), Mq = A.MAT[q.mat];
+      un("quoi").innerHTML = "<b>" + (q.rep ? q.rep + " · " : "") + A.echapper(q.nom) + "</b><small>" +
+        (Mq.type === "barre" ? A.cm(c[0]) : A.fmt(c[0] / 10) + " × " + A.fmt(c[1] / 10) + " cm") + " · " + A.echapper(Mq.court) + "</small>";
+      un("piece").hidden = false;
+    });
+    un("lacher").addEventListener("click", lacher);
+    // Ouverte depuis le guide complet (guide-meuble.js) : le meuble tel qu'il est à cette étape.
+    var pasVoulu = +q0.get("etape"); if (pasVoulu >= 1 && pasVoulu <= max) montrer(pasVoulu);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Contrôle d'un film</title>
+</head>
+<body>
+<!-- Page sans rien à voir : l'appli y fait contrôler le film qu'un artisan IA vient d'écrire pour un tutoriel sur mesure
+     (SurMesure.kt, preparerFilm). Elle rend le scénario prêt à jouer, ou rien. -->
+<script src="film.js"></script>
+<script src="objets.js"></script>
+<script>
+(function () {
+  var pont = window.AplombFilmControle, rendu = "";
+  try {
+    var d = JSON.parse(pont.lire()), sc = Film.pourTutoriel(d.film, d.titres, d.titre, window.FILM_OBJETS);
+    if (sc) rendu = JSON.stringify(sc);
+  } catch (e) { rendu = ""; }
+  if (pont) pont.rendre(rendu);
+})();
+</script>
+</body>
+</html>

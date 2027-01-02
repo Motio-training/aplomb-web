@@ -1,0 +1,135 @@
+// Film du tutoriel « Décaper une ancienne peinture ». Langage : docs/films-tutoriels.md.
+Film.definir("decaper-peinture", {
+  titre: "Décaper une ancienne peinture",
+  lieu: { sorte: "piece", sur: "etabli", mur: "mur|#DCD3C2" },
+  elements: {
+    // Trois lames peintes sur l'établi, une par méthode : gel (au fond, avec ses moulures), chaleur (au milieu), ponçage (devant)
+    b1: { f: "boite", en: [-230, 215], l: 620, h: 190, ep: 27, mat: "chenefil|#B98A58" },
+    b2: { f: "boite", en: [-230, 0], l: 620, h: 190, ep: 27, mat: "chenefil|#B98A58" },
+    b3: { f: "boite", en: [-230, -215], l: 620, h: 190, ep: 27, mat: "chenefil|#B98A58" },
+    p1: { f: "zone", fait: true, net: true, en: [-230, 215, 27], l: 620, h: 190, ep: 0.4, mat: "laque|#8FB0AE" },
+    p2: { f: "zone", fait: true, net: true, en: [-230, 0, 27], l: 620, h: 190, ep: 0.4, mat: "laque|#8FB0AE" },
+    p3: { f: "zone", fait: true, net: true, en: [-230, -215, 27], l: 620, h: 190, ep: 0.4, mat: "laque|#8FB0AE" },
+    // Les moulures de la première lame : bois nu dessous, peinture dessus
+    m1: { f: "boite", en: [-230, 299, 27], l: 620, h: 20, ep: 9, r: 3, mat: "chenefil|#B98A58" },
+    m2: { f: "boite", en: [-230, 131, 27], l: 620, h: 20, ep: 9, r: 3, mat: "chenefil|#B98A58" },
+    mp1: { f: "boite", en: [-230, 299, 27], l: 620.6, h: 20.6, ep: 9.4, r: 3, mat: "laque|#8FB0AE" },
+    mp2: { f: "boite", en: [-230, 131, 27], l: 620.6, h: 20.6, ep: 9.4, r: 3, mat: "laque|#8FB0AE" },
+    // L'écaille : on y voit toutes les couches, jusqu'au bois
+    couche_a: { f: "zone", fait: true, rond: true, en: [-444, 212, 27], l: 84, h: 40, ep: 0.6, mat: "laque|#D9CDAA" },
+    couche_b: { f: "zone", fait: true, rond: true, en: [-436, 216, 27], l: 56, h: 22, ep: 0.8, mat: "laque|#A9765A" },
+    couche_c: { f: "zone", fait: true, rond: true, en: [-428, 218, 27], l: 32, h: 12, ep: 1, mat: "chenefil|#B98A58" },
+    // Le gel, la peinture qui se ride, le bois qui reparaît sous l'outil
+    gel: { f: "zone", en: [-230, 215, 27], l: 590, h: 146, ep: 1.6, mat: "laque|#E6E8B4" },
+    ride: { f: "zone", en: [-230, 215, 27], l: 590, h: 146, ep: 1.9, mat: "enduit|#A9BC9C" },
+    coin: { f: "zone", en: [22, 240, 27], l: 80, h: 70, ep: 2.2, mat: "chenefil|#B98A58" },
+    nu1: { f: "zone", en: [-230, 215, 27], l: 606, h: 150, ep: 2.5, mat: "chenefil|#B98A58" },
+    humide: { f: "zone", en: [-230, 215, 27], l: 606, h: 150, ep: 2.8, mat: "chenefil|#8F6239" },
+    chaud_a: { f: "zone", en: [-385, 0, 82], l: 260, h: 150, ep: -54, mat: "enduit|#A5AB8E" },
+    nu2a: { f: "zone", en: [-385, 0, 27], l: 270, h: 172, ep: 1.6, mat: "chenefil|#B98A58" },
+    chaud_b: { f: "zone", en: [-85, 0, 82], l: 300, h: 150, ep: -54, mat: "enduit|#A5AB8E" },
+    nu2b: { f: "zone", en: [-92, 0, 27], l: 332, h: 172, ep: 1.6, mat: "chenefil|#B98A58" },
+    nu3: { f: "zone", en: [-230, -215, 27], l: 606, h: 172, ep: 1.6, mat: "chenefil|#B98A58" },
+    fin1: { f: "zone", en: [-230, 215, 27], l: 606, h: 150, ep: 3.4, mat: "chenefil|#CFA573" },
+    fin2: { f: "zone", en: [-230, 0, 27], l: 606, h: 172, ep: 3.4, mat: "chenefil|#CFA573" },
+    fin3: { f: "zone", en: [-230, -215, 27], l: 606, h: 172, ep: 3.4, mat: "chenefil|#CFA573" },
+    // Le matériel, sur l'établi à droite des lames
+    batonnet: { f: "objet", b: "test_plomb", k: 0, en: [-430, 217, 28.4], ancre: [0, 0.5, 0], tourne: [0, -24, 0] },
+    flacon: { f: "objet", b: "test_plomb", k: 2, en: [-440, 325] },
+    pot_gel: { f: "objet", b: "pot_decapant", en: [260, 270], la: true },
+    laine: { f: "objet", b: "laine_acier", en: [330, 30], ech: 0.8 },
+    decapeur_pose: { f: "objet", b: "decapeur_thermique", en: [480, 190] },
+    feuille1: { f: "boite", en: [250, -225], l: 230, h: 115, ep: 1, a: 8, mat: "enduit|#8E4632" },
+    feuille2: { f: "boite", en: [262, -218, 1], l: 230, h: 115, ep: 1, a: -5, mat: "enduit|#96503A" },
+    feuille3: { f: "boite", en: [256, -222, 2], l: 230, h: 115, ep: 1, a: 1, mat: "enduit|#8E4632" },
+    lunettes: { f: "objet", b: "lunettes", en: [520, -40] },
+    gants: { f: "objet", b: "gants", en: [610, -220], ech: 0.7 },
+    // Au sol : la bâche qui reçoit les écailles, l'aspirateur, le seau
+    bache: { f: "objet", b: "bache", sur: "sol", en: [-150, -520], ech: 1.3 },
+    e1: { f: "boite", sur: "sol", en: [-420, -360, 26], l: 46, h: 22, ep: 2, a: 20, mat: "laque|#8FB0AE" },
+    e2: { f: "boite", sur: "sol", en: [-300, -500, 26], l: 34, h: 26, ep: 2, a: -35, mat: "laque|#8FB0AE" },
+    e3: { f: "boite", sur: "sol", en: [-120, -380, 26], l: 52, h: 18, ep: 2, a: 70, mat: "laque|#E4D8B4" },
+    e4: { f: "boite", sur: "sol", en: [-40, -540, 26], l: 40, h: 24, ep: 2, a: 5, mat: "laque|#8FB0AE" },
+    e5: { f: "boite", sur: "sol", en: [-230, -640, 26], l: 44, h: 20, ep: 2, a: -60, mat: "laque|#8FB0AE" },
+    seau: { f: "objet", b: "seau", sur: "sol", en: [-1050, -150] },
+    aspirateur: { f: "objet", b: "aspirateur_main", sur: "sol", en: [1250, -250] },
+    sol_mouille: { f: "zone", sur: "sol", en: [-150, -480], l: 1040, h: 600, ep: 0.6, rond: true, opacite: 0.35, mat: "laque|#5E3A1C" }
+  },
+  etapes: [
+    { titre: "Tester le plomb et choisir la méthode", gestes: [
+      { g: "cadre", vers: [40, 0, 30], large: 1350, el: 46 },
+      { g: "cadre", vers: [-400, 225, 30], large: 330, el: 44 },
+      { g: "poser", quoi: "batonnet", de: [90, -50, 100], duree: 2.2, dit: "Fais le test sur une écaille qui montre toutes les couches." },
+      { g: "attendre", duree: 1.6 },
+      { g: "retirer", quoi: "batonnet", vers: [120, -60, 120], duree: 1.4 },
+      { g: "cadre", vers: [110, 230, 50], large: 760, el: 46 },
+      { g: "tenir", avec: "pinceau", en: ["pot_gel", -60, 0, 95], duree: 1.6, dit: "Plomb : décapant en gel." },
+      { g: "cadre", vers: [-180, -90, 60], large: 760, el: 46 },
+      { g: "tenir", avec: "decapeur", en: [-230, 0, 85], incl: 62, duree: 2.2, dit: "Sans plomb : chaleur pour les couches épaisses, ponçage pour le plat." },
+      { g: "tenir", avec: "ponceuse", en: [-230, -215, 27.5], duree: 2.2 }
+    ] },
+    { titre: "Appliquer le gel", gestes: [
+      { g: "cadre", vers: [130, 240, 50], large: 620, el: 46 },
+      { g: "tenir", avec: "pinceau", en: ["pot_gel", -60, 0, 95], duree: 1.4, garde: true },
+      { g: "cadre", vers: [-200, 215, 30], large: 700, el: 48 },
+      { g: "peindre", avec: "pinceau", quoi: "gel", sens: "u", larg: 48, vit: 130, dit: "Couche épaisse, sans brosser." },
+      { g: "attendre", duree: 0.2 },
+      { g: "poser", quoi: "ride", duree: 3.4, dit: "Laisse agir le temps de la notice." },
+      { g: "cadre", vers: [0, 225, 30], large: 400, el: 46 },
+      { g: "gratter", avec: "grattoir", quoi: "coin", depose: true, couche: 1, sens: "u", dit: "Teste à la spatule dans un coin." }
+    ] },
+    { titre: "Retirer la peinture ramollie", gestes: [
+      { g: "cadre", vers: [-200, 215, 30], large: 660, el: 48 },
+      { g: "gratter", avec: "grattoir", quoi: "nu1", depose: true, couche: 1, sens: "u", vit: 100, dit: "Pousse la peinture à la spatule, dans le sens du fil, sans creuser le bois." },
+      { g: "attendre", duree: 0.2 },
+      { g: "changer", quoi: "laine", pos: [-350, 269, 36], duree: 2.2, dit: "Moulures : laine d'acier, bâtonnet. Recommence là où il reste des couches." },
+      { g: "changer", quoi: "laine", pos: [-770, 269, 36], duree: 1.8 },
+      { g: "changer", quoi: ["mp1", "mp2"], alpha: 0, duree: 1 },
+      { g: "changer", quoi: "laine", pos: [-350, 269, 36], duree: 1.8 },
+      { g: "changer", quoi: "laine", pos: [0, 0, 0], duree: 1.8 },
+      { g: "changer", quoi: ["p1", "gel", "ride", "couche_a", "couche_b", "couche_c"], alpha: 0, duree: 0.3 },
+      { g: "essuyer", avec: "eponge", quoi: "humide", depose: true, couche: 1, sens: "u", dit: "Neutralise selon la notice, laisse sécher." },
+      { g: "attendre", duree: 0.2 },
+      { g: "changer", quoi: "humide", alpha: 0, duree: 2.4 }
+    ] },
+    { titre: "Chauffer et gratter", gestes: [
+      { g: "cadre", vers: [-300, 0, 40], large: 640, el: 48 },
+      { g: "balayer", avec: "decapeur", quoi: "chaud_a", sens: "u", larg: 78, vit: 70, incl: 62, dit: "Chauffe une petite zone, appareil en mouvement." },
+      { g: "gratter", avec: "grattoir", quoi: "nu2a", depose: true, couche: 1, sens: "u", dit: "Gratte dès que la peinture cloque." },
+      { g: "cadre", vers: [-120, 0, 40], large: 640, el: 48 },
+      { g: "balayer", avec: "decapeur", quoi: "chaud_b", sens: "u", larg: 78, vit: 70, incl: 62 },
+      { g: "gratter", avec: "grattoir", quoi: "nu2b", depose: true, couche: 1, sens: "u" },
+      { g: "attendre", duree: 0.2 },
+      { g: "changer", quoi: ["p2", "chaud_a", "chaud_b"], alpha: 0, duree: 0.3 },
+      { g: "cadre", vers: [330, 130, 60], large: 700, el: 46 },
+      { g: "poser", quoi: "decapeur_pose", de: [0, 0, 160], dit: "Débranche et pose l'appareil sur son support à chaque pause." }
+    ] },
+    { titre: "Poncer jusqu'au bois", gestes: [
+      { g: "cadre", vers: [-200, -190, 40], large: 760, el: 48 },
+      { g: "poncer", avec: "ponceuse", quoi: "nu3", depose: true, couche: 1, tours: 1, sens: "u", dit: "Grain 80, ponceuse en mouvement." },
+      { g: "changer", quoi: "p3", alpha: 0, duree: 0.3 },
+      { g: "cadre", vers: [180, -200, 30], large: 700, el: 46 },
+      { g: "tenir", avec: "ponceuse", en: ["feuille3", 0, 0, 1], duree: 2.4, dit: "Change le papier dès qu'il s'encrasse." },
+      { g: "attendre", duree: 0.2 },
+      { g: "cadre", vers: [960, -160, 200], sur: "sol", large: 1100 },
+      { g: "changer", quoi: "aspirateur", depl: [-330, 90, 0], duree: 2.4, dit: "Aspire au fur et à mesure." }
+    ] },
+    { titre: "Finir et nettoyer", gestes: [
+      { g: "cadre", vers: [-200, 0, 30], large: 860, el: 50 },
+      { g: "poncer", avec: "cale", quoi: "fin3", depose: true, couche: 1, sens: "u", tours: 1, dit: "Sans plomb : ponce au 120 puis 180 dans le sens du fil." },
+      { g: "poncer", avec: "cale", quoi: "fin2", depose: true, couche: 1, sens: "u", tours: 1 },
+      { g: "poncer", avec: "cale", quoi: "fin1", depose: true, couche: 1, sens: "u", tours: 1 },
+      { g: "essuyer", avec: "eponge", quoi: "fin2", sens: "u", passes: 2, dit: "Plomb, ou test pas fait : jamais à sec, jamais à la ponceuse. Essuie à l'éponge." },
+      { g: "attendre", duree: 0.2 },
+      { g: "cadre", vers: [-150, -420, 0], sur: "sol", large: 1350, el: 50 },
+      { g: "attendre", duree: 1.8 },
+      { g: "changer", quoi: ["bache", "e1", "e2", "e3", "e4", "e5"], pos: [-100, -1500, 420], duree: 4, dit: "Ramasse les déchets dans la bâche, ferme-la." },
+      { g: "changer", quoi: ["bache", "e1", "e2", "e3", "e4", "e5"], alpha: 0, duree: 0.1 },
+      { g: "balayer", avec: "serpilliere", quoi: "sol_mouille", depose: true, couche: 1, sens: "u", dit: "Nettoie le sol à l'humide, jamais au balai." },
+      { g: "attendre", duree: 0.2 },
+      { g: "changer", quoi: "sol_mouille", alpha: 0, duree: 1.6 },
+      { g: "cadre", vers: [0, 0, 30], large: 1050, el: 48 },
+      { g: "attendre", duree: 3 }
+    ] }
+  ]
+});

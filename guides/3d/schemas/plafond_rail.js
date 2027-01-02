@@ -1,0 +1,2 @@
+// Fabriqué par 3d/schemas (Blender) : ne pas modifier à la main.
+Aplomb3D.definir("../schemas/plafond_rail", {"id":"plafond_rail","legende":"Le rail de rive.","vue":{"az":-110.9,"el":30,"cible":[0.0,0.0,0.01],"l":0.292,"h":0.219,"fov":6},"taille_image":[600,450],"ombre":true,"pieces":[{"id":"rail_r3028","m":[0.9970528,-0.0767189,0.0,0.0,0.0767189,0.9970528,0.0,0.0,0.0,0.0,1.0,0.0],"photo":0}],"centre":[0.0,0.0,0.015],"taille":0.32281});

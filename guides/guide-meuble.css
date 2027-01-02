@@ -1,0 +1,33 @@
+/* Le guide complet d'un projet de l'atelier (guide-meuble.js) : le style des tutoriels (guide.css), plus ses schémas et ses images 3D. */
+.barre-projet .etat { font-weight: 600; }
+h2 span { display: block; }
+
+/* Une image 3D prise dans le film du montage. Tant qu'elle n'est pas prête, sa place est gardée : la page ne saute pas. */
+.rendu .image { position: relative; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: #F5F3EE; }
+.rendu .image img, .rendu .image canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; }
+.rendu .image.attend::before { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 3px solid #DAD6CB; border-top-color: #8A6A10; animation: tourne-rendu 1s linear infinite; }
+@keyframes tourne-rendu { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rendu .image.attend::before { animation: none; } }
+
+/* Les schémas cotés : sur papier clair, jamais plus hauts que l'écran. */
+figure.schema svg { background: var(--papier); max-height: 78vh; padding: 6px 0; }
+figure.coupe svg { background: var(--papier); max-height: 300px; }
+.deux-schemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; align-items: start; }
+.deux-schemas figure { margin: 0; }
+figcaption .pastille, td .pastille, li .pastille { margin-right: 4px; }
+.pastille { min-width: 22px; width: auto; padding: 0 4px; }
+
+/* Un moment du montage : l'image, puis les gestes qu'elle montre. Les numéros continuent d'une image à l'autre. */
+.moment { margin: 22px 0; }
+.moment figure { margin-bottom: 10px; }
+.moment ol { margin: 0; counter-reset: none; }
+ol li small { display: block; color: var(--texte2); font-size: 14px; margin-top: 2px; }
+
+.liens-etape { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.liens-etape .bouton { display: inline-flex; align-items: center; gap: 8px; }
+.materiel .sans-image { width: 92px; flex: none; }
+.decoupe { margin-top: 18px; }
+.pied-guide { display: grid; gap: 8px; margin: 28px 0 0; }
+
+/* Arrivé à une étape : son titre passe sous la barre du haut. */
+h2[id] { scroll-margin-top: 84px; }

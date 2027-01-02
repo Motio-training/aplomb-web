@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- L'icône d'Aplomb : le A au fil à plomb évidé, sur le jaune de l'appli. -->
+  <rect width="512" height="512" rx="112" fill="#FFC93C"/>
+  <g transform="translate(256 96) scale(0.37)" fill="#222420" fill-rule="evenodd">
+    <path d="M-84 0L84 0L410 876L249 876L189 696L-189 696L-249 876L-410 876Z M-18 101L-18 290L-116 290Q-124 290 -124 298L-124 393L0 631L124 393L124 298Q124 290 116 290L18 290L18 101Z"/>
+  </g>
+</svg>

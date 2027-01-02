@@ -1,0 +1,94 @@
+{
+ "version": "2026-12-19",
+ "statut": "attente-pro",
+ "protections": "Avant de toucher un fil : circuit coupé, manette bloquée par un cadenas dont tu gardes la clé, absence de tension vérifiée au VAT sur place, VAT contrôlé avant et après. Les mains sèches, un sol sec, des lunettes ou des tournevis isolés réduisent un risque, ils ne protègent pas d'un choc ni d'un arc : seule la mise hors tension vérifiée le fait. Un tournevis testeur ou un détecteur sans contact ne prouvent jamais l'absence de tension.",
+ "arrets": [
+  "Panneaux solaires, batterie, onduleur, groupe électrogène, second tableau ou installation que tu ne comprends pas : couper ne suffit peut-être pas. Arrête-toi et fais intervenir un électricien.",
+  "Tableau à fusibles anciens, tableau abîmé, fils apparents ou noircis : ne manipule rien de plus, électricien.",
+  "Impossible de bloquer la manette avec un cadenas : ne travaille pas.",
+  "Le VAT ne peut pas être contrôlé avant et après la mesure : la mesure ne prouve rien, ne travaille pas.",
+  "Une tension apparaît, même faible, ou une mesure est incomplète ou douteuse (pas de terre, fil inconnu) : ne touche à rien."
+ ],
+ "pro": "Fils noircis ou fondus, isolant en tissu, fils en aluminium, absence de terre, couleurs ou montage que tu ne comprends pas, autre source de courant (solaire, batterie, groupe), tableau à fusibles : électricien.",
+ "epi": "Les professionnels portent, pour vérifier l'absence de tension, des gants isolants pour la basse tension et un écran facial contre l'arc électrique, et retirent bagues, montre et bracelets. Pour un particulier, je te conseille au moins de retirer tes bijoux métalliques et de porter des lunettes ; des gants isolants pour électricien, marqués pour la basse tension, ajoutent une vraie protection. Des lunettes de bricolage ne protègent pas d'un arc : la vraie protection reste de travailler hors tension, vérifiée.",
+ "mise_en_securite": [
+  "Contrôle le VAT : son état, puis un essai sur une source sous tension dont tu es sûr (une prise où une lampe s'allume).",
+  "Au tableau, coupe le disjoncteur du circuit. La manette baissée ne prouve rien : seule la mesure le dira.",
+  "Bloque la manette avec un bloqueur et un cadenas dont tu gardes la clé, puis mets l'étiquette.",
+  "Sur le point de travail, mesure entre tous les fils présents, deux à deux, et entre chacun et la terre.",
+  "Recontrôle le VAT tout de suite, sur la même source ou comme sa notice le prévoit.",
+  "Une tension, une mesure impossible ou un doute (pas de terre, fil inconnu, VAT non recontrôlé) : arrête-toi.",
+  "Détails : guide « Couper le courant et vérifier avec un VAT »."
+ ],
+ "remise_en_service": [
+  "Vérifie que le travail est fini : chaque fil serré, aucun cuivre visible hors des bornes.",
+  "Remets tous les capots, façades et caches. Aucun conducteur ne doit rester accessible.",
+  "Range les outils, et vérifie que personne d'autre ne travaille sur ce circuit.",
+  "Retire toi-même ton cadenas et ton étiquette, puis réenclenche.",
+  "Essaie l'appareil : il doit fonctionner normalement.",
+  "La protection saute, ça grésille, ça chauffe ou ça sent le chaud : coupe, laisse coupé, et ne réarme pas en boucle. Recommence toute la mise en sécurité avant de rouvrir, ou appelle un électricien."
+ ],
+ "choisir_vat": [
+  {
+   "point": "Le VAT",
+   "conseil": "Un vérificateur d'absence de tension bipolaire (deux pointes reliées par un cordon), marqué NF EN 61243-3."
+  },
+  {
+   "point": "Sa plage",
+   "conseil": "Il couvre au moins la tension de ton installation : 230 V, et 400 V s'il y a du triphasé."
+  },
+  {
+   "point": "Sa catégorie",
+   "conseil": "Marquée CAT III ou CAT IV, avec une tension, sur l'appareil. Pour un tableau de logement, les fabricants conseillent au moins CAT III ; le bon choix est à confirmer avec l'électricien ou le vendeur."
+  },
+  {
+   "point": "Ses pointes",
+   "conseil": "Celles d'origine, avec leurs capuchons de protection en place : la catégorie marquée n'est valable qu'avec eux."
+  },
+  {
+   "point": "Son état",
+   "conseil": "Cordon sans coupure ni écrasement, pointes droites, boîtier intact, gardes en place. Un VAT abîmé ne sert plus."
+  },
+  {
+   "point": "Sa notice",
+   "conseil": "Elle dit comment le contrôler (autotest, piles) et sur quoi l'utiliser. Elle passe avant ce guide."
+  },
+  {
+   "point": "Un multimètre",
+   "conseil": "Ce n'est pas un VAT : un mauvais calibre, une mauvaise prise ou un fusible grillé affichent « 0 » alors qu'il y a du courant."
+  },
+  {
+   "point": "Un tournevis testeur",
+   "conseil": "Il s'allume, ou pas, selon ta position, tes chaussures et le sol : il peut rester éteint sur un fil sous tension. Jamais pour vérifier l'absence de tension."
+  },
+  {
+   "point": "Un détecteur sans contact",
+   "conseil": "Il signale parfois une tension, il ne prouve jamais son absence : un fil blindé, éloigné ou mal placé peut ne rien déclencher."
+  }
+ ],
+ "controles_vat": [
+  {
+   "controle": "Le témoin des piles",
+   "role": "Dit seulement que les piles sont assez chargées."
+  },
+  {
+   "controle": "Le test de continuité",
+   "role": "Les deux pointes l'une contre l'autre : vérifie le cordon et les pointes, pas la mesure de tension."
+  },
+  {
+   "controle": "L'autotest",
+   "role": "Ce que la notice appelle ainsi : il contrôle une partie de l'appareil. Il ne remplace l'essai sur une source de tension que si la notice le dit."
+  },
+  {
+   "controle": "L'essai sur une source connue",
+   "role": "Une tension présente et adaptée, dont tu es sûr : le VAT doit l'indiquer. C'est lui qui prouve que le VAT mesure, avant et après."
+  }
+ ],
+ "statuts": {
+  "redaction": "En cours de rédaction",
+  "relu-ia": "Relu par une IA, pas par un professionnel",
+  "attente-pro": "En attente de relecture par un électricien",
+  "valide-pro": "Relu par un professionnel",
+  "a-revalider": "Modifié depuis la relecture professionnelle : à relire"
+ }
+}

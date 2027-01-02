@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>En 3D à tes cotes</title>
+<link rel="stylesheet" href="../pictos.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #F5F3EE; color: #222420; font-family: system-ui, Roboto, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  header { position: fixed; top: 0; left: 0; right: 0; height: 26px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; pointer-events: none; background: rgba(245,243,238,0.94); }
+  header h1 { flex: 1; margin: 0; font-size: 16px; }
+  a.fermer { pointer-events: auto; color: #222420; text-decoration: none; font-size: 14px; background: #fff; border: 1px solid #E2DFD2; border-radius: 20px; padding: 6px 12px; }
+  .aide { position: fixed; top: 46px; left: 0; right: 0; margin: 0; padding: 0 12px 9px; font-size: 12.5px; color: #5E6058; pointer-events: none; background: rgba(245,243,238,0.94); box-shadow: 0 6px 10px -8px rgba(0,0,0,0.25); }   /* le texte hors de l'image 3D */
+  .aide b { color: #222420; font-weight: 600; }
+  .aide span { display: block; margin-top: 3px; }
+  .aide mark { background: #FFE7A8; color: #222420; padding: 0 3px; border-radius: 3px; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .ligne { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  button { font: inherit; font-size: 13px; min-height: 48px; padding: 4px 12px; border-radius: 20px; border: 1px solid #E2DFD2; background: #fff; color: #222420; }
+  button b { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; background: #F4F5F8; margin-right: 4px; }
+  button.actif { border-color: #222420; }
+  button.actif b { background: #FFC93C; }
+  .sans { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 32px; text-align: center; }
+  .attente { color: #5E6058; font-size: 14px; pointer-events: none; }
+</style>
+</head>
+<body>
+<!-- cotes.html?guide=<guide> : la pièce du guide (Mon plan) et ce qu'il y pose, à ses cotes ; &exemple : la pièce d'exemple. -->
+<canvas id="toile"></canvas>
+<header><h1>En 3D à tes cotes</h1><a class="fermer" id="fermer" href="../index.html" onclick="if (history.length > 1) { history.back(); return false; }"><i class=pic-fermer></i> Fermer</a></header>
+<p class="aide" id="aide">Un doigt : tourner. Deux doigts : zoomer et déplacer. Touche deux fois : revenir au départ.</p>
+<nav>
+  <div class="ligne" id="etapes"></div>
+  <div class="ligne" id="vues"></div>
+</nav>
+<p class="sans" id="sans">Ce téléphone n'affiche pas la 3D (WebGL). Le plan du guide montre la même pose.</p>
+<p class="sans attente" id="attente" style="display:flex">Je prépare la 3D…</p>
+<script src="moteur/three.js"></script>
+<script src="moteur/aplomb3d.js"></script>
+<script src="moteur/modeles.js"></script>
+<script src="biblio/biblio.js"></script>
+<script src="moteur/meubles.js"></script>
+<script src="moteur/rebonds.js"></script>
+<script src="moteur/piece.js"></script>
+<script src="mobilier.js"></script>
+<script src="../logement.js"></script>
+<script src="../maison.js"></script>
+<script src="../calepin.js"></script>
+<script>window.CHEZTOI_SEUL = true;</script>
+<script src="../chez-toi.js"></script>
+<script src="cotes.js"></script>
+<script>
+  (function () {
+    var slug = (/[?&]guide=([a-z0-9-]+)/.exec(location.search) || [])[1] || "peindre-mur";
+    var demandeExemple = /[?&]exemple/.test(location.search);
+    var sans = document.getElementById("sans"), toile = document.getElementById("toile"), aide = document.getElementById("aide");
+    function finAttente() { document.getElementById("attente").style.display = "none"; }
+    document.getElementById("fermer").href = "../" + slug + ".html";
+    if (window.parent !== window) {   // ouverte dans la fenêtre du guide : elle a déjà son titre et son bouton Fermer
+      document.querySelector("header").style.display = "none";
+      aide.style.top = "10px";
+    }
+    // Ta pièce (celle choisie dans le guide), sinon la pièce d'exemple : on le dit.
+    var l = Logement.charger(), d = null, aPiece = false;
+    try { d = ChezToi.detail(slug, l); aPiece = !!d; } catch (e) { console.error(e); }
+    var nomPiece = aPiece ? d.p.nom : "";
+    if (!d || demandeExemple) { l = Cotes.exemple(slug); d = ChezToi.detail(slug, l); }
+    if (!d) { sans.textContent = "Ce guide n'a pas de vue 3D à tes cotes."; sans.style.display = "flex"; finAttente(); return; }
+    var p = d.p, b = Logement.bornes(p), titre = (aPiece && !demandeExemple ? p.nom : "Exemple") + " : " + Logement.fmt((b.x1 - b.x0) / 100, 2) + " × " + Logement.fmt((b.y1 - b.y0) / 100, 2) + " m";
+    document.querySelector("header h1").textContent = titre;
+    // Les chiffres sont ceux du guide (même calcul, chez-toi.js).
+    var chiffres = (d.r.chiffres || []).map(function (c) { return "<b>" + c[0] + "</b> " + c[1]; }).join(" · ");
+    var exemple = !aPiece || demandeExemple;
+    aide.innerHTML = (window.parent !== window ? "<b>" + Logement.echapper(titre) + "</b><span>" : "<span>") + chiffres + "</span>" +
+      (exemple ? "<span><mark>Pièce d'exemple</mark> " + (aPiece ? "Ta pièce est à un bouton." : "Dessine ta pièce dans « Mon plan » : la 3D se refait à tes cotes.") + "</span>" : "") +
+      "<span>Un doigt : tourner. Deux doigts : zoomer et déplacer. Touche deux fois : revenir au départ.</span>";
+    var nav = document.querySelector("nav");
+    if (aPiece) {   // revoir l'exemple, ou revenir à sa pièce
+      var choix = document.createElement("div"); choix.className = "ligne";
+      [[false, nomPiece], [true, "Exemple"]].forEach(function (x) {
+        var bt = document.createElement("button"); bt.textContent = x[1]; bt.className = x[0] === demandeExemple ? "actif" : "";
+        bt.addEventListener("click", function () { if (x[0] !== demandeExemple) location.replace("cotes.html?guide=" + slug + (x[0] ? "&exemple" : "")); });
+        choix.appendChild(bt);
+      });
+      nav.insertBefore(choix, nav.firstChild);
+    }
+    var V = window.THREE && window.Aplomb3D ? Aplomb3D.creer(toile, {}) : null;
+    if (!V) { sans.style.display = "flex"; finAttente(); return; }
+    var r = null;
+    try { r = Cotes.construire(V, slug, l, d); } catch (e) { console.error(e); }
+    if (!r) { sans.textContent = "La vue 3D n'a pas pu se construire."; sans.style.display = "flex"; finAttente(); return; }
+    window.V3D = V;
+    V.premiere(finAttente);
+    // Les étapes du guide
+    var be = document.getElementById("etapes");
+    be.innerHTML = r.etapes.map(function (e) { return '<button type="button" data-etape="' + e[0] + '"><b>' + e[0] + "</b>" + e[1] + "</button>"; }).join("");
+    var boutons = be.querySelectorAll("button");
+    function etape(n) { V.etape(n); boutons.forEach(function (x) { x.classList.toggle("actif", +x.dataset.etape === n); }); }
+    boutons.forEach(function (x) { x.addEventListener("click", function () { etape(+x.dataset.etape); }); });
+    etape(r.depart);
+    // Les vues
+    var bv = document.getElementById("vues");
+    bv.innerHTML = r.vues.map(function (v) { return '<button type="button" data-vue="' + v[0] + '">' + v[1] + "</button>"; }).join("");
+    function vue(k) {
+      var v = r.vues.filter(function (x) { return x[0] === k; })[0];
+      V.aller(v[2]());
+      bv.querySelectorAll("button").forEach(function (x) { x.classList.toggle("actif", x.dataset.vue === k); });
+    }
+    bv.querySelectorAll("button").forEach(function (x) { x.addEventListener("click", function () { vue(x.dataset.vue); }); });
+    vue(r.vues[0][0]);
+    window.addEventListener("resize", function () { var a = bv.querySelector(".actif"); if (a) vue(a.dataset.vue); });
+  })();
+</script>
+</body>
+</html>

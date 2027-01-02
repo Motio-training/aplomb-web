@@ -1,0 +1,56 @@
+{
+ "couper-courant-vat": {
+  "titre": "Couper le courant et vérifier avec un VAT",
+  "statut": "attente-pro",
+  "libelle": "En attente de relecture par un électricien",
+  "suspendu": false
+ },
+ "remplacer-prise": {
+  "titre": "Remplacer une prise de courant",
+  "statut": "attente-pro",
+  "libelle": "En attente de relecture par un électricien",
+  "suspendu": false
+ },
+ "va-et-vient": {
+  "titre": "Remplacer un interrupteur va-et-vient",
+  "statut": "attente-pro",
+  "libelle": "En attente de relecture par un électricien",
+  "suspendu": false
+ },
+ "luminaire-dcl": {
+  "titre": "Poser un luminaire sur boîte DCL",
+  "statut": "attente-pro",
+  "libelle": "En attente de relecture par un électricien",
+  "suspendu": false
+ },
+ "disjoncteur-saute": {
+  "titre": "Comprendre pourquoi un disjoncteur saute",
+  "statut": "attente-pro",
+  "libelle": "En attente de relecture par un électricien",
+  "suspendu": false
+ },
+ "fiche-lampe": {
+  "titre": "Remplacer la fiche d'une lampe",
+  "statut": "attente-pro",
+  "libelle": "En attente de relecture par un électricien",
+  "suspendu": false
+ },
+ "interrupteur-simple": {
+  "titre": "Changer un interrupteur simple",
+  "statut": "attente-pro",
+  "libelle": "En attente de relecture par un électricien",
+  "suspendu": false
+ },
+ "reperer-circuits": {
+  "titre": "Repérer les circuits de son tableau",
+  "statut": "attente-pro",
+  "libelle": "En attente de relecture par un électricien",
+  "suspendu": false
+ },
+ "telerupteur": {
+  "titre": "Installer un télérupteur",
+  "statut": "attente-pro",
+  "libelle": "En attente de relecture par un électricien",
+  "suspendu": false
+ }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Vue 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(#ffffff 30%, #f6f5f2); color: #222420; font-family: system-ui, Roboto, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  .aide { position: fixed; left: 12px; right: 12px; bottom: 12px; margin: 0; font-size: 12.5px; color: #4b4c46; text-align: center; pointer-events: none; }
+  .msg { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 32px; text-align: center; font-size: 15px; }
+</style>
+</head>
+<body>
+<!-- Un outil ou un matériau de la bibliothèque 3D (biblio/<id>.js), avec le moteur de la visite de la maison :
+     matières PBR, ombres douces, reflets. objet.html#perceuse_visseuse. Les guides l'ouvrent à la place de
+     l'ancien modèle (voir.html#objets/…) quand la bibliothèque a son remplaçant (biblio/remplace.js). -->
+<canvas id="toile"></canvas>
+<p class="aide">Un doigt : tourner. Deux doigts : zoomer et déplacer. Touche deux fois : revenir au départ.</p>
+<p class="msg" id="msg">Chargement…</p>
+<script src="moteur/three.js"></script>
+<script src="moteur/aplomb3d.js"></script>
+<script src="biblio/biblio.js"></script>
+<script src="biblio/vues.js"></script>
+<script src="biblio/photo.js"></script>
+<script>
+(function () {
+  var msg = document.getElementById("msg");
+  if (/[?&]nu\b/.test(location.search)) document.querySelector(".aide").style.display = "none";   // planches de contrôle
+  function dire(t) { msg.textContent = t; msg.style.display = t ? "flex" : "none"; }
+  window.addEventListener("error", function (e) {
+    if (window.console) console.error("Vue 3D :", e.message, e.filename + ":" + e.lineno);
+    dire("Cette vue 3D n'a pas pu s'afficher. Ferme la fenêtre et réessaie.");
+  });
+  var id = decodeURIComponent(location.hash.slice(1)).replace(/[^a-z0-9_-]/gi, "");
+  var V = window.Aplomb3D && Aplomb3D.creer(document.getElementById("toile"));
+  if (!V) { dire("Ce téléphone n'affiche pas la 3D (WebGL)."); return; }
+  Promise.all([Biblio.charger(V, id), /[?&]sansphoto\b/.test(location.search) ? null : BiblioPhoto.lire(id)]).then(function (r) {
+    var x = r[0], F = r[1];   // F : la photo de l'icône à reporter sur le modèle (biblio/photo/<id>.js), quand elle existe
+    if (!x) { dire("Cette vue 3D n'est pas encore prête."); return; }
+    var o = x.objet; V.ajouter(o);
+    BiblioPhoto.normer(o);
+    if (F && !BiblioPhoto.epouser(o, F)) F = null;
+    var bb = new THREE.Box3().setFromObject(o), t = bb.getSize(new THREE.Vector3()), R = Math.max(t.x, t.y, t.z);
+    var sol = V.ajouter(V.maille(new THREE.PlaneGeometry(R * 40, R * 40), new THREE.ShadowMaterial({ opacity: 0.24 }), { ombre: false })); sol.position.z = Math.min(bb.min.z, 0);
+    if (/[?&]mesure\b/.test(location.search)) { sol.material.opacity = 0; document.body.style.background = document.documentElement.style.background = /mesure=noir/.test(location.search) ? "#000" : "#fff"; }   // 3d/calage/verifier.py : l'objet seul
+    BiblioPhoto.lumiere(V, bb);
+    return Promise.resolve(F && BiblioPhoto.brancher(V, o, F)).then(function () {
+    // Même angle que la photo de l'icône (biblio/vues.js), cadré au plus près sur les points réels de l'objet.
+    var essai = /[?&]h=(\d+)/.exec(location.search);   // objet.html?h=50#id : essaie un autre angle (planches de contrôle)
+    var essaiT = /[?&]t=(-?\d+)/.exec(location.search);   // &t=180 : et de dos
+    var vue = essai ? [+essai[1], essaiT ? +essaiT[1] : 0] : (window.BIBLIO_VUES || {})[id] || [34], pts = [], p = new THREE.Vector3();
+    o.traverse(function (m) {
+      var g = m.isMesh && m.geometry.attributes.position; if (!g) return;
+      for (var i = 0, pas = Math.max(1, Math.floor(g.count / 1500)); i < g.count; i += pas) {
+        p.fromBufferAttribute(g, i).applyMatrix4(m.matrixWorld); pts.push([p.x, p.y, p.z]);
+      }
+    });
+    var ecart = /[?&]ecart=(-?\d+),(-?\d+)/.exec(location.search);   // &ecart=40,10 : la vue de la photo, tournée (planches de contrôle)
+    if (F && !essai) { var vp = BiblioPhoto.vue(F, innerWidth, innerHeight, bb); if (ecart) { vp.az += ecart[1] * Math.PI / 180; vp.el = Math.min(1.5, vp.el + ecart[2] * Math.PI / 180); vp.d *= 1.12; } V.aller(vp); }
+    else V.aller(V.cadrer(pts.length ? pts : bb, -2.25 + (vue[1] || 0) * Math.PI / 180, vue[0] * Math.PI / 180, { haut: 0.06, bas: 0.09, cote: 0.04 }));
+    V.premiere(function () { dire(""); if (/[?&]nu\b/.test(location.search)) [300, 2500].forEach(function (t) { setTimeout(V.finir, t); }); });
+    V.redessiner();
+    });
+  }).catch(function (e) { if (window.console) console.error(e); dire("Cette vue 3D n'est pas encore prête."); });
+})();
+</script>
+</body>
+</html>

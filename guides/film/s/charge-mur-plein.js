@@ -1,0 +1,105 @@
+// Film du tutoriel « Fixer une charge sur un mur plein ». Langage : docs/films-tutoriels.md.
+Film.definir("charge-mur-plein", {
+  titre: "Fixer une charge sur un mur plein",
+  lieu: { sorte: "piece", mur: "mur|#DFDCD3" },
+  elements: {
+    // Le matériel, sur l'établi, devant le mur : foret, chevilles, vis, ruban, écouvillon, protections, aspirateur, la pièce à fixer.
+    foret_ici: { f: "objet", b: "forets", k: 0, long: 170, sur: "etabli", en: [-60, -70] },
+    bande_foret: { f: "tube", sur: "etabli", en: [-62, -70, 0], pts: [[-68, -70, 5.6], [-54, -70, 5.6]], d: 14, mat: "papier|#E3CF94" },
+    chev_ici_1: { f: "objet", b: "chevilles", k: 4, ech: 0.55, tourne: [0, 90, 0], sur: "etabli", en: [-20, -150] },
+    chev_ici_2: { f: "objet", b: "chevilles", k: 4, ech: 0.55, tourne: [0, 90, 0], sur: "etabli", en: [50, -150] },
+    chev_creux: { f: "objet", b: "cheville_expansion", k: 0, sur: "etabli", en: [120, -60] },
+    vis_ici_1: { f: "objet", b: "chevilles", k: 0, ech: 0.8, sur: "etabli", en: [170, -160] },
+    vis_ici_2: { f: "objet", b: "chevilles", k: 0, ech: 0.8, sur: "etabli", en: [220, -170] },
+    ruban_ici: { f: "objet", b: "ruban", sur: "etabli", en: [-230, -60] },
+    ecouvillon_ici: { f: "objet", b: "ecouvillon", ech: 0.5, sur: "etabli", en: [30, 40] },
+    piece_ici: { f: "boite", sur: "etabli", en: [-40, 180], l: 460, h: 90, ep: 20, r: 3, mat: "chenefil|#B98A58" },
+    lunettes: { f: "objet", b: "lunettes", sur: "etabli", en: [-430, -40] },
+    casque: { f: "objet", b: "casque_masque", k: 1, sur: "etabli", en: [-650, 160] },
+    masque: { f: "objet", b: "casque_masque", k: 0, sur: "etabli", en: [-420, 180] },
+    aspirateur: { f: "objet", b: "aspirateur_main", ech: 0.85, sur: "etabli", en: [560, 40] },
+    // Le trou d'essai, caché ensuite par la pièce, et la poussière qui en sort.
+    trou_essai: { f: "trou", en: [0, 1320], d: 6 },
+    pluie_essai: { f: "jet", pts: [[0, 1318, 2], [1, 1296, 9], [1, 1180, 12]], d: 6, grain: 1.6, mat: "beton|#A9A59A" },
+    poussiere: { f: "zone", rond: true, en: [0, 1296], l: 16, h: 40, ep: 0.2, mat: "beton|#B3AFA4" },
+    // Les deux trous, leurs repères, leur poussière.
+    c1: { f: "trait", pts: [[-160, 1298], [-160, 1342]], l: 2.4 },
+    c2: { f: "trait", pts: [[160, 1298], [160, 1342]], l: 2.4 },
+    t1: { f: "trou", en: [-160, 1320], d: 12 },
+    t2: { f: "trou", en: [160, 1320], d: 12 },
+    pluie_1: { f: "jet", pts: [[-160, 1317, 2], [-159, 1290, 10], [-159, 1160, 14]], d: 9, grain: 2, mat: "beton|#A9A59A" },
+    pluie_2: { f: "jet", pts: [[160, 1317, 2], [161, 1290, 10], [161, 1160, 14]], d: 9, grain: 2, mat: "beton|#A9A59A" },
+    p1: { f: "zone", rond: true, en: [-160, 1286], l: 22, h: 58, ep: 0.2, mat: "beton|#B3AFA4" },
+    p2: { f: "zone", rond: true, en: [160, 1286], l: 22, h: 58, ep: 0.2, mat: "beton|#B3AFA4" },
+    ecouvillon: { f: "objet", b: "ecouvillon", ech: 0.5, tourne: [0, -90, 0], en: [-160, 1320, 0] },
+    // Les chevilles, la pièce à fixer et ses deux vis.
+    chev1: { f: "objet", b: "chevilles", k: 4, ech: 0.55, ancre: [0.5, 0.5, 1], en: [-160, 1320, 0.6] },
+    chev2: { f: "objet", b: "chevilles", k: 4, ech: 0.55, ancre: [0.5, 0.5, 1], en: [160, 1320, 0.6] },
+    piece: { f: "boite", en: [0, 1320, 0], l: 460, h: 90, ep: 20, r: 3, mat: "chenefil|#B98A58" },
+    v1: { f: "vis", en: [-160, 1320, 20], d: 7, long: 70, mat: "acier|#C9CDD1" },
+    v2: { f: "vis", en: [160, 1320, 20], d: 7, long: 70, mat: "acier|#C9CDD1" }
+  },
+  etapes: [
+    { titre: "Identifier le mur", gestes: [
+      { g: "cadre", vers: [40, 1160, 200], large: 860, el: 18 },
+      { g: "cadre", vers: [0, 1290, 40], large: 440, az: -34, el: 8 },
+      { g: "suivre", avec: "detecteur", sur: "mur", pts: [[-220, 1330, 0], [200, 1330, 0]], duree: 5, dit: "Vérifie câbles et tuyaux au détecteur." },
+      { g: "cadre", vers: [70, 1270, 90], large: 380, az: -40, el: 8 },
+      { g: "percer", quoi: "trou_essai", avec: "perceuse_percussion", prof: 30, dit: "Perce un petit trou d'essai là où il sera caché." },
+      { g: "attendre", duree: 0.2 },
+      { g: "cadre", vers: [0, 1300], large: 110, az: -30, el: 6 },
+      { g: "poser", quoi: "poussiere", duree: 0.6 },
+      { g: "couler", quoi: "pluie_essai", duree: 2.4, dit: "Regarde la poussière et sens la résistance." },
+      { g: "cadre", sur: "etabli", vers: [90, -110, 10], large: 210, el: 44 },
+      { g: "changer", quoi: "chev_creux", pos: [-25, -45, 0], duree: 1.6, dit: "Brique creuse : cheville spéciale corps creux, ou scellement chimique avec tamis pour le lourd." }
+    ] },
+    { titre: "Percer", gestes: [
+      { g: "cadre", sur: "etabli", vers: [-80, -100, 10], large: 250, el: 46 },
+      { g: "changer", quoi: "chev_ici_1", pos: [-10, 58, 0], duree: 1.6, dit: "Mets un foret du diamètre de la cheville." },
+      { g: "poser", quoi: "bande_foret", de: [-150, 0, 70], dit: "Marque la profondeur avec du ruban sur le foret." },
+      { g: "attendre", duree: 1.6 },
+      { g: "cadre", vers: [0, 1300, 20], large: 420, az: -30, el: 8 },
+      { g: "controler", avec: "niveau", en: [0, 1290, 1], duree: 1.8 },
+      { g: "tracer", quoi: "c1" },
+      { g: "tracer", quoi: "c2" },
+      { g: "attendre", duree: 0.2 },
+      { g: "cadre", vers: [-90, 1270, 90], large: 380, az: -40, el: 8 },
+      { g: "percer", quoi: "t1", avec: "perceuse_percussion", prof: 55, dit: "Démarre lentement, sans percussion. Percussion sur béton, jamais sur brique creuse." },
+      { g: "poser", quoi: "p1", duree: 0.4 },
+      { g: "couler", quoi: "pluie_1", duree: 1.6 },
+      { g: "cadre", vers: [220, 1270, 90], large: 380, az: -40, el: 8 },
+      { g: "percer", quoi: "t2", avec: "perceuse_percussion", prof: 55, dit: "Tiens la perceuse à deux mains, bien perpendiculaire." },
+      { g: "poser", quoi: "p2", duree: 0.4 },
+      { g: "couler", quoi: "pluie_2", duree: 1.6 }
+    ] },
+    { titre: "Nettoyer le trou", gestes: [
+      { g: "cadre", vers: [190, 1190, 200], large: 620, az: -26, el: 16 },
+      { g: "changer", quoi: "aspirateur", pos: [-190, 90, 0], duree: 2, dit: "Aspire la poussière, ou souffle avec une poire." },
+      { g: "retirer", quoi: ["poussiere", "p1", "p2"], vers: [0, 0, 1], duree: 0.7 },
+      { g: "changer", quoi: "ecouvillon_ici", alpha: 0, duree: 0.1 },
+      { g: "cadre", vers: [-110, 1310, 50], large: 230, az: -42, el: 8 },
+      { g: "poser", quoi: "ecouvillon", de: [40, -40, 160], dit: "Scellement chimique : souffle, brosse, souffle." },
+      { g: "changer", quoi: "ecouvillon", pos: [0, 0, -50], duree: 1 },
+      { g: "changer", quoi: "ecouvillon", pos: [0, 0, 0], duree: 1 },
+      { g: "changer", quoi: "ecouvillon", pos: [0, 0, -50], duree: 1 },
+      { g: "retirer", quoi: "ecouvillon", vers: [40, -40, 210], duree: 1.4 },
+      { g: "cadre", vers: [-140, 1315, 20], large: 150, az: -42, el: 8 },
+      { g: "poser", quoi: "chev1", de: [0, 0, 90], duree: 3, dit: "Vérifie que la profondeur dépasse un peu la cheville." },
+      { g: "attendre", duree: 1.4 },
+      { g: "retirer", quoi: "chev1", vers: [0, 0, 90], duree: 1.4 }
+    ] },
+    { titre: "Cheviller et visser", gestes: [
+      { g: "cadre", vers: [10, 1310, 30], large: 270, az: -38, el: 8 },
+      { g: "poser", quoi: ["chev1", "chev2"], de: [0, 0, 100], duree: 2.6, dit: "Enfonce la cheville jusqu'à affleurer le mur, pas l'enduit seul." },
+      { g: "changer", quoi: ["piece_ici", "vis_ici_1", "vis_ici_2", "chev_ici_1", "chev_ici_2"], alpha: 0, duree: 0.1 },
+      { g: "cadre", vers: [0, 1300, 40], large: 380, az: -34, el: 8 },
+      { g: "poser", quoi: "piece", de: [0, -140, 200] },
+      { g: "visser", quoi: "v1", avec: "tournevis_cruciforme", dit: "Visse à travers la pièce : la vis dépasse d'au moins la longueur de la cheville." },
+      { g: "controler", avec: "niveau", sur: "sol", en: [0, 984, 1366], duree: 2 },
+      { g: "visser", quoi: "v2", avec: "tournevis_cruciforme", dit: "Serre fermement, sans arracher." },
+      { g: "attendre", duree: 0.2 },
+      { g: "cadre", vers: [60, 1230, 120], large: 620, az: -26, el: 14 },
+      { g: "attendre", duree: 1.6 }
+    ] }
+  ]
+});

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relever une pièce en photos</title>
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="atelier.css">
+<style>
+  .etapes { display: flex; gap: 4px; margin: 10px 0 4px; }
+  .etapes i { flex: 1; height: 4px; border-radius: 2px; background: var(--trait); }
+  .etapes i.fait { background: var(--accent); }
+  .carte { background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .carte h3 { margin: 0 0 6px; font-size: 16px; }
+  .carte ul { margin: 6px 0; padding-left: 20px; }
+  .carte li { margin: 4px 0; }
+  .actions-face { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .actions-face > * { flex: 1 1 auto; }
+  .photo { position: relative; margin: 8px 0; border-radius: 8px; overflow: hidden; background: #111; user-select: none; -webkit-user-select: none; }
+  .photo img { display: block; width: 100%; height: auto; pointer-events: none; }
+  .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  .attente { position: fixed; left: 50%; top: 45%; transform: translateX(-50%); background: var(--surface); color: var(--texte); border: 1px solid var(--trait); border-radius: 12px; padding: 14px 20px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 24px rgba(0,0,0,.35); z-index: 20; }
+  .attente[hidden] { display: none; }
+  .photo canvas.loupe { position: absolute; top: 8px; width: 120px; height: 120px; border-radius: 60px; border: 2px solid #FFC93C; display: none; pointer-events: none; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .mini { display: block; margin: 4px auto 8px; }
+  .elements { list-style: none; padding: 0; margin: 6px 0; }
+  .elements li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--trait); font-size: 14.5px; }
+  .elements li span { flex: 1; }
+  .elements li i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .ajouts { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .ajouts button { font-size: 13.5px; min-height: 48px; }
+  .mesures { font-size: 14.5px; margin: 6px 0; }
+  .alerte { color: var(--alerte); font-weight: 600; }
+  table.cotes { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 6px 0; }
+  table.cotes td { padding: 6px 4px; border-top: 1px solid var(--trait); }
+  table.cotes td:last-child { text-align: right; }
+  .origine { font-size: 11.5px; font-weight: 600; padding: 1px 6px; border-radius: 8px; margin-left: 6px; }
+  .origine.estimee { background: #FFE9A8; color: #5A4300; }
+  .origine.mesuree { background: #CFEBD7; color: #1D5A2E; }
+  .note { font-size: 13.5px; color: var(--texte2); }
+</style>
+</head>
+<body>
+<header><div class="entete"><button type="button" id="retour" aria-label="Retour" onclick="if (window.AplombNav) AplombNav.retour(); else history.back();"><i class=pic-retour></i></button><h1>Relever une pièce en photos</h1></div><p>Photographie chaque mur, pointe ses coins, ses portes et fenêtres : Aplomb en déduit le plan, les cotes et les couleurs.</p></header>
+<p class="gratuit">Sans connexion : les photos restent sur ton téléphone tant que tu n'actives pas leur envoi dans Mon compte.</p>
+<div id="app"></div>
+<input type="file" id="prise" accept="image/*" capture="environment" hidden>
+<input type="file" id="galerie" accept="image/*" hidden>
+<script src="logement.js"></script>
+<script src="maison.js"></script>
+<script src="releve.js"></script>
+<script src="teinte.js"></script>
+<script>
+"use strict";
+(function () {
+  var Lg = Logement, Rl = Releve, E = Lg.echapper, app = document.getElementById("app");
+  var l = Lg.charger(), ANCIENNE = "aplomb-releve", CLE = Lg.cleProjet(ANCIENNE);   // le relevé en cours est à ce compte et à ce projet
+
+  // ------------------------------------------------------------ les photos : dans l'espace privé de l'appli (pont Android), sinon en mémoire de la page
+  var Photos = window.AplombPhotos ? {
+    garder: function (n, d) { return AplombPhotos.garder(n, d); },
+    lire: function (n) { return AplombPhotos.lire(n); },
+    supprimer: function (n) { AplombPhotos.supprimer(n); }
+  } : (function () {
+    var m = {}; try { m = JSON.parse(sessionStorage.getItem("aplomb-releve-photos") || "{}"); } catch (e) { }
+    function ec() { try { sessionStorage.setItem("aplomb-releve-photos", JSON.stringify(m)); } catch (e) { } }
+    return { garder: function (n, d) { m[n] = d; ec(); return true; }, lire: function (n) { return m[n] || ""; }, supprimer: function (n) { delete m[n]; ec(); } };
+  })();
+
+  // ------------------------------------------------------------ l'état du relevé (gardé pour reprendre plus tard)
+  var params = new URLSearchParams(location.search), demande = params.get("piece");
+  // une pièce du plan assemblé (Mon plan) : sa forme vient des murs ; les photos l'enrichissent sans la refaire
+  if (demande && l.pieces.some(function (q) { return q.id === demande && q.derive; })) { location.replace("photos.html?piece=" + encodeURIComponent(demande)); return; }
+  function pieceDe(id) { return l.pieces.filter(function (p) { return p.id === id; })[0]; }
+  function nouvelEtat() {
+    var p = pieceDe(demande);
+    return { v: 1, id: Date.now().toString(36), etape: "intro", piece: p ? p.id : null, type: p ? p.type : "sejour", nom: p ? p.nom : "",
+      forme: p && p.coins.length === 6 ? "L" : "rect", hauteur: { v: p ? p.hauteur : 250, mesuree: false }, murs: [], mur: 0, mat: null };
+  }
+  // Le relevé en cours, et celui de chaque pièce déjà relevée (pour le corriger plus tard).
+  function charger(cle) { try { var x = JSON.parse(localStorage.getItem(cle) || "null"); return x && x.v === 1 ? x : null; } catch (e) { return null; } }
+  var R = charger(CLE), averti = false;
+  if (!R && CLE !== ANCIENNE) {
+    // Jusqu'à la 1.34, il était commun à tout le téléphone. On reprend le nôtre, et lui seul : sa pièce est dans ce plan,
+    // ou (nouvelle pièce, compte qui a son dossier) ses photos s'y trouvent.
+    var x0 = charger(ANCIENNE), dossier = false; try { dossier = !!(window.AplombLogement && AplombLogement.espace && AplombLogement.espace()); } catch (e) { }
+    if (x0 && (x0.piece ? pieceDe(x0.piece) : dossier && x0.murs.some(function (m) { return m && m.photo && Photos.lire(m.photo); }))) { R = x0; if (garder()) localStorage.removeItem(ANCIENNE); }
+  }
+  if (demande && (!R || R.piece !== demande)) R = charger(ANCIENNE + "-" + demande);
+  if (!R) R = nouvelEtat();
+  // Vrai si c'est écrit. Sinon on le dit, une fois : le relevé ne survivrait pas à la page.
+  function garder() {
+    try { var t = JSON.stringify(R); localStorage.setItem(CLE, t); if (R.piece && R.etape === "fait") localStorage.setItem(ANCIENNE + "-" + R.piece, t); averti = false; return true; }
+    catch (e) { if (!averti) { averti = true; alert("Le relevé n'a pas pu être enregistré : il n'y a plus assez de place. Termine-le sans quitter cette page, ou libère de la place."); } return false; }
+  }
+  function nbMurs() { return R.forme === "L" ? 6 : 4; }
+
+  var actions = [];
+  function bouton(lib, f, classe) { actions.push(f); return '<button type="button" class="' + (classe || "leger") + '" data-a="' + (actions.length - 1) + '">' + lib + "</button>"; }
+  app.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-a]"); if (b && actions[+b.getAttribute("data-a")]) actions[+b.getAttribute("data-a")](b); });
+  function aller(etape, mur) { R.etape = etape; if (mur != null) R.mur = mur; garder(); rendre(); window.scrollTo(0, 0); }
+  function progression() {
+    var n = nbMurs() + 3, k = R.etape === "intro" ? 0 : R.etape === "piece" ? 1 : R.etape === "mur" ? 2 + R.mur : R.etape === "matieres" ? n - 1 : n;
+    var h = '<div class="etapes">'; for (var i = 0; i < n; i++) h += '<i class="' + (i <= k ? "fait" : "") + '"></i>'; return h + "</div>";
+  }
+
+  // ------------------------------------------------------------ 1. avant de commencer : ce qui se passe avec les photos
+  function ecranIntro() {
+    var enCours = R.murs.some(function (m) { return m && m.photo; });
+    var h = progression() + '<div class="carte"><h3>Tes photos restent chez toi</h3><ul>' +
+      "<li>Les photos restent sur ton téléphone, sauf si tu actives leur copie dans Profil > Confidentialité et données. Aucune intelligence artificielle en ligne ne les regarde ici.</li>" +
+      "<li>Elles sont rangées dans l'espace privé d'Aplomb (les autres applis n'y ont pas accès) pour que tu puisses reprendre ou corriger le relevé.</li>" +
+      "<li>Tu les supprimes quand tu veux, d'un bouton, à la fin du relevé ou depuis la pièce.</li></ul></div>" +
+      '<div class="carte"><h3>Ce que la photo sait faire, et ce qu\'elle ne sait pas</h3><ul>' +
+      "<li>Une photo donne les proportions d'un mur, pas sa taille : il faut <b>au moins une cote mesurée au mètre</b> (la hauteur sous plafond suffit).</li>" +
+      "<li>Les autres cotes sont <b>estimées</b> (marquées « ≈ photo ») : quelques pour cent d'écart si tu te mets bien en face du mur et que tout le mur est dans l'image. Mesure au mètre ce qui doit être juste (cuisine, placard sur mesure).</li>" +
+      "<li>Les angles de la pièce sont supposés droits. Une pièce biscornue se corrige ensuite sur le plan, en faisant glisser les angles.</li>" +
+      "<li>Les matières et couleurs sont <b>proposées</b> : tu les confirmes ou tu les corriges.</li></ul></div>";
+    h += '<div class="actions-face">' + bouton(enCours ? "Reprendre le relevé" : "J'ai compris, on commence", function () { R.accord = R.accord || Date.now(); aller(enCours ? R.etape === "intro" ? "piece" : R.etape : "piece"); }, "plein") + "</div>";
+    if (enCours) h += '<div class="actions-face">' + bouton("Tout recommencer (les photos de ce relevé sont supprimées)", function () { if (!confirm("Effacer ce relevé et ses photos ?")) return; effacerPhotos(); R = nouvelEtat(); R.accord = Date.now(); aller("piece"); }, "danger") + "</div>";
+    return h;
+  }
+  function effacerPhotos() { R.murs.forEach(function (m) { if (m && m.photo) Photos.supprimer(m.photo); }); }
+
+  // Passer du L au rectangle enlève les murs E et F, et leurs photos avec eux. Faux si la personne y tient.
+  function changerForme(f) {
+    var n = f === "L" ? 6 : 4, trop = R.murs.slice(n).filter(function (m) { return m && m.photo; });
+    if (trop.length && !confirm("Un rectangle n'a que 4 murs : les photos des murs E et F seront supprimées. Continuer ?")) return false;
+    R.forme = f; R.murs = R.murs.slice(0, n); if (R.mur >= n) R.mur = 0;
+    if (garder()) trop.forEach(function (m) { Photos.supprimer(m.photo); });
+    return true;
+  }
+
+  // ------------------------------------------------------------ 2. la pièce
+  function ecranPiece() {
+    var p = pieceDe(R.piece), h = progression() + "<h2>La pièce</h2>";
+    var autres = l.pieces.filter(function (q) { return q.type !== "exterieur"; });
+    h += '<div class="ligne"><label for="qp">Pièce</label><select id="qp"><option value="">Une nouvelle pièce</option>' + autres.map(function (q) { return '<option value="' + q.id + '"' + (q.id === R.piece ? " selected" : "") + ">Mettre à jour : " + E(q.nom) + "</option>"; }).join("") + "</select></div>";
+    if (!p) h += '<div class="ligne"><label for="qt">Usage</label><select id="qt">' + Lg.TYPES_PIECE.filter(function (t) { return t[0] !== "exterieur"; }).map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === R.type ? " selected" : "") + ">" + E(t[1]) + "</option>"; }).join("") + "</select></div>";
+    h += '<div class="ligne"><label for="qf">Forme</label><select id="qf"><option value="rect"' + (R.forme === "rect" ? " selected" : "") + '>Rectangle (4 murs)</option><option value="L"' + (R.forme === "L" ? " selected" : "") + ">En L (6 murs)</option></select></div>";
+    h += '<svg class="mini" role="img" aria-label="Les murs de la pièce, nommés A, B, C dans l\'ordre" width="200" height="130" viewBox="0 0 200 130">' + miniPlan(-1) + "</svg>";
+    h += '<p class="note">Les murs se suivent dans l\'ordre, en tournant dans la pièce : A, B, C… Le mur A est celui que tu veux.</p>';
+    h += "<h3>La cote de référence</h3>";
+    h += '<div class="ligne"><label for="qh">Hauteur sous plafond</label><input id="qh" type="number" inputmode="decimal" value="' + (R.hauteur.v || "") + '"><span class="unite">cm</span></div>';
+    h += '<label class="ligne" style="gap:10px"><input type="checkbox" id="qm" style="width:22px;height:22px;flex:none"' + (R.hauteur.mesuree ? " checked" : "") + "> Je l'ai mesurée au mètre, du sol au plafond</label>";
+    h += '<p class="note">Sans hauteur mesurée, il faudra mesurer au mètre la longueur d\'au moins un mur photographié.</p>';
+    h += '<div class="actions-face">' + bouton("Photographier le mur A <i class=pic-fleche-droite></i>", function () {
+      var v = parseFloat(String(document.getElementById("qh").value).replace(",", "."));
+      R.hauteur = { v: v > 150 && v < 600 ? Math.round(v) : 250, mesuree: document.getElementById("qm").checked && v > 150 && v < 600 };
+      aller("mur", 0);
+    }, "plein") + "</div>";
+    setTimeout(function () {
+      document.getElementById("qp").addEventListener("change", function () { var q = pieceDe(this.value); if (q && q.derive && !q.aPart) { location.href = "photos.html?piece=" + encodeURIComponent(q.id); return; } if (q && !changerForme(q.coins.length === 6 ? "L" : "rect")) { rendre(); return; } R.piece = q ? q.id : null; if (q) { R.type = q.type; R.hauteur.v = q.hauteur; } garder(); rendre(); });
+      var qt = document.getElementById("qt"); if (qt) qt.addEventListener("change", function () { R.type = this.value; garder(); });
+      document.getElementById("qf").addEventListener("change", function () { changerForme(this.value); rendre(); });
+    }, 0);
+    return h;
+  }
+  // Petit plan de la forme : le mur en cours en jaune, la flèche montre d'où le photographier.
+  function miniPlan(actif) {
+    var P = R.forme === "L" ? [[20, 15], [180, 15], [180, 65], [110, 65], [110, 115], [20, 115]] : [[30, 15], [170, 15], [170, 115], [30, 115]], s = "";
+    s += '<polygon points="' + P.map(function (q) { return q.join(","); }).join(" ") + '" fill="var(--doux)" stroke="none"/>';
+    var cx = 0, cy = 0; P.forEach(function (q) { cx += q[0]; cy += q[1]; }); cx /= P.length; cy /= P.length;
+    if (R.forme === "L") { cx = 65; cy = 65; }
+    P.forEach(function (a, i) {
+      var b = P[(i + 1) % P.length], on = i === actif, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      s += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="' + (on ? "#E8A400" : "var(--texte)") + '" stroke-width="' + (on ? 6 : 3) + '" stroke-linecap="round"/>';
+      var dx = cx - mx, dy = cy - my, dl = Math.hypot(dx, dy) || 1;
+      s += '<text x="' + (mx + dx / dl * 14) + '" y="' + (my + dy / dl * 14 + 4) + '" font-size="12" font-weight="800" text-anchor="middle" fill="var(--texte)">' + Lg.lettre(i) + "</text>";
+      if (on) s += '<line x1="' + (cx) + '" y1="' + (cy) + '" x2="' + (mx + dx / dl * 26) + '" y2="' + (my + dy / dl * 26) + '" stroke="#E8A400" stroke-width="2" marker-end="url(#fl)"/><circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#E8A400"/>';
+    });
+    return '<defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E8A400"/></marker></defs>' + s;
+  }
+
+  // ------------------------------------------------------------ 3. un mur : photo, coins, ouvertures, équipements
+  var TYPES = {
+    porte: { nom: "Porte", c: "#9A6A3A", q: [0.08, 0.36, 0, 0.82] }, fenetre: { nom: "Fenêtre", c: "#2F6FD6", q: [0.55, 0.85, 0.38, 0.86] },
+    "porte-fenetre": { nom: "Porte-fenêtre", c: "#2F6FD6", q: [0.4, 0.75, 0, 0.86] }, radiateur: { nom: "Radiateur", c: "#B0563A", q: [0.38, 0.62, 0.06, 0.26] },
+    prise: { nom: "Prise", c: "#C98A00", p: [0.5, 0.12] }, interrupteur: { nom: "Interrupteur", c: "#C98A00", p: [0.2, 0.44] }
+  };
+  var img = null, k = 1, tire = null;
+  function murCourant() { return R.murs[R.mur] || (R.murs[R.mur] = { elements: [] }); }
+  function ecranMur() {
+    var m = murCourant(), n = nbMurs(), L = Lg.lettre(R.mur), h = progression();
+    h += "<h2>Mur " + L + " <small style=\"font-weight:600;color:var(--texte2)\">(" + (R.mur + 1) + " sur " + n + ")</small></h2>";
+    h += '<svg class="mini" role="img" aria-label="Les murs de la pièce, nommés A, B, C dans l\'ordre" width="200" height="130" viewBox="0 0 200 130">' + miniPlan(R.mur) + "</svg>";
+    if (!m.photo) {
+      h += '<div class="carte"><h3>Pour une bonne photo</h3><ul><li>Place-toi au point jaune, le dos au mur d\'en face, le téléphone droit.</li><li>Tout le mur doit être dans l\'image : ses deux angles, le sol et le plafond.</li><li>Lumière du jour si possible, sans flash.</li></ul></div>';
+      h += '<div class="actions-face">' + bouton("<i class=pic-photo></i> Prendre la photo", function () { choisir(true); }, "plein") + bouton("Choisir dans la galerie", function () { choisir(false); }) + "</div>";
+      h += '<div class="ligne"><label for="qmes">Pas de photo ? Sa longueur mesurée</label><input id="qmes" type="number" inputmode="decimal" value="' + (m.mesure || "") + '"><span class="unite">cm</span></div>';
+    } else {
+      h += '<p class="note">Fais glisser les 4 ronds jaunes sur les angles du mur (au ras du sol et du plafond). Une loupe t\'aide à viser.</p>';
+      h += '<div class="photo" id="photo"><img id="img" alt="Photo du mur ' + L + '"><svg id="calque"></svg><canvas class="loupe" id="loupe" width="240" height="240"></canvas></div>';
+      h += '<div class="mesures" id="mesures"></div>';
+      h += "<h3>Sur ce mur</h3>";
+      h += '<div class="ajouts">' + Object.keys(TYPES).map(function (t) { return bouton("+ " + TYPES[t].nom, function () { ajouterElement(t); }); }).join("") + "</div>";
+      h += '<ul class="elements" id="elements"></ul>';
+      h += '<div class="ligne"><label for="qmes">Longueur mesurée au mètre <small>facultatif : elle remplace l\'estimation</small></label><input id="qmes" type="number" inputmode="decimal" value="' + (m.mesure || "") + '"><span class="unite">cm</span></div>';
+      h += '<div class="actions-face">' + bouton("Reprendre la photo", function () { choisir(true); }) + bouton("Supprimer la photo", function () { Photos.supprimer(m.photo); R.murs[R.mur] = { elements: [], mesure: m.mesure }; garder(); rendre(); }, "danger") + "</div>";
+    }
+    var dernier = R.mur === n - 1;
+    h += '<div class="actions-face">' + (R.mur > 0 ? bouton("<i class=pic-fleche-gauche></i> Mur " + Lg.lettre(R.mur - 1), function () { lireMesure(); aller("mur", R.mur - 1); }) : bouton("<i class=pic-fleche-gauche></i> La pièce", function () { lireMesure(); aller("piece"); })) +
+      bouton(dernier ? "Sol, murs et plafond <i class=pic-fleche-droite></i>" : "Mur " + Lg.lettre(R.mur + 1) + " <i class=pic-fleche-droite></i>", function () { lireMesure(); if (dernier) analyserTout(); aller(dernier ? "matieres" : "mur", dernier ? null : R.mur + 1); }, "plein") + "</div>";
+    if (m.photo) setTimeout(monterPhoto, 0);
+    return h;
+  }
+  function lireMesure() { var el = document.getElementById("qmes"); if (!el) return; var v = parseFloat(String(el.value).replace(",", ".")); murCourant().mesure = v > 30 ? Math.round(v) : null; garder(); }
+
+  // Choisir ou prendre une photo : on la réduit (1 600 px) et on la range ; la focale est lue dans la photo si elle y est.
+  function attente(oui) {
+    var a = document.getElementById("attente");
+    if (!a) { a = document.createElement("div"); a.id = "attente"; a.className = "attente"; a.setAttribute("role", "status"); a.textContent = "Photo en préparation…"; document.body.appendChild(a); }
+    a.hidden = !oui;
+  }
+  function choisir(appareil) {
+    lireMesure();
+    var input = document.getElementById(appareil ? "prise" : "galerie");
+    input.value = "";
+    input.onchange = function () {
+      var f = input.files && input.files[0]; if (!f) { attente(false); return; }
+      attente(true);
+      var lecteur = new FileReader();
+      lecteur.onload = function () {
+        // On repart des octets déjà lus : une photo de la galerie (content://) ne se relit pas toujours une deuxième fois.
+        var f35 = Rl.focale35(lecteur.result), url = URL.createObjectURL(new Blob([lecteur.result], { type: f.type || "image/jpeg" })), im = new Image();
+        im.onload = function () {
+          var W = im.naturalWidth, H = im.naturalHeight, s = Math.min(1, 1600 / Math.max(W, H)), c = document.createElement("canvas");
+          c.width = Math.round(W * s); c.height = Math.round(H * s); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          var d = c.toDataURL("image/jpeg", 0.85), m = murCourant(), nom = "releve-" + R.id + "-" + R.mur + "-" + Date.now().toString(36);
+          attente(false);
+          if (!Photos.garder(nom, d)) { alert("La photo n'a pas pu être gardée (place sur le téléphone ?)."); return; }
+          var W2 = c.width, H2 = c.height;
+          R.murs[R.mur] = { photo: nom, w: W2, h: H2, f35: f35 || 0, mesure: m.mesure, elements: [],
+            coins: [[W2 * 0.12, H2 * 0.82], [W2 * 0.88, H2 * 0.82], [W2 * 0.88, H2 * 0.18], [W2 * 0.12, H2 * 0.18]] };
+          if (garder() && m.photo) Photos.supprimer(m.photo);   // l'ancienne ne part qu'une fois la nouvelle rangée
+          rendre();
+        };
+        im.onerror = function () { attente(false); alert("Cette image n'a pas pu être ouverte."); };
+        im.src = url;
+      };
+      lecteur.onerror = function () { attente(false); alert("Cette image n'a pas pu être lue."); };
+      lecteur.readAsArrayBuffer(f);
+    };
+    // Le message s'affiche dès le retour de l'appareil photo ou de la galerie : la photo met parfois quelques secondes à arriver.
+    input.oncancel = function () { attente(false); };
+    attente(true); clearTimeout(choisir.t); choisir.t = setTimeout(function () { attente(false); }, 60000);
+    input.click();
+  }
+  function focaleDe(m) { return m.f35 ? m.f35 / 43.27 * Math.hypot(m.w, m.h) : 0; }
+  function ajouterElement(t) {
+    var m = murCourant(), ty = TYPES[t], vp = Rl.versPhoto(m.coins, 1, 1);
+    var e = { type: t, pts: ty.q ? [[ty.q[0], ty.q[2]], [ty.q[1], ty.q[2]], [ty.q[1], ty.q[3]], [ty.q[0], ty.q[3]]].map(vp) : [vp(ty.p)] };
+    m.elements.push(e); garder(); dessiner(); liste();
+  }
+  function monterPhoto() {
+    var m = murCourant(), d = Photos.lire(m.photo);
+    img = document.getElementById("img");
+    if (!d) { document.getElementById("photo").innerHTML = '<p class="alerte" style="padding:12px">Photo introuvable : reprends-la.</p>'; return; }
+    img.onload = function () { dessiner(); liste(); mesures(); };
+    img.src = d;
+    var svg = document.getElementById("calque");
+    svg.setAttribute("viewBox", "0 0 " + m.w + " " + m.h);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.addEventListener("pointerdown", function (ev) {
+      var q = pointeur(ev), r = 30 * k, best = null;
+      poignees().forEach(function (pg) { var dd = Math.hypot(pg.p[0] - q[0], pg.p[1] - q[1]); if (dd < r && (!best || dd < best.d)) best = { d: dd, pg: pg }; });
+      if (!best) return;
+      tire = { pg: best.pg, dx: best.pg.p[0] - q[0], dy: best.pg.p[1] - q[1] };
+      try { svg.setPointerCapture(ev.pointerId); } catch (e) { }
+      ev.preventDefault(); loupe(best.pg.p);
+    });
+    svg.addEventListener("pointermove", function (ev) {
+      if (!tire) return;
+      var q = pointeur(ev), p = tire.pg.p;
+      p[0] = Math.max(0, Math.min(m.w, q[0] + tire.dx)); p[1] = Math.max(0, Math.min(m.h, q[1] + tire.dy));
+      dessiner(); loupe(p);
+    });
+    function lacher() { if (!tire) return; tire = null; document.getElementById("loupe").style.display = "none"; garder(); mesures(); }
+    svg.addEventListener("pointerup", lacher); svg.addEventListener("pointercancel", lacher);
+  }
+  function pointeur(ev) { var m = murCourant(), r = document.getElementById("calque").getBoundingClientRect(); k = m.w / r.width; return [(ev.clientX - r.left) * k, (ev.clientY - r.top) * k]; }
+  function poignees() {
+    var m = murCourant(), r = [];
+    m.coins.forEach(function (p) { r.push({ p: p, coin: true }); });
+    m.elements.forEach(function (e) { e.pts.forEach(function (p) { r.push({ p: p, e: e }); }); });
+    return r;
+  }
+  function dessiner() {
+    var m = murCourant(), svg = document.getElementById("calque"); if (!svg) return;
+    var r0 = svg.getBoundingClientRect(); if (r0.width) k = m.w / r0.width;
+    var s = "", C = m.coins, NOMS = ["sol G", "sol D", "plafond D", "plafond G"];
+    s += '<polygon points="' + C.map(function (q) { return q.join(","); }).join(" ") + '" fill="rgba(255,201,60,.13)" stroke="#FFC93C" stroke-width="' + (2.5 * k) + '"/>';
+    m.elements.forEach(function (e, i) {
+      var t = TYPES[e.type];
+      if (e.pts.length === 4) s += '<polygon points="' + e.pts.map(function (q) { return q.join(","); }).join(" ") + '" fill="' + t.c + '33" stroke="' + t.c + '" stroke-width="' + (2.5 * k) + '"/>' +
+        '<text x="' + e.pts[3][0] + '" y="' + (e.pts[3][1] - 6 * k) + '" font-size="' + (13 * k) + '" font-weight="800" fill="#fff" stroke="#000" stroke-width="' + (3 * k) + '" paint-order="stroke">' + E(t.nom) + " " + (i + 1) + "</text>";
+      else s += '<circle cx="' + e.pts[0][0] + '" cy="' + e.pts[0][1] + '" r="' + (9 * k) + '" fill="' + t.c + '" stroke="#fff" stroke-width="' + (2 * k) + '"/><text x="' + e.pts[0][0] + '" y="' + (e.pts[0][1] + 4.5 * k) + '" font-size="' + (11 * k) + '" font-weight="800" text-anchor="middle" fill="#fff">' + t.nom[0] + "</text>";
+    });
+    m.elements.forEach(function (e) { if (e.pts.length === 4) e.pts.forEach(function (q) { s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (10 * k) + '" fill="rgba(255,255,255,.35)" stroke="' + TYPES[e.type].c + '" stroke-width="' + (2.5 * k) + '"/>'; }); });
+    C.forEach(function (q, i) {
+      s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (14 * k) + '" fill="rgba(255,201,60,.35)" stroke="#FFC93C" stroke-width="' + (3 * k) + '"/><circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (2 * k) + '" fill="#FFC93C"/>' +
+        '<text x="' + Math.max(32 * k, Math.min(m.w - 32 * k, q[0])) + '" y="' + Math.max(14 * k, Math.min(m.h - 6 * k, q[1] + (i < 2 ? 30 : -22) * k)) + '" font-size="' + (12 * k) + '" font-weight="800" text-anchor="middle" fill="#FFC93C" stroke="#000" stroke-width="' + (3 * k) + '" paint-order="stroke">' + NOMS[i] + "</text>";
+    });
+    svg.innerHTML = s;
+  }
+  // La loupe : trois fois plus gros autour du doigt, de l'autre côté de l'image.
+  function loupe(p) {
+    var c = document.getElementById("loupe"), m = murCourant(); if (!c || !img) return;
+    var x = c.getContext("2d"), zone = 40 * k;
+    c.style.display = "block";
+    var gauche = p[0] > m.w / 2; c.style.left = gauche ? "8px" : ""; c.style.right = gauche ? "" : "8px";
+    x.fillStyle = "#000"; x.fillRect(0, 0, 240, 240);
+    x.drawImage(img, p[0] - zone, p[1] - zone, zone * 2, zone * 2, 0, 0, 240, 240);
+    x.strokeStyle = "#FFC93C"; x.lineWidth = 2; x.beginPath(); x.moveTo(120, 90); x.lineTo(120, 150); x.moveTo(90, 120); x.lineTo(150, 120); x.stroke();
+  }
+  function liste() {
+    var m = murCourant(), ul = document.getElementById("elements"); if (!ul) return;
+    var dims = calculMur(m);
+    ul.innerHTML = m.elements.length ? m.elements.map(function (e, i) {
+      var t = TYPES[e.type], d = dims && dims.elements[i], txt = "";
+      if (d) txt = e.pts.length === 4 ? " · ≈ " + d.larg + " × " + d.haut + " cm" + (d.allege > 5 ? ", à " + d.allege + " cm du sol" : "") : " · à ≈ " + d.z + " cm du sol";
+      return '<li><i style="background:' + t.c + '"></i><span>' + E(t.nom) + " " + (i + 1) + txt + '</span><button type="button" class="leger" data-suppr="' + i + '" aria-label="Retirer"><i class=pic-fermer></i></button></li>';
+    }).join("") : '<li><span class="note">Ajoute les portes, fenêtres, radiateurs, prises et interrupteurs de ce mur, puis place leurs angles sur la photo.</span></li>';
+    ul.querySelectorAll("[data-suppr]").forEach(function (b) { b.addEventListener("click", function () { m.elements.splice(+b.getAttribute("data-suppr"), 1); garder(); dessiner(); liste(); }); });
+  }
+  // Un mur seul : sa forme, sa longueur si l'échelle est connue, et ses éléments à plat.
+  function calculMur(m) {
+    if (!m || !m.coins) return null;
+    var fo = Rl.forme(m.coins, m.w, m.h, focaleDe(m)), Hc = R.hauteur.mesuree ? R.hauteur.v : m.mesure ? m.mesure / fo.ratio : R.hauteur.v;
+    var L = m.mesure || Hc * fo.ratio, vm = Rl.versMur(m.coins, L, Hc);
+    var elements = m.elements.map(function (e) {
+      var q = e.pts.map(vm);
+      if (e.pts.length === 1) return { pos: Math.round(q[0][0]), z: Math.round(q[0][1]) };
+      var xs = q.map(function (a) { return a[0]; }), zs = q.map(function (a) { return a[1]; });
+      var x0 = Math.max(0, Math.min.apply(null, xs)), x1 = Math.min(L, Math.max.apply(null, xs)), z0 = Math.max(0, Math.min.apply(null, zs)), z1 = Math.min(Hc, Math.max.apply(null, zs));
+      return { pos: Math.round(x0), larg: Math.round(x1 - x0), allege: Math.round(z0), haut: Math.round(z1 - z0) };
+    });
+    return { forme: fo, L: L, H: Hc, sur: !!(R.hauteur.mesuree || m.mesure), elements: elements };
+  }
+  function mesures() {
+    var m = murCourant(), el = document.getElementById("mesures"); if (!el) return;
+    var d = calculMur(m); if (!d) return;
+    var t = "Ce mur est " + Lg.fmt(d.forme.ratio, 2) + " fois plus long que haut";
+    t += d.sur ? " : ≈ <b>" + Math.round(d.L) + " cm</b>." : ". Sa longueur viendra de la cote de référence.";
+    if (d.forme.biais > 40) t += ' <span class="alerte">Photo très de biais (' + Math.round(d.forme.biais) + "°) : mets-toi plus en face du mur pour une cote fiable.</span>";
+    el.innerHTML = t;
+    liste();
+  }
+
+  // ------------------------------------------------------------ 4. sol, murs, plafond : matières et couleurs
+  function analyserTout() {
+    var res = [], restant = 0;
+    R.mat = R.mat || {};
+    R.murs.forEach(function (m, i) {
+      if (!m || !m.photo) return;
+      var d = Photos.lire(m.photo); if (!d) return;
+      restant++;
+      var im = new Image(), suite = function () { if (--restant === 0) { fusionner(res); garder(); if (R.etape === "matieres") rendre(); } };
+      im.onload = function () { try { var a = Rl.analyser(im, m); a.mur = i; res.push(a); } catch (e) { } suite(); };
+      im.onerror = suite;   // une photo abîmée ne bloque pas les autres
+      im.src = d;
+    });
+  }
+  function fusionner(res) {
+    var M = R.mat, vote = function (cle) { var c = {}; res.forEach(function (r) { if (r[cle]) c[r[cle]] = (c[r[cle]] || 0) + (r["surete" + cle.slice(7)] === "probable" ? 2 : 1); }); var best = null; Object.keys(c).forEach(function (x) { if (!best || c[x] > c[best]) best = x; }); return best; };
+    var moyenne = function (cle) { var s = [0, 0, 0], n = 0; res.forEach(function (r) { if (r[cle]) { s[0] += parseInt(r[cle].substr(1, 2), 16); s[1] += parseInt(r[cle].substr(3, 2), 16); s[2] += parseInt(r[cle].substr(5, 2), 16); n++; } }); return n ? Rl.hex(s.map(function (v) { return v / n / 255; })) : null; };
+    M.propose = { sol: vote("matiereSol"), mur: vote("matiereMur"), couleurSol: moyenne("couleurSol"), couleurMurs: moyenne("couleurMur"), couleurPlafond: moyenne("couleurPlafond") };
+    // Sens des lames, ramené au mur A (les murs se suivent à angle droit : A, C, E parallèles ; B, D, F perpendiculaires).
+    var par = 0, perp = 0;
+    res.forEach(function (r) { if (!r.sensSol) return; var memeSens = r.mur % 2 === 0; if ((r.sensSol === "parallele") === memeSens) par++; else perp++; });
+    M.propose.sens = par || perp ? (par >= perp ? "parallele" : "perpendiculaire") : null;
+    ["sol", "mur", "couleurSol", "couleurMurs", "couleurPlafond", "sens"].forEach(function (k2) { if (M[k2] == null && M.propose[k2]) M[k2] = M.propose[k2]; });
+  }
+  function ecranMatieres() {
+    var M = R.mat || (R.mat = {}), P = M.propose || {}, h = progression() + "<h2>Sol, murs et plafond</h2>";
+    if (!P.sol && !P.mur) h += '<p class="note">Aucune matière lue sur les photos (pas de photo, ou sol hors de l\'image) : choisis-les.</p>';
+    else h += '<p class="note">Proposé d\'après les photos (couleurs sans les ombres ni les reflets). Corrige ce qui ne va pas.</p>';
+    var opt = function (o, v) { return Object.keys(o).map(function (x) { return '<option value="' + x + '"' + (x === v ? " selected" : "") + ">" + E(o[x]) + "</option>"; }).join(""); };
+    h += '<div class="carte"><h3>Le sol</h3><div class="ligne"><label for="ms">Revêtement' + (P.sol ? " <small>proposé : " + E(Rl.SOLS[P.sol].toLowerCase()) + "</small>" : "") + '</label><select id="ms">' + opt(Rl.SOLS, M.sol || "parquet") + "</select></div>" +
+      '<div class="ligne"><label for="mcs-b">Couleur</label>' + Teinte.champ({ id: "mcs", valeur: M.couleurSol || "#C49A6C", palette: "sol", lu: P.couleurSol, titre: "Couleur du sol" }) + "</div>" +
+      '<div class="ligne" id="ligneSens"' + ((M.sol || "parquet") === "parquet" ? "" : " hidden") + '><label for="msens">Sens des lames' + (P.sens ? " <small>vu sur les photos</small>" : "") + '</label><select id="msens"><option value="parallele"' + (M.sens === "parallele" ? " selected" : "") + '>Parallèles au mur A</option><option value="perpendiculaire"' + (M.sens === "perpendiculaire" ? " selected" : "") + ">Perpendiculaires au mur A</option></select></div></div>";
+    h += '<div class="carte"><h3>Les murs</h3><div class="ligne"><label for="mm">Revêtement' + (P.mur ? " <small>proposé : " + E(Rl.MURS[P.mur].toLowerCase()) + "</small>" : "") + '</label><select id="mm">' + opt(Rl.MURS, M.mur || "peinture") + "</select></div>" +
+      '<div class="ligne"><label for="mcm-b">Couleur</label>' + Teinte.champ({ id: "mcm", valeur: M.couleurMurs || "#EDE8DE", palette: "mur", lu: P.couleurMurs, titre: "Couleur des murs" }) + "</div></div>";
+    h += '<div class="carte"><h3>Le plafond</h3><div class="ligne"><label for="mcp-b">Couleur' + (P.couleurPlafond ? " <small>lue sur les photos</small>" : "") + '</label>' + Teinte.champ({ id: "mcp", valeur: M.couleurPlafond || "#F2F0EB", palette: "plafond", lu: P.couleurPlafond, titre: "Couleur du plafond" }) + "</div></div>";
+    h += '<p class="note">La couleur d\'une photo dépend de la lumière de la pièce (lampe chaude, jour) : compare avec le vrai mur et ajuste.</p>';
+    h += '<div class="actions-face">' + bouton("<i class=pic-fleche-gauche></i> Mur " + Lg.lettre(nbMurs() - 1), function () { lireMatieres(); aller("mur", nbMurs() - 1); }) + bouton("Voir le résultat <i class=pic-fleche-droite></i>", function () { lireMatieres(); aller("fin"); }, "plein") + "</div>";
+    setTimeout(function () { var s = document.getElementById("ms"); if (s) s.addEventListener("change", function () { document.getElementById("ligneSens").hidden = s.value !== "parquet"; }); }, 0);
+    return h;
+  }
+  function lireMatieres() {
+    var M = R.mat || (R.mat = {}), v = function (id) { var el = document.getElementById(id); return el ? el.value : null; };
+    M.sol = v("ms"); M.couleurSol = v("mcs"); M.sens = v("msens"); M.mur = v("mm"); M.couleurMurs = v("mcm"); M.couleurPlafond = v("mcp"); M.vu = true; garder();
+  }
+
+  // ------------------------------------------------------------ 5. le résultat, puis la pièce dans le logement
+  function resultat() {
+    var n = nbMurs(), murs = [];
+    for (var i = 0; i < n; i++) { var m = R.murs[i], d = m && m.photo ? calculMur(m) : null; murs.push({ ratio: d ? d.forme.ratio : null, mesure: m && m.mesure, d: d }); }
+    return { murs: murs, dim: Rl.dimensions(murs, R.hauteur, R.forme) };
+  }
+  function ecranFin() {
+    var r = resultat(), D = r.dim, h = progression() + "<h2>Le résultat</h2>";
+    if (D.erreur) return h + '<p class="alerte">' + E(D.erreur) + '</p><div class="actions-face">' + bouton("<i class=pic-fleche-gauche></i> Revenir au mur A", function () { aller("mur", 0); }, "plein") + "</div>";
+    var o = function (x) { return '<span class="origine ' + x + '">' + (x === "mesuree" ? "mesurée" : "≈ photo") + "</span>"; };
+    h += '<table class="cotes"><tr><td>Hauteur sous plafond</td><td>' + D.hauteur.v + " cm" + o(D.hauteur.origine) + "</td></tr>";
+    D.longueurs.forEach(function (x, i) { h += "<tr><td>Mur " + Lg.lettre(i) + (r.murs[i].d || r.murs[i].mesure ? "" : ' <small class="note">(déduit)</small>') + "</td><td>" + x.v + " cm" + o(x.origine) + "</td></tr>"; });
+    var surf = Math.abs(D.coins.reduce(function (s, a, i) { var b = D.coins[(i + 1) % D.coins.length]; return s + a.x * b.y - b.x * a.y; }, 0)) / 2 / 1e4;
+    h += "<tr><td><b>Surface au sol</b></td><td><b>≈ " + Lg.fmt(surf, 1) + " m²</b></td></tr></table>";
+    if (D.ecarts.length) h += '<p class="note">Murs face à face (ils devraient être égaux) : ' + E(D.ecarts.join(" ; ")) + ". La moyenne est retenue.</p>";
+    var nb = { porte: 0, fenetre: 0, "porte-fenetre": 0, radiateur: 0, prise: 0, interrupteur: 0 };
+    R.murs.forEach(function (m) { (m && m.elements || []).forEach(function (e) { nb[e.type]++; }); });
+    var trouve = Object.keys(nb).filter(function (t) { return nb[t]; }).map(function (t) { return nb[t] + " " + TYPES[t].nom.toLowerCase() + (nb[t] > 1 ? "s" : ""); });
+    if (trouve.length) h += "<p>Sur les murs : " + E(trouve.join(", ")) + ".</p>";
+    var M = R.mat || {};
+    if (M.sol) h += "<p>Sol : " + E(Rl.SOLS[M.sol].toLowerCase()) + ". Murs : " + E(Rl.MURS[M.mur || "peinture"].toLowerCase()) + ".</p>";
+    var p = pieceDe(R.piece);
+    if (p) h += '<p class="note">Mettre à jour « ' + E(p.nom) + " » remplace ses murs, ses portes et fenêtres, ses radiateurs, prises et interrupteurs. Ses meubles, arrivées d'eau et conduites restent.</p>";
+    h += '<div class="actions-face">' + bouton(p ? "Mettre à jour « " + E(p.nom) + " »" : "Créer la pièce", function () { appliquer(r); }, "plein") + "</div>";
+    h += '<div class="actions-face">' + bouton("<i class=pic-fleche-gauche></i> Sol, murs et plafond", function () { aller("matieres"); }) + "</div>";
+    return h;
+  }
+  function appliquer(r) {
+    var D = r.dim, p = pieceDe(R.piece);
+    if (p && p.derive && !Maison.detacherPiece(l, p)) { alert("« " + p.nom + " » partage ses murs avec d'autres pièces : la refaire les changerait aussi. Corrige ses longueurs une à une dans « Mon plan »."); return; }
+    if (!p) { p = Lg.nouvellePiece(l, R.type); p.ouvertures = []; }
+    p.coins = D.coins.map(function (c) { return { x: c.x, y: c.y }; });
+    p.hauteur = D.hauteur.v;
+    p.cotes = { murs: {}, hauteur: D.hauteur.origine };
+    D.longueurs.forEach(function (x, i) { p.cotes.murs[i] = x.origine; });
+    // Ouvertures et équipements des murs, placés sur le plan à leur distance du coin gauche.
+    var EQ = { radiateur: 1, prise: 1, interrupteur: 1 };
+    p.ouvertures = p.ouvertures.filter(function () { return false; });
+    p.equipements = (p.equipements || []).filter(function (e) { return !EQ[e.type]; });
+    var ms = Lg.murs(p);
+    r.murs.forEach(function (rm, i) {
+      var m = R.murs[i], mu = ms[i]; if (!m || !m.photo || !rm.d || !mu) return;
+      var ech = mu.long / rm.d.L, ech2 = D.hauteur.v / rm.d.H;
+      // Le coin de départ du mur est-il à gauche quand on le regarde depuis la pièce ?
+      var gauche = mu.ux * mu.ny - mu.uy * mu.nx > 0;
+      m.elements.forEach(function (e, j) {
+        var d = rm.d.elements[j]; if (!d) return;
+        if (e.pts.length === 4 && e.type !== "radiateur") {
+          var larg = Math.max(30, Math.round(d.larg * ech)), pos = Math.round(d.pos * ech);
+          if (!gauche) pos = Math.round(mu.long - pos - larg);
+          pos = Math.max(0, Math.min(Math.round(mu.long - larg), pos));
+          p.ouvertures.push({ id: Lg.id("o"), mur: i, type: e.type, pos: pos, larg: larg, haut: Math.round(d.haut * ech2), allege: e.type === "fenetre" ? Math.round(d.allege * ech2) : 0 });
+        } else {
+          var t = e.type === "radiateur" ? (d.pos + d.larg / 2) * ech : d.pos * ech, prof = e.type === "radiateur" ? 5 : 0;
+          if (!gauche) t = mu.long - t;
+          var eq = { id: Lg.id("e"), type: e.type, x: Math.round(mu.a.x + mu.ux * t + mu.nx * prof), y: Math.round(mu.a.y + mu.uy * t + mu.ny * prof) };
+          if (e.type === "radiateur") { eq.w = Math.max(30, Math.round(d.larg * ech)); eq.a = Math.round(Math.atan2(mu.uy, mu.ux) * 180 / Math.PI); eq.z = Math.round(d.allege * ech2); }
+          else eq.z = Math.round((d.z != null ? d.z : 30) * ech2);
+          p.equipements.push(eq);
+        }
+      });
+    });
+    var M = R.mat || {};
+    if (M.sol) { p.sol = M.sol; p.couleurSol = M.couleurSol; p.sensSol = M.sol === "parquet" ? M.sens : undefined; }
+    if (M.mur) { p.matiereMurs = M.mur; p.couleurMurs = M.couleurMurs; }
+    if (M.couleurPlafond) p.couleurPlafond = M.couleurPlafond;
+    if (M.sol || M.mur) p.materiaux = "sol " + Rl.SOLS[M.sol || "parquet"].toLowerCase() + ", murs " + Rl.MURS[M.mur || "peinture"].toLowerCase();
+    p.releve = { date: Date.now(), photos: R.murs.filter(function (m) { return m && m.photo; }).map(function (m) { return m.photo; }), etat: CLE };
+    Maison.joindreLibres(l);
+    Lg.enregistrer(l);
+    R.piece = p.id; R.etape = "fait"; garder();
+    rendre(); window.scrollTo(0, 0);
+  }
+  function ecranFait() {
+    var p = pieceDe(R.piece); if (!p) { R = nouvelEtat(); return ecranIntro(); }
+    var h = progression() + "<h2>« " + E(p.nom) + " » est dans ton logement</h2>";
+    h += '<p>Les cotes estimées sont marquées « ≈ photo » sur le plan. Corrige-les au mètre quand c\'est utile : elles passent en « tapée ».</p>';
+    h += '<div class="actions-face"><a class="bouton plein" href="logement.html?piece=' + encodeURIComponent(p.id) + '">Voir et corriger le plan</a><a class="bouton leger" href="agencement.html?piece=' + encodeURIComponent(p.id) + '&auto=1">Meubler la pièce</a></div>';
+    var n = R.murs.filter(function (m) { return m && m.photo; }).length;
+    h += '<div class="carte"><h3>Les photos du relevé</h3><p class="note">' + n + " photo" + (n > 1 ? "s" : "") + " gardée" + (n > 1 ? "s" : "") + " dans l'espace privé d'Aplomb, pour corriger le relevé plus tard.</p>" +
+      '<div class="actions-face">' + bouton("Corriger le relevé", function () { aller("mur", 0); }) + bouton("Relever une autre pièce", function () { demande = null; R = nouvelEtat(); R.accord = Date.now(); aller("piece"); }) + bouton("Supprimer les photos", function () {
+        if (!confirm("Supprimer les " + n + " photos de ce relevé ? Le plan de la pièce reste.")) return;
+        effacerPhotos(); delete p.releve; Lg.enregistrer(l); [CLE, ANCIENNE + "-" + p.id, CLE + "-" + p.id].forEach(function (c) { localStorage.removeItem(c); });
+        app.innerHTML = '<p>Photos supprimées. Le plan de « ' + E(p.nom) + ' » est gardé.</p><p><a class="bouton plein" href="logement.html?piece=' + encodeURIComponent(p.id) + '">Voir le plan</a></p>';
+      }, "danger") + "</div></div>";
+    return h;
+  }
+
+  function rendre() {
+    actions = [];
+    var h = R.etape === "piece" ? ecranPiece() : R.etape === "mur" ? ecranMur() : R.etape === "matieres" ? ecranMatieres() : R.etape === "fin" ? ecranFin() : R.etape === "fait" ? ecranFait() : ecranIntro();
+    app.innerHTML = h;
+  }
+  if (R.etape === "matieres" && !(R.mat && R.mat.propose)) analyserTout();
+  window.addEventListener("resize", function () { if (R.etape === "mur") dessiner(); });
+  rendre();
+})();
+</script>
+<script src="mise-en-page.js"></script></body>
+</html>

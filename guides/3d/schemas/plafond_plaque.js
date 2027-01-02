@@ -1,0 +1,2 @@
+// Fabriqué par 3d/schemas (Blender) : ne pas modifier à la main.
+Aplomb3D.definir("../schemas/plafond_plaque", {"id":"plafond_plaque","legende":"Les plaques BA13.","vue":{"az":-130,"el":27,"cible":[-0.132,0.0444,-0.0947],"l":0.76,"h":0.57,"fov":40},"taille_image":[600,450],"ombre":true,"pieces":[{"id":"plaque","m":[1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0],"o":[0,1],"photo":0}],"centre":[0.0,0.0,0.0096],"taille":0.9394});

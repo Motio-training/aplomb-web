@@ -1,0 +1,103 @@
+// Film du tutoriel « Poser des dalles sur lit de sable ». Langage : docs/films-tutoriels.md.
+// Un bout d'allée de 1 m de large : trois rangs de deux dalles de 50 cm (4 cm d'épaisseur). Fosse de 20 cm : géotextile, deux couches de gravier de 5 cm, 5 cm de sable.
+Film.definir("dalles-sable", {
+  titre: "Poser des dalles sur lit de sable",
+  lieu: { sorte: "dehors", sur: "sol", mur: "enduit|#E4DCCB", prof: 3600, fosse: { u: [-860, 860], v: [-620, 585], prof: 200, terre: "terre|#7A5A3E" } },
+  elements: {
+    herbe0: { f: "boite", en: [0, -17, -60], l: 1720, h: 1205, ep: 60, mat: "gazon|#7C9A55" },
+    terre1: { f: "boite", en: [0, -17, -198], l: 1720, h: 1205, ep: 137, mat: "terre|#7A5A3E" },
+    tas: { f: "pate", en: [-1450, 420, 0], d: 800, ep: 260, bosse: 0.3, mat: "terre|#7A5A3E" },
+    tas_g: { f: "pate", en: [1500, 420, 0], d: 760, ep: 240, bosse: 0.3, mat: "gravier|#A59F95", fait: true },
+    tas_s: { f: "pate", en: [1560, -480, 0], d: 700, ep: 230, bosse: 0.25, mat: "sable|#D2B985", fait: true },
+    pq1: { f: "objet", b: "planche_coffrage", k: 1, tourne: [0, -90, 0], en: [-1180, -560, -130] },
+    pq2: { f: "objet", b: "planche_coffrage", k: 1, tourne: [0, -90, 0], en: [1180, -560, -130] },
+    pq3: { f: "objet", b: "planche_coffrage", k: 1, tourne: [0, -90, 0], en: [-795, -900, -130] },
+    pq4: { f: "objet", b: "planche_coffrage", k: 1, tourne: [0, -90, 0], en: [-795, 725, -130] },
+    fil1: { f: "tube", en: [0, -560, 0], pts: [[-1180, -560, 60], [1180, -560, 60]], d: 5, mat: "laque|#D8442E" },
+    fil2: { f: "tube", en: [-795, 0, 0], pts: [[-795, -900, 55], [-795, 725, 55]], d: 5, mat: "laque|#D8442E" },
+    rouleau_geo: { f: "objet", b: "geotextile", en: [1500, -1250], tourne: [0, 0, 0] },
+    geo: { f: "boite", en: [0, -17, -197], l: 1710, h: 1195, ep: 2, mat: "tissu|#C9C5B8" },
+    grav1: { f: "boite", en: [0, -17, -195], l: 1716, h: 1201, ep: 50, mat: "gravier|#A59F95", cache: true },
+    grav2: { f: "boite", en: [0, -17, -145], l: 1716, h: 1201, ep: 50, mat: "gravier|#ADA79D", cache: true },
+    jg1: { f: "jet", en: [260, 0, 0], pts: [[260, -340, 520], [260, -160, 500], [260, -40, 300], [260, 10, -150]], d: 190, grain: 20, mat: "mat|#A59F95" },
+    jg2: { f: "jet", en: [-260, 0, 0], pts: [[-260, -340, 520], [-260, -160, 500], [-260, -40, 300], [-260, 10, -100]], d: 190, grain: 20, mat: "mat|#A59F95" },
+    js: { f: "jet", en: [0, 0, 0], pts: [[0, -340, 520], [0, -160, 500], [0, -40, 300], [0, 10, -50]], d: 190, grain: 8, mat: "mat|#D2B985" },
+    tub1: { f: "tube", en: [-560, -17, -70], pts: [[-560, -600, -70], [-560, 565, -70]], d: 50, mat: "acier|#9AA0A4" },
+    tub2: { f: "tube", en: [560, -17, -70], pts: [[560, -600, -70], [560, 565, -70]], d: 50, mat: "acier|#9AA0A4" },
+    sable: { f: "boite", en: [0, -17, -95], l: 1716, h: 1201, ep: 44, mat: "sable|#CDB37E", cache: true },
+    lit: { f: "zone", en: [0, -17, -49], l: 1712, h: 1197, ep: 2, mat: "sable|#DCC593", plein: true },
+    tr1: { f: "boite", en: [-560, -17, -46.5], l: 46, h: 1155, ep: 0.4, r: 20, mat: "sable|#A98F5C", cache: true },
+    tr2: { f: "boite", en: [560, -17, -46.5], l: 46, h: 1155, ep: 0.4, r: 20, mat: "sable|#A98F5C", cache: true },
+    r1: { f: "grille", en: [0, -273, -46], l: 500, h: 500, nu: 3, nv: 1, joint: 8, ep: 46, r: 3, mat: "beton|#B9B6AE" },
+    r2: { f: "grille", en: [0, 235, -46], l: 500, h: 500, nu: 3, nv: 1, joint: 8, ep: 46, r: 3, mat: "beton|#B9B6AE" },
+    joints: { f: "zone", en: [0, -17, -5], l: 1712, h: 1197, ep: 1, mat: "sable|#D9C18E", plein: true },
+    poudre: { f: "pate", en: [120, 60, 0], d: 460, ep: 90, bosse: 0.25, mat: "sable|#D9C18E" },
+    voile: { f: "zone", en: [0, -19, 0.5], l: 1508, h: 1000, ep: 0.4, mat: "sable|#DCC593", opacite: 0.55 }
+  },
+  etapes: [
+    { titre: "Décaisser", gestes: [
+      { g: "cadre", vers: [0, 60, 0], large: 2700 },
+      { g: "poser", quoi: ["pq1", "pq2", "pq3", "pq4"], ensemble: true, duree: 1.4, dit: "Trace l'emprise au cordeau, 10 cm plus large." },
+      { g: "frapper", avec: "marteau", en: [-795, -900, 192], coups: 2 },
+      { g: "attendre", duree: 0.2 },
+      { g: "poser", quoi: ["fil1", "fil2"], chacun: 1, duree: 1.4, de: [0, 0, 120] },
+      { g: "cadre", vers: [0, 80, -40], large: 2300 },
+      { g: "gratter", avec: "pelle", quoi: "herbe0", efface: "herbe0", passes: 2, larg: 500, sens: "u", dit: "Retire la terre végétale, environ 20 cm. Mets la bonne terre de côté pour le jardin." },
+      { g: "poser", quoi: "tas", duree: 1.4 },
+      { g: "gratter", avec: "pelle", quoi: "terre1", efface: "terre1", passes: 3, larg: 450, sens: "u" },
+      { g: "attendre", duree: 0.2 },
+      { g: "suivre", avec: "dame", incl: 90, pts: [[-520, -200, -198], [-280, -200, -120], [-60, 0, -198], [200, 0, -120], [420, 200, -198]], duree: 4, dit: "Tasse le fond en lui donnant la pente." },
+      { g: "attendre", duree: 0.2 }
+    ] },
+    { titre: "Fonder", gestes: [
+      { g: "cadre", vers: [0, 80, -60], large: 2200 },
+      { g: "poser", quoi: "geo", de: [0, -500, 260], duree: 1.8, dit: "Déroule le géotextile." },
+      { g: "couler", quoi: "jg1", nappe: "grav1", duree: 3.4, dit: "Étale le gravier par couches d'environ 5 cm, et tasse chacune fort." },
+      { g: "suivre", avec: "dame", incl: 90, pts: [[-500, -200, -144], [-260, -200, -70], [-40, 0, -144], [180, 0, -70], [400, 200, -144]], duree: 4 },
+      { g: "attendre", duree: 0.2 },
+      { g: "couler", quoi: "jg2", nappe: "grav2", duree: 3 },
+      { g: "suivre", avec: "dame", incl: 90, pts: [[-500, 200, -94], [-260, 200, -20], [-40, 0, -94], [180, 0, -20], [400, -200, -94]], duree: 3.6 },
+      { g: "attendre", duree: 0.2 },
+      { g: "controler", avec: "niveau", en: [0, 40, -94], angle: 90, duree: 2.8, dit: "Contrôle la pente : environ 1,5 cm par mètre." },
+      { g: "attendre", duree: 0.2 }
+    ] },
+    { titre: "Tirer le sable", gestes: [
+      { g: "cadre", vers: [0, 80, -40], large: 2100 },
+      { g: "poser", quoi: ["tub1", "tub2"], chacun: 1.1, de: [0, -200, 260], dit: "Pose les tubes avec la pente." },
+      { g: "couler", quoi: "js", nappe: "sable", duree: 3.4, dit: "Verse le sable et tire à la règle." },
+      { g: "balayer", avec: "regle", quoi: "lit", sens: "v", passes: 1, larg: 2100, angle: -28.7 },
+      { g: "attendre", duree: 0.2 },
+      { g: "poser", quoi: ["tr1", "tr2"], ensemble: true, de: [0, 0, 0], duree: 0.05 },
+      { g: "retirer", quoi: ["tub1", "tub2"], ensemble: true, vers: [0, -260, 300], duree: 1.6, dit: "Retire les tubes, comble les traces. Ne marche plus dessus." },
+      { g: "suivre", avec: "taloche", pts: [[-560, -560, -46], [-560, 535, -46]], angle: -90, duree: 2.4 },
+      { g: "retirer", quoi: "tr1", vers: [0, 0, 0], duree: 0.4 },
+      { g: "suivre", avec: "taloche", pts: [[560, -560, -46], [560, 535, -46]], angle: -90, duree: 2.4 },
+      { g: "retirer", quoi: "tr2", vers: [0, 0, 0], duree: 0.4 },
+      { g: "attendre", duree: 0.4 }
+    ] },
+    { titre: "Poser", gestes: [
+      { g: "cadre", vers: [-150, -200, -20], large: 1700 },
+      { g: "poser", quoi: "r1", chacun: 1.1, de: [0, 0, 160], dit: "Pose à plat, sans glisser. Garde des joints réguliers, suis le cordeau." },
+      { g: "frapper", avec: "maillet", en: [[-508, -273, 0], [-330, -95, 0], [0, -273, 0]], coups: 2, dit: "Frappe au maillet, au centre et aux coins." },
+      { g: "attendre", duree: 0.2 },
+      { g: "cadre", vers: [0, 60, -20], large: 2000 },
+      { g: "controler", avec: "niveau", en: [-254, -273, 0], duree: 2.4, dit: "Contrôle la pente tous les rangs." },
+      { g: "attendre", duree: 0.2 },
+      { g: "poser", quoi: "r2", chacun: 0.7, de: [0, 0, 160] },
+      { g: "frapper", avec: "maillet", en: [[-508, 235, 0], [508, 235, 0]], coups: 2 },
+      { g: "attendre", duree: 0.2 },
+      { g: "controler", avec: "niveau", en: [254, -19, 0], angle: 90, duree: 2.4 },
+      { g: "attendre", duree: 0.2 }
+    ] },
+    { titre: "Jointer", gestes: [
+      { g: "cadre", vers: [0, 60, 0], large: 2000 },
+      { g: "changer", quoi: ["fil1", "fil2", "pq1", "pq2", "pq3", "pq4"], alpha: 0, duree: 0.6 },
+      { g: "poser", quoi: "poudre", de: [0, 0, 60], duree: 1.2, dit: "Balaie du sable dans les joints." },
+      { g: "balayer", avec: "balai", quoi: "voile", sens: "u", passes: 2, larg: 640, efface: "poudre" },
+      { g: "balayer", avec: "balai", quoi: "joints", sens: "u", passes: 3, larg: 480, efface: "voile" },
+      { g: "attendre", duree: 0.4 },
+      { g: "cadre", vers: [0, 60, 0], large: 2500 },
+      { g: "attendre", duree: 3, dit: "Recommence après la première pluie." }
+    ] }
+  ]
+});

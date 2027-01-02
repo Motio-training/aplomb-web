@@ -1,0 +1,2 @@
+// Fabriqué par 3d/schemas (Blender) : ne pas modifier à la main.
+Aplomb3D.definir("../schemas/plafond_fourrure", {"id":"plafond_fourrure","legende":"La fourrure F530.","vue":{"az":-110.9,"el":27.1,"cible":[-0.0599,0.0040999999999999995,-0.0292],"l":0.472,"h":0.354,"fov":43.6},"taille_image":[600,450],"ombre":true,"pieces":[{"id":"fourrure_f530","m":[0.9602937,0.278991,0.0,0.0014002,-0.278991,0.9602937,0.0,-0.0249305,0.0,0.0,1.0,0.0],"o":[0]}],"centre":[0.0,0.0,0.0085],"taille":0.52989});
